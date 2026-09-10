@@ -14,24 +14,26 @@ export function SwatchCard({
   title,
   description,
   bgColor,
-  textColor = 'text-warm-900',
-  labelColor = 'text-brand-gold',
-  borderColor = 'border-warm-300',
+  textColor = 'text-[#111111]',
+  labelColor = 'text-[#9A0602]',
+  borderColor = 'border-[#E8E8E6]',
   colSpanClass = 'md:col-span-3',
 }: SwatchCardProps) {
   return (
     <div
-      className={`${colSpanClass} ${bgColor} ${textColor} border ${borderColor} p-6 md:p-8 rounded-[3px] flex flex-col justify-end h-full min-h-[220px] md:min-h-[260px]`}
+      className={`${colSpanClass} ${bgColor} ${textColor} border ${borderColor} p-7 md:p-9 flex flex-col justify-between h-full min-h-[220px] md:min-h-[250px] transition-colors duration-200`}
     >
-      <span className={`font-mono text-micro uppercase tracking-[0.2em] font-medium ${labelColor}`}>
+      <span className={`font-body text-xs font-semibold uppercase tracking-[0.16em] ${labelColor}`}>
         {label}
       </span>
-      <h3 className={`font-heading text-h3 md:text-2xl font-normal leading-snug ${textColor} my-2`}>
-        "{title}"
-      </h3>
-      <p className={`font-body text-subtle leading-relaxed opacity-90 ${textColor}`}>
-        {description}
-      </p>
+      <div className="mt-4">
+        <h3 className={`font-heading text-2xl md:text-3xl font-normal leading-snug ${textColor} mb-3`}>
+          {title}
+        </h3>
+        <p className={`font-body text-sm md:text-base leading-relaxed opacity-90 ${textColor}`}>
+          {description}
+        </p>
+      </div>
     </div>
   );
 }

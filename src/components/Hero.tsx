@@ -1,76 +1,143 @@
-import { Reveal } from './Reveal';
+import { useState, useEffect, useCallback } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-import { getWaLink } from '../constants/wa';
+interface HeroSlide {
+  id: string;
+  image: string;
+  title: string;
+  description: string;
+  imagePosition?: string;
+  containerPosition: string;
+  textAlign: string;
+  contentWidth: string;
+  scrim: string;
+}
+
+const HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'slide-anillo',
+    image: '/baner-anillos-hero.avif',
+    title: 'LA FORMA DE UN SÍ ETERNO',
+    description: 'Alianzas y anillos de compromiso creados con metales nobles y dedicación artesanal.',
+    // Mobile focal point shifts slightly right towards the ring so it stays uncropped
+    imagePosition: 'object-[70%_center] sm:object-center',
+    // Position text on the left/center-left, keeping the entire right half (ring) completely unobstructed
+    containerPosition: 'justify-start sm:justify-center items-start pt-14 sm:pt-0',
+    textAlign: 'text-left',
+    contentWidth: 'max-w-sm sm:max-w-md lg:max-w-lg',
+    scrim: 'bg-gradient-to-r from-black/85 via-black/50 to-transparent sm:from-black/80 sm:via-black/45 sm:to-black/20',
+  },
+  {
+    id: 'slide-casio',
+    image: '/hero-banner-casio.jpg',
+    title: 'PRECISIÓN Y ESTILO EN TU MUÑECA',
+    description: 'Colección de Casio, G-Shock y Edifice con precisión técnica y respaldo oficial.',
+    imagePosition: 'object-center',
+    // Placed in upper-left to sit over model's shoulder/negative space, completely avoiding the CASIO logo below and clearing the face -> arm -> watch visual flow
+    containerPosition: 'justify-start items-start pt-10 sm:pt-14 lg:pt-16',
+    textAlign: 'text-left',
+    contentWidth: 'max-w-xs sm:max-w-md lg:max-w-lg',
+    scrim: 'bg-gradient-to-r from-black/90 via-black/50 to-transparent',
+  },
+  {
+    id: 'slide-taller',
+    image: '/hero2.avif',
+    title: 'ARTE Y TRADICIÓN EN CADA PIEZA',
+    description: 'Restauración, diseño a medida y fabricación propia con cuatro décadas de oficio.',
+    imagePosition: 'object-center',
+    // Text on the left over neutral backdrop and cuff, leaving the centered diamond ring and Cuore logo in top-right completely clear
+    containerPosition: 'justify-start sm:justify-center items-start pt-14 sm:pt-0',
+    textAlign: 'text-left',
+    contentWidth: 'max-w-sm sm:max-w-md lg:max-w-lg',
+    scrim: 'bg-gradient-to-r from-black/85 via-black/45 to-transparent sm:from-black/80 sm:via-black/40 sm:to-black/20',
+  },
+];
 
 export function Hero() {
-  return (
-    <Reveal id="hero" className="relative w-full h-[100dvh] lg:h-auto lg:min-h-[100dvh] lg:grid lg:grid-cols-12 lg:bg-transparent">
-      
-      {/* MOBILE FULL-BLEED IMAGE & GRADIENTS */}
-      <img 
-        src="/hero2.avif"
-        alt="Nuestras manos trabajando en joyería Cuore"
-        className="absolute inset-0 w-full h-full object-cover object-center lg:hidden"
-      />
-      <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-dark/60 to-transparent pointer-events-none lg:hidden"></div>
-      <div className="absolute bottom-0 left-0 w-full h-3/5 bg-gradient-to-t from-dark/90 via-dark/40 to-transparent pointer-events-none lg:hidden"></div>
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
-      {/* TEXT PANEL */}
-      <div className="absolute inset-0 flex flex-col pt-section lg:pt-item px-6 sm:px-8 pb-group md:px-8 box-border z-10 lg:static lg:col-span-5 lg:h-[calc(100dvh-84px)] lg:mt-[84px] lg:justify-start lg:px-0 lg:pl-[max(4rem,calc(50vw-720px+5rem))] lg:pr-8 lg:bg-transparent">
-        <div className="w-full mt-auto lg:mt-0">
-          <div className="max-w-2xl lg:max-w-none flex flex-col items-start text-left w-full pr-2 sm:pr-0">
-            <h1 className="font-heading font-normal text-background lg:text-foreground mb-6 lg:mb-8 drop-shadow-md lg:drop-shadow-none w-full break-words">
-              <span className="block text-4xl sm:text-[40px] md:text-6xl lg:text-hero-title leading-[1.05] tracking-tight">
-                Joyería, relojería y taller propio.
-              </span>
-              <span className="block text-2xl md:text-3xl leading-[1.2] mt-4 lg:mt-6 text-background/90 lg:text-tierra">
-                Fabricamos alianzas, reparamos joyas y trabajamos con una selección que se renueva de forma permanente.
-              </span>
-            </h1>
-            <p className="font-body text-subtle md:text-body text-warm-100 lg:text-warm-800 max-w-[280px] sm:max-w-lg lg:max-w-md mb-item leading-relaxed drop-shadow-sm lg:drop-shadow-none w-full break-words">
-              Hace más de 40 años que trabajamos desde Río Grande.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-item w-full sm:w-auto">
-              <a 
-                href={getWaLink("Consultá por WhatsApp")}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Consultar por WhatsApp"
-                className="inline-flex items-center justify-center px-6 md:px-8 min-h-12 bg-action-primary text-warm-100 font-body text-tag font-semibold tracking-[0.16em] uppercase hover:bg-action-primary-hover transition-colors duration-150 ease-linear focus-visible:outline-accent text-center shadow-md lg:shadow-none"
-              >
-                Consultar por WhatsApp
-              </a>
-              <a 
-                href="#trust"
-                className="inline-flex items-center justify-center px-6 md:px-8 min-h-12 bg-transparent text-warm-100 lg:text-warm-800 border border-warm-100/60 lg:border-warm-800/40 font-body text-tag font-semibold tracking-[0.16em] uppercase hover:bg-warm-100/10 lg:hover:bg-warm-800/5 transition-colors duration-150 ease-linear focus-visible:outline-accent text-center shadow-sm lg:shadow-none backdrop-blur-sm lg:backdrop-blur-none"
-              >
-                Ver qué hacemos
-              </a>
+  const nextSlide = useCallback(() => {
+    setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+  }, []);
+
+  const prevSlide = useCallback(() => {
+    setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  }, []);
+
+  // Auto-play timer (6 seconds per slide)
+  useEffect(() => {
+    if (isPaused) return;
+    const interval = setInterval(nextSlide, 6000);
+    return () => clearInterval(interval);
+  }, [nextSlide, isPaused]);
+
+  return (
+    <section 
+      id="hero" 
+      className="relative w-full h-[calc(100dvh-150px)] min-h-[540px] max-h-[760px] bg-[#181716] overflow-hidden"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      {/* SLIDES (BACKGROUND IMAGE + BESPOKE POSITIONED TEXT OVERLAY) */}
+      {HERO_SLIDES.map((slide, index) => {
+        const isActive = index === currentSlide;
+        return (
+          <div
+            key={slide.id}
+            className={`absolute inset-0 w-full h-full transition-all duration-1000 ease-in-out ${
+              isActive ? 'opacity-100 scale-100 z-10 pointer-events-auto' : 'opacity-0 scale-105 z-0 pointer-events-none'
+            }`}
+          >
+            {/* Background Image */}
+            <img
+              src={slide.image}
+              alt={slide.title}
+              className={`absolute inset-0 w-full h-full object-cover opacity-75 transition-opacity ${
+                slide.imagePosition || 'object-center'
+              }`}
+            />
+
+            {/* Slide-specific Scrim for maximum legibility without drowning product */}
+            <div className={`absolute inset-0 pointer-events-none ${slide.scrim}`} />
+            {/* Soft vertical gradient to anchor header and controls */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60 pointer-events-none" />
+
+            {/* Bespoke Text Overlay positioned per slide focal point */}
+            <div className="absolute inset-0 z-20 max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 flex flex-col pointer-events-none">
+              <div className={`w-full h-full flex flex-col ${slide.containerPosition}`}>
+                <div className={`w-full ${slide.contentWidth} ${slide.textAlign} pointer-events-auto`}>
+                  <h1 className="font-heading text-white text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight tracking-tight mb-4 sm:mb-5 drop-shadow-md">
+                    {slide.title}
+                  </h1>
+                  <p className="font-body text-white/90 text-sm sm:text-base leading-relaxed font-light drop-shadow-sm">
+                    {slide.description}
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        );
+      })}
+
+      {/* BOTTOM-LEFT SQUARE ARROW CONTROLS (PANDORA STYLE: [ ← ] [ → ]) */}
+      <div className="absolute bottom-8 left-6 sm:bottom-12 sm:left-12 lg:left-20 z-30 flex items-center gap-3">
+        <button
+          onClick={prevSlide}
+          aria-label="Slide anterior"
+          className="w-11 h-11 border border-white/80 hover:bg-white/20 text-white flex items-center justify-center transition-all duration-200 active:scale-95 backdrop-blur-sm"
+        >
+          <ChevronLeft className="w-5 h-5 stroke-[1.5]" />
+        </button>
+        <button
+          onClick={nextSlide}
+          aria-label="Slide siguiente"
+          className="w-11 h-11 border border-white/80 hover:bg-white/20 text-white flex items-center justify-center transition-all duration-200 active:scale-95 backdrop-blur-sm"
+        >
+          <ChevronRight className="w-5 h-5 stroke-[1.5]" />
+        </button>
       </div>
 
-      {/* DESKTOP IMAGES GRID */}
-      <div className="hidden lg:grid col-span-7 grid-cols-2 grid-rows-2 gap-4 lg:h-[calc(100dvh-84px)] lg:mt-[84px] w-full relative pb-[var(--spacing-item)] lg:pt-[var(--spacing-item)] lg:pr-[max(2rem,calc(50vw-720px+2rem))]">
-
-        {/* Left tall image (spans 2 rows) */}
-        <div className="row-span-2 w-full h-full relative overflow-hidden rounded-xl bg-surface">
-          <img src="/hero1.avif" alt="Taller propio de Cuore joyería en Río Grande, Tierra del Fuego" className="w-full h-full object-cover" />
-        </div>
-        
-        {/* Top-right image */}
-        <div className="row-span-1 w-full h-full relative overflow-hidden rounded-xl bg-surface">
-          <img src="/hero2.avif" alt="Alianzas de boda fabricadas en plata 925 y oro 18kt en Cuore" className="w-full h-full object-cover object-center" />
-        </div>
-
-        {/* Bottom-right image */}
-        <div className="row-span-1 w-full h-full relative overflow-hidden rounded-xl bg-surface">
-          <img src="/hero3.avif" alt="Joyería en Cuore, Río Grande" className="w-full h-full object-cover" />
-        </div>
-      </div>
-
-    </Reveal>
+    </section>
   );
 }

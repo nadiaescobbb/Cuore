@@ -1,38 +1,36 @@
-
-
 import { getWaLink } from '../constants/wa';
 
 export function WorkshopSection() {
   return (
-    <section className="w-full bg-warm-100 relative pt-16 md:pt-20 lg:pt-24 pb-24 md:pb-32">
-      <div className="max-w-[1440px] mx-auto px-5 md:px-20">
+    <section className="w-full bg-[#FEFEFE] relative pt-20 md:pt-24 lg:pt-28 pb-24 md:pb-32 border-t border-[#E8E8E6]">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 w-full">
 
-          {/* CARD 1 - FABRICACIÓN PROPIA */}
-          <div id="workshop" className="flex flex-col w-full overflow-hidden bg-warm-200 border border-warm-300 rounded-[3px]">
+          {/* CARD 1 - FABRICACIÓN PROPIA / ALIANZAS */}
+          <div id="workshop" className="flex flex-col w-full overflow-hidden bg-[#F7F7F6] border border-[#E8E8E6]">
             {/* Top Image */}
-            <div className="w-full aspect-[4/3] relative overflow-hidden bg-warm-200">
+            <div className="w-full aspect-[4/3] relative overflow-hidden bg-[#E8E8E6]">
               <img
                 loading="lazy"
                 src="/alianzasrepair.avif"
-                alt="Trabajo artesanal en el taller de Cuore"
-                className="w-full h-full object-cover object-[center_80%]"
+                alt="Trabajo artesanal de alianzas en el taller de Cuore"
+                className="w-full h-full object-cover object-[center_80%] transition-transform duration-500 hover:scale-[1.03]"
               />
             </div>
 
             {/* Bottom Card Content */}
             <div className="w-full p-8 md:p-10 flex flex-col justify-between flex-1 items-start text-left gap-6">
               <div className="flex flex-col items-start gap-3 md:gap-4">
-                <span className="font-mono text-micro font-medium uppercase tracking-[0.2em] text-brand-gold">
-                  Fabricación propia
+                <span className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-[#9A0602]">
+                  Fabricación Propia
                 </span>
 
-                <h2 className="font-heading text-2xl md:text-h2 font-normal leading-tight text-warm-900">
-                  Alianzas: En oro 18kt · Plata con Oro · Plata 925
+                <h2 className="font-heading text-3xl md:text-4xl font-normal leading-tight text-[#111111]">
+                  Alianzas en oro 18kt, plata y combinaciones a medida
                 </h2>
 
-                <p className="font-body text-subtle md:text-body text-warm-800 leading-relaxed">
-                  Elegís el material, la medida y el grabado. Cada alianza se hace acá, en Río Grande.
+                <p className="font-body text-sm md:text-base text-[#333330] leading-relaxed">
+                  Elegís el metal noble, la medida exacta y el grabado personalizado. Cada par se elabora artesanalmente en nuestro taller de Río Grande.
                 </p>
               </div>
 
@@ -42,7 +40,7 @@ export function WorkshopSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Cotizar alianzas por WhatsApp"
-                className="w-fit px-8 py-4 bg-action-primary text-warm-100 font-body text-tag font-semibold tracking-[0.16em] uppercase flex items-center justify-center hover:bg-action-primary-hover transition-colors duration-150 ease-linear focus-visible:outline-accent mt-2"
+                className="inline-flex items-center justify-center px-7 py-3.5 bg-[#9A0602] hover:bg-[#7E0502] text-[#FEFEFE] font-body text-tag font-semibold tracking-[0.16em] uppercase rounded-full transition-all duration-150 ease-linear shadow-md hover:scale-[1.02] active:scale-95 focus-visible:outline-accent mt-2"
               >
                 Cotizar alianzas
               </a>
@@ -50,30 +48,30 @@ export function WorkshopSection() {
           </div>
 
           {/* CARD 2 - REPARACIONES */}
-          <div id="repairs" className="flex flex-col w-full overflow-hidden bg-warm-200 border border-warm-300 rounded-[3px]">
+          <div id="repairs" className="flex flex-col w-full overflow-hidden bg-[#F7F7F6] border border-[#E8E8E6]">
             {/* Top Image */}
-            <div className="w-full aspect-[4/3] relative overflow-hidden bg-warm-200">
+            <div className="w-full aspect-[4/3] relative overflow-hidden bg-[#E8E8E6]">
               <img
                 loading="lazy"
                 src="/repair_workshop.png"
-                alt="Servicio de reparación de joyas"
-                className="w-full h-full object-cover object-[center_65%]"
+                alt="Servicio de reparación de joyas en Cuore"
+                className="w-full h-full object-cover object-[center_65%] transition-transform duration-500 hover:scale-[1.03]"
               />
             </div>
 
             {/* Bottom Card Content */}
             <div className="w-full p-8 md:p-10 flex flex-col justify-between flex-1 items-start text-left gap-6">
               <div className="flex flex-col items-start gap-3 md:gap-4">
-                <span className="font-mono text-micro font-medium uppercase tracking-[0.2em] text-brand-gold">
-                  Reparaciones
+                <span className="font-body text-xs font-semibold uppercase tracking-[0.16em] text-[#9A0602]">
+                  Servicio Técnico & Restauración
                 </span>
 
-                <h2 className="font-heading text-2xl md:text-h2 font-normal leading-tight text-warm-900">
-                  Reparamos las piezas que querés usar.
+                <h2 className="font-heading text-3xl md:text-4xl font-normal leading-tight text-[#111111]">
+                  Reparamos las piezas que más querés usar
                 </h2>
 
-                <p className="font-body text-subtle md:text-body text-warm-800 leading-relaxed">
-                  Joyas en plata y oro. Si algo se rompió o necesita un ajuste, traelo y lo arreglamos acá.
+                <p className="font-body text-sm md:text-base text-[#333330] leading-relaxed">
+                  Especialistas en joyas de plata y oro. Ajustes de tamaño, soldaduras, engastes y pulidos con garantía propia en el acto o taller local.
                 </p>
               </div>
 
@@ -83,7 +81,7 @@ export function WorkshopSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Consultá por una reparación por WhatsApp"
-                className="w-fit px-8 py-4 bg-action-primary text-warm-100 font-body text-tag font-semibold tracking-[0.16em] uppercase flex items-center justify-center hover:bg-action-primary-hover transition-colors duration-150 ease-linear focus-visible:outline-accent mt-2"
+                className="inline-flex items-center justify-center px-7 py-3.5 bg-[#9A0602] hover:bg-[#7E0502] text-[#FEFEFE] font-body text-tag font-semibold tracking-[0.16em] uppercase rounded-full transition-all duration-150 ease-linear shadow-md hover:scale-[1.02] active:scale-95 focus-visible:outline-accent mt-2"
               >
                 Consulta por reparación
               </a>

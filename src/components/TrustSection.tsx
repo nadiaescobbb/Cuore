@@ -1,19 +1,20 @@
-
 import { SwatchCard } from './ui/SwatchCard';
 import { swatchItems } from '../data/swatches';
 
 export function TrustSection() {
   return (
-    <section id="trust" className="bg-background relative pt-16 md:pt-20 lg:pt-24 pb-24 md:pb-28 lg:pb-32">
+    <section id="trust" className="bg-[#FEFEFE] relative pt-20 md:pt-24 lg:pt-28 pb-24 md:pb-32">
       <div className="max-w-[1440px] mx-auto px-5 md:px-12 lg:px-20">
         
         {/* Encabezado de Sección */}
-        <h2 className="font-heading text-3xl md:text-h2-lg font-normal leading-tight text-warm-900 text-center mb-10 lg:mb-14">
-          Por qué elegir Cuore.
-        </h2>
+        <div className="max-w-2xl mx-auto text-center mb-12 lg:mb-16">
+          <h2 className="font-heading text-4xl md:text-5xl font-normal leading-tight text-[#111111]">
+            Por qué elegir Cuore
+          </h2>
+        </div>
 
-        {/* Muestrario Grid (6 columnas en desktop, 1 columna en mobile, items-stretch) */}
-        <div className="grid grid-cols-1 md:grid-cols-6 gap-4 md:gap-5 w-full items-stretch">
+        {/* Muestrario Grid (6 columnas en desktop, 1 columna en mobile) */}
+        <div className="grid grid-cols-1 md:grid-cols-6 gap-5 md:gap-6 w-full items-stretch">
           {swatchItems.map((item) => (
             <SwatchCard
               key={item.id}
@@ -33,4 +34,3 @@ export function TrustSection() {
     </section>
   );
 }
-
