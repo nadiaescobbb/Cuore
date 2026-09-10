@@ -6,10 +6,9 @@ interface HeroSlide {
   image: string;
   title: string;
   description: string;
+  ctaText: string;
+  ctaHref: string;
   imagePosition?: string;
-  containerPosition: string;
-  textAlign: string;
-  contentWidth: string;
   scrim: string;
 }
 
@@ -17,39 +16,32 @@ const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'slide-anillo',
     image: '/baner-anillos-hero.avif',
-    title: 'LA FORMA DE UN SÍ ETERNO',
-    description: 'Alianzas y anillos de compromiso creados con metales nobles y dedicación artesanal.',
-    // Mobile focal point shifts slightly right towards the ring so it stays uncropped
+    title: 'ALIANZAS FABRICADAS EN NUESTRO TALLER',
+    description: 'Piezas a medida en oro 18kt y plata 925 con grabado artesanal incluido.',
+    ctaText: 'VER ALIANZAS',
+    ctaHref: '#categories',
     imagePosition: 'object-[70%_center] sm:object-center',
-    // Position text on the left/center-left, keeping the entire right half (ring) completely unobstructed
-    containerPosition: 'justify-start sm:justify-center items-start pt-14 sm:pt-0',
-    textAlign: 'text-left',
-    contentWidth: 'max-w-sm sm:max-w-md lg:max-w-lg',
-    scrim: 'bg-gradient-to-r from-black/85 via-black/50 to-transparent sm:from-black/80 sm:via-black/45 sm:to-black/20',
+    scrim: 'bg-gradient-to-r from-black/65 via-black/30 to-transparent sm:from-black/60 sm:via-black/25 sm:to-transparent',
   },
   {
     id: 'slide-casio',
     image: '/hero-banner-casio.jpg',
-    title: 'PRECISIÓN Y ESTILO EN TU MUÑECA',
-    description: 'Colección de Casio, G-Shock y Edifice con precisión técnica y respaldo oficial.',
+    title: 'CASIO, G-SHOCK Y EDIFICE',
+    description: 'Línea original con garantía oficial y respaldo técnico directo en Río Grande.',
+    ctaText: 'VER RELOJES',
+    ctaHref: '#watches',
     imagePosition: 'object-center',
-    // Placed in upper-left to sit over model's shoulder/negative space, completely avoiding the CASIO logo below and clearing the face -> arm -> watch visual flow
-    containerPosition: 'justify-start items-start pt-10 sm:pt-14 lg:pt-16',
-    textAlign: 'text-left',
-    contentWidth: 'max-w-xs sm:max-w-md lg:max-w-lg',
-    scrim: 'bg-gradient-to-r from-black/90 via-black/50 to-transparent',
+    scrim: 'bg-gradient-to-r from-black/70 via-black/35 to-transparent sm:from-black/65 sm:via-black/30 sm:to-transparent',
   },
   {
     id: 'slide-taller',
     image: '/hero2.avif',
-    title: 'ARTE Y TRADICIÓN EN CADA PIEZA',
-    description: 'Restauración, diseño a medida y fabricación propia con cuatro décadas de oficio.',
+    title: 'REPARACIÓN, GRABADO Y RESTAURACIÓN',
+    description: 'Servicio en taller propio respaldado por más de 40 años de oficio.',
+    ctaText: 'VER TALLER',
+    ctaHref: '#workshop',
     imagePosition: 'object-center',
-    // Text on the left over neutral backdrop and cuff, leaving the centered diamond ring and Cuore logo in top-right completely clear
-    containerPosition: 'justify-start sm:justify-center items-start pt-14 sm:pt-0',
-    textAlign: 'text-left',
-    contentWidth: 'max-w-sm sm:max-w-md lg:max-w-lg',
-    scrim: 'bg-gradient-to-r from-black/85 via-black/45 to-transparent sm:from-black/80 sm:via-black/40 sm:to-black/20',
+    scrim: 'bg-gradient-to-r from-black/65 via-black/30 to-transparent sm:from-black/60 sm:via-black/25 sm:to-transparent',
   },
 ];
 
@@ -89,30 +81,36 @@ export function Hero() {
               isActive ? 'opacity-100 scale-100 z-10 pointer-events-auto' : 'opacity-0 scale-105 z-0 pointer-events-none'
             }`}
           >
-            {/* Background Image */}
+            {/* Background Image with increased brightness and life */}
             <img
               src={slide.image}
               alt={slide.title}
-              className={`absolute inset-0 w-full h-full object-cover opacity-75 transition-opacity ${
+              className={`absolute inset-0 w-full h-full object-cover opacity-85 sm:opacity-90 transition-opacity ${
                 slide.imagePosition || 'object-center'
               }`}
             />
 
-            {/* Slide-specific Scrim for maximum legibility without drowning product */}
+            {/* Softened lateral scrim: preserves high text contrast without crushing photographic details */}
             <div className={`absolute inset-0 pointer-events-none ${slide.scrim}`} />
-            {/* Soft vertical gradient to anchor header and controls */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60 pointer-events-none" />
+            {/* Gentle vertical vignette to anchor header and controls */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/40 pointer-events-none" />
 
-            {/* Bespoke Text Overlay positioned per slide focal point */}
+            {/* Text Overlay with Identical Height & Left Alignment Across All Slides */}
             <div className="absolute inset-0 z-20 max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 flex flex-col pointer-events-none">
-              <div className={`w-full h-full flex flex-col ${slide.containerPosition}`}>
-                <div className={`w-full ${slide.contentWidth} ${slide.textAlign} pointer-events-auto`}>
+              <div className="w-full h-full flex flex-col justify-start items-start pt-12 sm:pt-16 lg:pt-20">
+                <div className="w-full max-w-sm sm:max-w-md lg:max-w-lg text-left pointer-events-auto">
                   <h1 className="font-heading text-white text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight tracking-tight mb-4 sm:mb-5 drop-shadow-md">
                     {slide.title}
                   </h1>
-                  <p className="font-body text-white/90 text-sm sm:text-base leading-relaxed font-light drop-shadow-sm">
+                  <p className="font-body text-white/90 text-sm sm:text-base leading-relaxed font-light drop-shadow-sm mb-5 sm:mb-6">
                     {slide.description}
                   </p>
+                  <a
+                    href={slide.ctaHref}
+                    className="inline-flex items-center justify-center px-7 py-3 bg-[#9A0602] hover:bg-[#7E0502] text-[#FEFEFE] font-body text-xs font-semibold tracking-[0.18em] uppercase rounded-full transition-all duration-150 ease-out shadow-md hover:scale-[1.02] active:scale-95 w-fit"
+                  >
+                    <span>{slide.ctaText}</span>
+                  </a>
                 </div>
               </div>
             </div>

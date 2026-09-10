@@ -25,7 +25,7 @@ export function Navbar() {
       <header className="sticky top-0 left-0 right-0 z-40 w-full bg-[#FEFEFE] border-b border-[#E8E8E6] shadow-sm">
         
         {/* TOP TIER: Search (Left) | Centered Logo | Actions (Right) */}
-        <div className="max-w-[1440px] mx-auto px-6 md:px-14 lg:px-20 h-20 md:h-24 flex items-center justify-between relative border-b border-neutral-100/80">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-14 lg:px-20 h-22 md:h-26 lg:h-28 flex items-center justify-between relative border-b border-neutral-100/80">
           
           {/* Mobile Hamburger Toggle Button (Left on Mobile) */}
           <button
@@ -52,7 +52,7 @@ export function Navbar() {
             </button>
           </div>
 
-          {/* Center: Brand Logo */}
+          {/* Center: Brand Logo (Enlarged +25-30% for unmistakable heart presence) */}
           <a 
             href="#" 
             className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 focus-visible:outline-[#9A0602] p-1 inline-flex items-center justify-center transition-transform hover:scale-105 active:scale-95" 
@@ -61,7 +61,7 @@ export function Navbar() {
             <img
               src="/cuorelogorojoo.png"
               alt="Logo de Cuore joyería y relojería"
-              className="h-14 sm:h-16 md:h-18 lg:h-20 w-auto object-contain py-1"
+              className="h-[68px] sm:h-[78px] md:h-[90px] lg:h-[102px] xl:h-[108px] w-auto object-contain py-1"
             />
           </a>
 
@@ -89,17 +89,17 @@ export function Navbar() {
 
         </div>
 
-        {/* BOTTOM TIER: Centered Category Bar with Chevrons (Desktop) */}
-        <nav className="hidden lg:flex items-center justify-center gap-10 xl:gap-12 py-4 bg-[#FEFEFE] text-[#111111] font-body text-[12px] uppercase tracking-[0.22em]">
+        {/* BOTTOM TIER: Centered Category Bar with Enhanced Legibility and Breathing Room */}
+        <nav className="hidden lg:flex items-center justify-center gap-7 xl:gap-10 py-4 sm:py-5 bg-[#FEFEFE] text-[#111111] font-body text-[13.5px] xl:text-[14px] uppercase tracking-[0.16em]">
           {cuoreNavCategories.map((item) => (
             <div key={item.label} className="relative group py-1">
               <a
                 href={item.href}
-                className="flex items-center gap-1.5 font-medium hover:text-[#9A0602] transition-colors py-1 focus-visible:outline-[#9A0602]"
+                className="flex items-center gap-2 font-medium hover:text-[#9A0602] transition-colors py-1.5 px-1 focus-visible:outline-[#9A0602]"
               >
                 <span>{item.label}</span>
                 {item.hasDropdown && (
-                  <ChevronDown className="w-3.5 h-3.5 text-neutral-400 group-hover:text-[#9A0602] transition-transform duration-300 group-hover:rotate-180" />
+                  <ChevronDown className="w-4 h-4 text-neutral-400 group-hover:text-[#9A0602] transition-transform duration-300 group-hover:rotate-180" />
                 )}
               </a>
 
@@ -111,7 +111,7 @@ export function Navbar() {
                       <a
                         key={subItem.label}
                         href={subItem.href}
-                        className="px-5 py-2.5 text-[11px] tracking-[0.16em] text-neutral-600 hover:text-[#9A0602] hover:bg-neutral-50 transition-colors uppercase font-medium"
+                        className="px-5 py-2.5 text-[12px] tracking-[0.14em] text-neutral-700 hover:text-[#9A0602] hover:bg-neutral-50 transition-colors uppercase font-medium"
                       >
                         {subItem.label}
                       </a>
@@ -154,7 +154,7 @@ export function Navbar() {
         <div className="lg:hidden fixed inset-0 z-50 bg-[#FEFEFE] flex flex-col justify-between h-screen w-screen px-6 py-8 overflow-y-auto animate-fade-up">
           
           <div className="flex items-center justify-between border-b border-neutral-100 pb-4">
-            <img src="/cuorelogorojoo.png" alt="Logo Cuore" className="h-12 w-auto object-contain" />
+            <img src="/cuorelogorojoo.png" alt="Logo Cuore" className="h-16 w-auto object-contain" />
             <button
               onClick={() => setIsOpen(false)}
               className="p-2 text-[#111111] rounded-full active:scale-95"
