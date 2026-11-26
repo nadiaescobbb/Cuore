@@ -127,7 +127,6 @@ function Joyeria() {
   return (
     <main className="jewelry-page">
       <div className="jewelry-container">
-        {/* Encabezado y filtros */}
         <section className="jewelry-intro">
           <div className="jewelry-intro__content">
             <h1>Joyería</h1>
@@ -162,7 +161,6 @@ function Joyeria() {
           </div>
         </section>
 
-        {/* Alianzas destacadas */}
         {showFeaturedAlliance && (
           <section
             className="jewelry-featured"
@@ -194,13 +192,13 @@ function Joyeria() {
                 rel="noopener noreferrer"
                 className="jewelry-arrow-link"
               >
-                Consultar por alianzas <span aria-hidden="true">→</span>
+                Consultar por alianzas
+                <span aria-hidden="true">→</span>
               </a>
             </div>
           </section>
         )}
 
-        {/* Catálogo */}
         {visibleProducts.length > 0 ? (
           <section
             className="jewelry-grid"

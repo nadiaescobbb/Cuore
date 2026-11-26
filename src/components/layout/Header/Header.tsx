@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from "react";
+﻿
+import { useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import "./Header.css";
@@ -26,6 +27,10 @@ export default function Header() {
   useEffect(() => {
     if (!isMenuOpen) return;
 
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setIsMenuOpen(false);
@@ -35,6 +40,7 @@ export default function Header() {
     document.addEventListener("keydown", handleKeyDown);
 
     return () => {
+      document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isMenuOpen]);
@@ -46,7 +52,10 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <nav className="desktop-navigation" aria-label="Navegación principal">
+        <nav
+          className="desktop-navigation"
+          aria-label="Navegación principal"
+        >
           <div className="navigation-group navigation-left">
             {leftNavigation.map((item) => (
               <NavLink
@@ -134,13 +143,13 @@ export default function Header() {
             aria-label="Navegación móvil"
           >
             <div className="mobile-menu-links">
-              {mobileNavigation.map((item, index) => (
+              {mobileNavigation.map((item) => (
                 <Link
                   key={item.path}
                   to={item.path}
                   onClick={closeMenu}
                   className={
-                    index === 5
+                    item.path === "/#ubicacion"
                       ? "mobile-menu-link location-link"
                       : "mobile-menu-link"
                   }

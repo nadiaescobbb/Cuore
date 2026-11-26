@@ -66,6 +66,7 @@
 
 .jewelry-filter {
   position: relative;
+  flex-shrink: 0;
   padding: 0 0 8px;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -164,6 +165,12 @@
   text-decoration: underline;
 }
 
+.jewelry-arrow-link:focus-visible,
+.jewelry-featured__image:focus-visible {
+  outline: 2px solid #cc0102;
+  outline-offset: 5px;
+}
+
 /* Product grid */
 
 .jewelry-grid {
@@ -240,6 +247,11 @@
   text-decoration: underline;
 }
 
+.jewelry-product:focus-visible {
+  outline: 2px solid #cc0102;
+  outline-offset: 5px;
+}
+
 .jewelry-empty {
   margin: 0;
   color: #595959;
@@ -248,7 +260,7 @@
   line-height: 1.6;
 }
 
-/* Responsive */
+/* Responsive: tablet */
 
 @media (max-width: 900px) {
   .jewelry-container {
@@ -264,6 +276,8 @@
     row-gap: 40px;
   }
 }
+
+/* Responsive: mobile */
 
 @media (max-width: 767px) {
   .jewelry-container {
@@ -291,8 +305,19 @@
   }
 
   .jewelry-filters {
-    width: 100%;
-    gap: 20px 24px;
+    width: calc(100% + 32px);
+    margin-right: -16px;
+    padding: 0 16px 8px;
+    flex-wrap: nowrap;
+    gap: 24px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .jewelry-filters::-webkit-scrollbar {
+    display: none;
   }
 
   .jewelry-filter {
@@ -342,15 +367,23 @@
   }
 }
 
+/* Responsive: small mobile */
+
 @media (max-width: 360px) {
   .jewelry-filters {
-    column-gap: 16px;
+    column-gap: 20px;
   }
 
   .jewelry-grid {
-    grid-template-columns: 1fr;
+    gap: 28px 12px;
+  }
+
+  .jewelry-product__info h2 {
+    font-size: 14px;
   }
 }
+
+/* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
   .jewelry-page *,

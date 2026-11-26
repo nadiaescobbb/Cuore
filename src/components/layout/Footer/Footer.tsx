@@ -1,4 +1,5 @@
-﻿import { Link } from "react-router-dom";
+﻿
+import { Link } from "react-router-dom";
 import "./Footer.css";
 
 const navigation = [
@@ -22,8 +23,7 @@ export default function Footer() {
           </Link>
 
           <p>
-            Más de 40 años acompañando momentos
-            importantes.
+            Más de 40 años acompañando momentos importantes.
           </p>
         </div>
 
@@ -50,19 +50,25 @@ export default function Footer() {
           <a
             href="https://www.instagram.com/joyeria.relojeria.cuore/"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             Instagram ↗
           </a>
 
-          <a href="https://wa.me/5492964557378">
+          <a
+            href="https://wa.me/5492964557378"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             WhatsApp ↗
           </a>
         </div>
       </div>
 
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} Cuore Joyería y Relojería</span>
+        <span>
+          © {new Date().getFullYear()} Cuore Joyería y Relojería
+        </span>
         <span>Río Grande · Tierra del Fuego</span>
       </div>
     </footer>

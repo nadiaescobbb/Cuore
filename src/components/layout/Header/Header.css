@@ -1,4 +1,5 @@
-﻿.site-header {
+﻿
+.site-header {
   position: sticky;
   top: 0;
   z-index: 100;
@@ -47,6 +48,7 @@
   font-weight: 500;
   letter-spacing: 0.045em;
   white-space: nowrap;
+  text-decoration: none;
   transition: color 180ms ease;
 }
 
@@ -77,13 +79,21 @@
   display: none;
 }
 
+.header-link:focus-visible,
+.menu-toggle:focus-visible,
+.mobile-menu-link:focus-visible,
+.mobile-header-logo:focus-visible {
+  outline: 2px solid #cc0102;
+  outline-offset: 4px;
+}
+
 @media (max-width: 900px) {
   .site-header {
     height: 64px;
   }
 
   .header-inner {
-    padding: 0 20px;
+    padding-inline: 16px;
   }
 
   .desktop-navigation {
@@ -156,7 +166,8 @@
     justify-content: space-between;
     width: min(86%, 420px);
     height: 100%;
-    padding: 32px 24px 28px;
+    max-height: calc(100dvh - 64px);
+    padding: 28px 24px 24px;
     overflow-y: auto;
     background: #ffffff;
     animation: menu-enter 180ms ease-out;
@@ -175,6 +186,7 @@
     color: #262626;
     font-family: var(--font-heading);
     font-size: 25px;
+    text-decoration: none;
     border-bottom: 1px solid #e5e5e5;
   }
 

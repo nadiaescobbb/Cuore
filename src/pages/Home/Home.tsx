@@ -57,8 +57,8 @@ function Home() {
 
         <div className="home-container">
           <div className="home-hero__content">
-            <h1>Más de 40 años de trayectoria: en
-                este amado rubro
+            <h1>
+              Más de 40 años de trayectoria: en este amado rubro
             </h1>
 
             <div className="home-hero__description">
@@ -76,7 +76,10 @@ function Home() {
       </section>
 
       {/* Beneficios */}
-      <section className="home-benefits" aria-label="Información de Cuore">
+      <section
+        className="home-benefits"
+        aria-label="Información de Cuore"
+      >
         <div className="home-benefits__inner home-container">
           <p>Envíos dentro de Tierra del Fuego</p>
           <p>3 y 6 cuotas sin interés</p>
@@ -109,8 +112,8 @@ function Home() {
               </div>
 
               <p>
-                Piezas en plata 925 y oro 18 kt: alianzas, anillos, collares,
-                pulseras y aros.
+                Piezas en plata 925 y oro 18 kt: alianzas, anillos,
+                collares, pulseras y aros.
               </p>
             </article>
 
@@ -135,8 +138,8 @@ function Home() {
               </div>
 
               <p>
-                Relojes clásicos y deportivos para uso diario o regalo, con
-                servicio técnico propio.
+                Relojes clásicos y deportivos para uso diario o regalo,
+                con servicio técnico propio.
               </p>
             </article>
           </div>
@@ -181,8 +184,8 @@ function Home() {
           <div className="home-christmas__content">
             <h2>Navidad en Cuore</h2>
             <p>
-              Joyas y relojes para regalar. Podés pagarlos en 3 y 6 cuotas sin
-              interés y los enviamos dentro de Tierra del Fuego.
+              Joyas y relojes para regalar. Podés pagarlos en 3 y 6
+              cuotas sin interés y los enviamos dentro de Tierra del Fuego.
             </p>
             <Link to="/navidad" className="home-button">
               Ver selección de Navidad
@@ -235,7 +238,7 @@ function Home() {
       </section>
 
       {/* Ubicación */}
-      <section className="home-location" id="historia">
+      <section className="home-location" id="ubicacion">
         <div className="home-container">
           <div className="home-location__inner">
             <div className="home-location__intro">

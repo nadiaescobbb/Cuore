@@ -64,7 +64,10 @@ function Christmas() {
         </a>
       </section>
 
-      <section className="christmas-benefits" aria-label="Beneficios de compra">
+      <section
+        className="christmas-benefits"
+        aria-label="Beneficios de compra"
+      >
         <div className="christmas-benefits__inner">
           <span>3 y 6 cuotas sin interés</span>
           <span>Envíos dentro de Tierra del Fuego</span>
@@ -122,7 +125,11 @@ function Christmas() {
                 key={product.name}
               >
                 <div className="christmas-product__image">
-                  <img src={product.image} alt={product.name} loading="lazy" />
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    loading="lazy"
+                  />
                 </div>
 
                 <div className="christmas-product__info">

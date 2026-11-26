@@ -1,4 +1,5 @@
-﻿.site-footer {
+﻿
+.site-footer {
   width: 100%;
   padding: 64px 48px 24px;
   color: #262626;
@@ -62,6 +63,7 @@
 }
 
 .footer-column a {
+  text-decoration: none;
   transition: color 180ms ease;
 }
 
@@ -94,16 +96,40 @@
 
   .footer-main {
     grid-template-columns: 1fr;
-    gap: 36px;
-    padding-bottom: 40px;
+    gap: 32px;
+    padding-bottom: 36px;
+  }
+
+  .footer-brand img {
+    width: 120px;
   }
 
   .footer-brand p {
     margin-top: 14px;
   }
 
+  .footer-column {
+    gap: 10px;
+  }
+
+  .footer-column h2 {
+    margin-bottom: 4px;
+  }
+
+  .footer-column nav {
+    gap: 10px;
+  }
+
   .footer-bottom {
     flex-direction: column;
     gap: 8px;
+    padding-top: 16px;
+    line-height: 1.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-column a {
+    transition: none;
   }
 }
