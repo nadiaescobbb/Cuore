@@ -1,0 +1,70 @@
+﻿import { Link } from "react-router-dom";
+import "./Footer.css";
+
+const navigation = [
+  { label: "Joyería", path: "/joyeria" },
+  { label: "Relojería", path: "/relojeria" },
+  { label: "Taller propio", path: "/taller" },
+  { label: "Compramos oro", path: "/compramos-oro" },
+  { label: "Navidad", path: "/navidad" },
+];
+
+export default function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="footer-main">
+        <div className="footer-brand">
+          <Link to="/" aria-label="Cuore - Inicio">
+            <img
+              src="/cuorelogorojoo.png"
+              alt="Cuore Joyería y Relojería"
+            />
+          </Link>
+
+          <p>
+            Más de 40 años acompañando momentos
+            importantes.
+          </p>
+        </div>
+
+        <div className="footer-column">
+          <h2>Explorá Cuore</h2>
+
+          <nav aria-label="Navegación del pie de página">
+            {navigation.map((item) => (
+              <Link key={item.path} to={item.path}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+
+        <div className="footer-column">
+          <h2>Encontranos</h2>
+
+          <address>
+            <p>Av. Manuel Belgrano 616</p>
+            <p>Río Grande, Tierra del Fuego</p>
+          </address>
+
+          <a
+            href="https://www.instagram.com/joyeria.relojeria.cuore/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Instagram ↗
+          </a>
+
+          <a href="https://wa.me/5492964557378">
+            WhatsApp ↗
+          </a>
+        </div>
+      </div>
+
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} Cuore Joyería y Relojería</span>
+        <span>Río Grande · Tierra del Fuego</span>
+      </div>
+    </footer>
+  );
+}

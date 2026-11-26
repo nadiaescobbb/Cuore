@@ -1,0 +1,370 @@
+
+.christmas {
+  width: 100%;
+  background: #ffffff;
+  color: #262626;
+}
+
+.christmas-intro {
+  width: min(100% - 48px, 1280px);
+  margin: 0 auto;
+  padding: 48px 0 32px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.christmas-intro__content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.christmas-intro h1 {
+  margin: 0;
+  font-family: "Crimson Pro", serif;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.christmas-intro p {
+  margin: 0;
+  color: #595959;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.christmas-intro__link,
+.christmas-contact__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #cc0102;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.christmas-intro__link {
+  flex-shrink: 0;
+  padding-bottom: 4px;
+}
+
+.christmas-intro__link:hover,
+.christmas-contact__link:hover {
+  color: #9f0001;
+  text-decoration: underline;
+}
+
+.christmas-benefits {
+  background: #f5f3f3;
+}
+
+.christmas-benefits__inner {
+  width: min(100% - 48px, 1280px);
+  min-height: 56px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.christmas-benefits__inner span {
+  padding: 0 24px;
+  color: #262626;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.christmas-benefits__inner span + span {
+  border-left: 1px solid #e5e5e5;
+}
+
+.christmas-content {
+  width: min(100% - 48px, 1280px);
+  margin: 0 auto;
+  padding: 72px 0 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 96px;
+}
+
+.christmas-featured,
+.christmas-contact {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  gap: 48px;
+}
+
+.christmas-featured__image {
+  grid-column: span 6;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #f5f3f3;
+}
+
+.christmas-featured__image img,
+.christmas-contact__image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+.christmas-featured__info {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.christmas-eyebrow {
+  color: #cc0102;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.christmas-featured h2,
+.christmas-contact h2 {
+  margin: 0;
+  font-family: "Crimson Pro", serif;
+  font-size: clamp(32px, 3.5vw, 44px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.christmas-featured__info p,
+.christmas-contact__info p {
+  max-width: 560px;
+  margin: 0;
+  color: #595959;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.christmas-button {
+  min-height: 48px;
+  margin-top: 4px;
+  padding: 12px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #cc0102;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 150ms ease;
+}
+
+.christmas-button:hover {
+  background: #9f0001;
+}
+
+.christmas-products {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  scroll-margin-top: 120px;
+}
+
+.christmas-products > h2 {
+  margin: 0;
+  font-family: "Crimson Pro", serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.christmas-products__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+  align-items: stretch;
+}
+
+.christmas-product {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  color: #262626;
+  text-decoration: none;
+}
+
+.christmas-product__image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 16px;
+  overflow: hidden;
+  background: #f5f3f3;
+}
+
+.christmas-product__image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 240ms ease;
+}
+
+.christmas-product:hover .christmas-product__image img {
+  transform: scale(1.02);
+}
+
+.christmas-product__info {
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+.christmas-product__info h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: color 150ms ease;
+}
+
+.christmas-product__info p {
+  margin: 0;
+  color: #595959;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.christmas-product__action {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #cc0102;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.christmas-product:hover .christmas-product__info h3,
+.christmas-product:hover .christmas-product__action {
+  color: #9f0001;
+}
+
+.christmas-product:hover .christmas-product__action {
+  text-decoration: underline;
+}
+
+.christmas-contact__image {
+  grid-column: span 5;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #f5f3f3;
+}
+
+.christmas-contact__info {
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.christmas-contact__link {
+  margin-top: 4px;
+}
+
+/* Responsive */
+
+@media (max-width: 1024px) {
+  .christmas-products__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .christmas-content {
+    gap: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .christmas-intro {
+    padding: 40px 0 28px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .christmas-intro__link {
+    padding-bottom: 0;
+  }
+
+  .christmas-benefits__inner {
+    padding: 16px 0;
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .christmas-benefits__inner span {
+    padding: 0;
+  }
+
+  .christmas-benefits__inner span + span {
+    border: 0;
+  }
+
+  .christmas-content {
+    padding: 48px 0 72px;
+    gap: 72px;
+  }
+
+  .christmas-featured,
+  .christmas-contact {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .christmas-featured__image,
+  .christmas-featured__info,
+  .christmas-contact__image,
+  .christmas-contact__info {
+    grid-column: 1;
+  }
+
+  .christmas-featured__info,
+  .christmas-contact__info {
+    gap: 16px;
+  }
+
+  .christmas-products__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 16px;
+  }
+
+  .christmas-products > h2 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 380px) {
+  .christmas-intro,
+  .christmas-benefits__inner,
+  .christmas-content {
+    width: calc(100% - 32px);
+  }
+
+  .christmas-products__grid {
+    gap: 28px 12px;
+  }
+
+  .christmas-product__info h3 {
+    font-size: 14px;
+  }
+}
