@@ -1,9 +1,16 @@
+/*
+  Home — Cuore
+  Usa los tokens definidos en index.css (@theme):
+  --color-white, --color-surface, --color-brand, --color-brand-hover,
+  --color-text, --color-border, --font-heading, --font-body
+*/
 
 .home {
   width: 100%;
   overflow: clip;
-  background: #ffffff;
-  color: #262626;
+  background: var(--color-white);
+  color: var(--color-text);
+  font-family: var(--font-body);
 }
 
 .home-container {
@@ -18,7 +25,7 @@
   object-fit: cover;
 }
 
-/* Shared links and buttons */
+/* Botones y enlaces compartidos */
 
 .home-button {
   display: inline-flex;
@@ -29,9 +36,9 @@
   padding: 16px 24px;
   border: 0;
   border-radius: 4px;
-  background: #cc0102;
-  color: #ffffff;
-  font-family: "Inter", sans-serif;
+  background: var(--color-brand);
+  color: var(--color-white);
+  font-family: var(--font-body);
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
@@ -40,15 +47,15 @@
 }
 
 .home-button:hover {
-  background: #9f0001;
+  background: var(--color-brand-hover);
 }
 
 .home-arrow-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #cc0102;
-  font-family: "Inter", sans-serif;
+  color: var(--color-brand);
+  font-family: var(--font-body);
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
@@ -57,23 +64,30 @@
 
 .home-arrow-link:hover {
   text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* Hero */
 
 .home-hero {
-  background: #ffffff;
+  background: var(--color-white);
 }
 
 .home-hero__image {
+  /* Poné acá ancho / alto del archivo hero.webp ya recortado (ej. 5 / 2). */
+  --hero-ratio: 5 / 2;
   width: 100%;
-  aspect-ratio: 2 / 1;
+  height: auto;
+  aspect-ratio: var(--hero-ratio);
+  max-height: 80svh;
   overflow: hidden;
-  background: #f5f3f3;
+  background: var(--color-surface);
 }
 
+/* Si el archivo tiene la misma proporción que --hero-ratio, no se recorta nada.
+   Si hay que recortar, el segundo valor (0–100%) decide qué parte se ve. */
 .home-hero__image img {
-  object-position: 50% 35%;
+  object-position: 50% 45%;
 }
 
 .home-hero__content {
@@ -87,7 +101,7 @@
 .home-hero h1 {
   max-width: 760px;
   margin: 0;
-  font-family: "Crimson Pro", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 64px;
   font-weight: 600;
   line-height: 1.06;
@@ -105,17 +119,17 @@
   max-width: 440px;
   margin: 0 0 24px;
   color: rgb(38 38 38 / 80%);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   font-weight: 400;
   line-height: 1.5;
   text-wrap: pretty;
 }
 
-/* Benefits strip */
+/* Franja de datos */
 
 .home-benefits {
-  background: #f5f3f3;
+  background: var(--color-surface);
 }
 
 .home-benefits__inner {
@@ -126,16 +140,17 @@
 }
 
 .home-benefits__inner > * {
+  margin: 0;
   padding-inline: 24px;
-  color: #262626;
-  font-family: "Inter", sans-serif;
+  color: var(--color-text);
+  font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.5;
   text-align: center;
 }
 
 .home-benefits__inner > * + * {
-  border-left: 1px solid #e5e5e5;
+  border-left: 1px solid var(--color-border);
 }
 
 .home-benefits__inner a {
@@ -143,10 +158,10 @@
 }
 
 .home-benefits__inner a:hover {
-  color: #cc0102;
+  color: var(--color-brand);
 }
 
-/* Main categories */
+/* Categorías principales */
 
 .home-categories {
   padding-block: 80px;
@@ -170,15 +185,7 @@
   aspect-ratio: 4 / 5;
   overflow: hidden;
   border-radius: 8px;
-  background: #f5f3f3;
-}
-
-.home-category__image img {
-  transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-.home-category__image:hover img {
-  transform: scale(1.025);
+  background: var(--color-surface);
 }
 
 .home-category__heading {
@@ -191,7 +198,7 @@
 
 .home-category__heading h2 {
   margin: 0;
-  font-family: "Crimson Pro", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 32px;
   font-weight: 600;
   line-height: 1.16;
@@ -202,12 +209,12 @@
   max-width: 440px;
   margin: 0;
   color: rgb(38 38 38 / 80%);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.625;
 }
 
-/* Secondary links */
+/* Accesos secundarios */
 
 .home-secondary-links {
   display: grid;
@@ -225,11 +232,12 @@
 
 .home-secondary-link > a {
   display: flex;
+  min-height: 44px;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  color: #262626;
-  font-family: "Inter", sans-serif;
+  color: var(--color-text);
+  font-family: var(--font-body);
   font-size: 16px;
   font-weight: 600;
   line-height: 22px;
@@ -238,23 +246,23 @@
 }
 
 .home-secondary-link > a:hover {
-  color: #cc0102;
+  color: var(--color-brand);
 }
 
 .home-secondary-link > a span:last-child {
-  color: #cc0102;
+  color: var(--color-brand);
   font-size: 22px;
 }
 
 .home-secondary-link p {
   margin: 0;
   color: rgb(38 38 38 / 80%);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.55;
 }
 
-/* Christmas campaign */
+/* Navidad */
 
 .home-christmas {
   display: grid;
@@ -263,7 +271,7 @@
   overflow: hidden;
   margin-bottom: 48px;
   border-radius: 8px;
-  background: #f5f3f3;
+  background: var(--color-surface);
 }
 
 .home-christmas__content {
@@ -275,7 +283,7 @@
 
 .home-christmas__content h2 {
   margin: 0 0 16px;
-  font-family: "Crimson Pro", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 32px;
   font-weight: 600;
   line-height: 1.16;
@@ -285,8 +293,8 @@
 .home-christmas__content p {
   max-width: 440px;
   margin: 0 0 32px;
-  color: #595959;
-  font-family: "Inter", sans-serif;
+  color: rgb(38 38 38 / 80%);
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.625;
 }
@@ -294,14 +302,15 @@
 .home-christmas__image {
   aspect-ratio: 5 / 4;
   overflow: hidden;
-  background: #ffffff;
+  background: var(--color-white);
 }
 
+/* Encuadre: la cara y la mano levantada de Papá Noel tienen que verse completas. */
 .home-christmas__image img {
-  object-position: center;
+  object-position: 50% 12%;
 }
 
-/* Featured products */
+/* Algunas de nuestras piezas */
 
 .home-products {
   padding-block: 48px 80px;
@@ -317,7 +326,7 @@
 
 .home-products__heading h2 {
   margin: 0;
-  font-family: "Crimson Pro", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 44px;
   font-weight: 600;
   line-height: 1.12;
@@ -348,15 +357,7 @@
   overflow: hidden;
   margin-bottom: 16px;
   border-radius: 4px;
-  background: #f5f3f3;
-}
-
-.home-product__image img {
-  transition: transform 240ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-.home-product:hover .home-product__image img {
-  transform: scale(1.025);
+  background: var(--color-surface);
 }
 
 .home-product__info {
@@ -366,27 +367,28 @@
 
 .home-product__info h3 {
   margin: 0 0 4px;
-  font-family: "Inter", sans-serif;
-  font-size: 15px;
+  font-family: var(--font-body);
+  font-size: 16px;
   font-weight: 600;
-  line-height: 21px;
+  line-height: 22px;
 }
 
 .home-product__info p {
   margin: 0;
   color: rgb(38 38 38 / 70%);
-  font-family: "Inter", sans-serif;
-  font-size: 13px;
+  font-family: var(--font-body);
+  font-size: 14px;
   line-height: 1.55;
 }
 
 .home-product__action {
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   gap: 8px;
   margin-top: auto;
-  color: #cc0102;
-  font-family: "Inter", sans-serif;
+  color: var(--color-brand);
+  font-family: var(--font-body);
   font-size: 14px;
   font-weight: 600;
   line-height: 20px;
@@ -395,12 +397,13 @@
 
 .home-product__action:hover {
   text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-/* Location */
+/* Dónde estamos */
 
 .home-location {
-  background: #f5f3f3;
+  background: var(--color-surface);
 }
 
 .home-location__inner {
@@ -418,7 +421,7 @@
 .home-location__intro h2,
 .home-workshop__content h2 {
   margin: 0 0 16px;
-  font-family: "Crimson Pro", Georgia, serif;
+  font-family: var(--font-heading);
   font-size: 44px;
   font-weight: 600;
   line-height: 1.12;
@@ -430,7 +433,7 @@
   max-width: 540px;
   margin: 0 0 24px;
   color: rgb(38 38 38 / 80%);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.6;
   text-wrap: pretty;
@@ -451,7 +454,7 @@
 
 .home-location__details span {
   color: rgb(38 38 38 / 70%);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-body);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -459,19 +462,20 @@
 .home-location__details p,
 .home-location__details a {
   margin: 0;
-  color: #262626;
-  font-family: "Inter", sans-serif;
+  color: var(--color-text);
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.5;
   text-decoration: none;
 }
 
 .home-location__details a:hover {
-  color: #cc0102;
+  color: var(--color-brand);
   text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-/* Workshop */
+/* Taller propio */
 
 .home-workshop {
   display: grid;
@@ -484,7 +488,7 @@
 .home-workshop__image {
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: #f5f3f3;
+  background: var(--color-surface);
 }
 
 .home-workshop__image img {
@@ -502,7 +506,7 @@
   margin: 0 0 32px;
   padding: 0;
   color: rgb(38 38 38 / 80%);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.5;
   list-style: none;
@@ -511,6 +515,11 @@
 /* Tablet */
 
 @media (max-width: 900px) {
+  .home-hero__image {
+    aspect-ratio: 16 / 9;
+    max-height: none;
+  }
+
   .home-hero h1 {
     font-size: 48px;
   }
@@ -537,11 +546,16 @@
 
 @media (max-width: 767px) {
   .home-container {
-    width: calc(100% - 32px);
+    width: calc(100% - 40px);
   }
 
   .home-hero__image {
     aspect-ratio: 4 / 3;
+  }
+
+  /* En mobile se recortan los costados: este valor conserva el corazón. */
+  .home-hero__image img {
+    object-position: 22% 50%;
   }
 
   .home-hero__content {
@@ -551,22 +565,23 @@
   }
 
   .home-hero h1 {
-    font-size: 36px;
+    font-size: 40px;
     line-height: 1.08;
   }
 
   .home-hero__description p {
     margin-bottom: 20px;
     font-size: 15px;
-    line-height: 1.55;
+    line-height: 1.6;
   }
 
   .home-button {
+    width: 100%;
     min-height: 52px;
     padding: 14px 20px;
   }
 
-  /* Benefits: horizontal scroll */
+  /* Franja de datos: fila que se desliza */
 
   .home-benefits__inner {
     width: 100%;
@@ -574,7 +589,7 @@
     justify-content: flex-start;
     gap: 0;
     overflow-x: auto;
-    padding-inline: 16px;
+    padding-inline: 20px;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -586,7 +601,7 @@
   .home-benefits__inner > * {
     flex: 0 0 auto;
     padding-inline: 20px;
-    font-size: 12px;
+    font-size: 14px;
     white-space: nowrap;
   }
 
@@ -594,11 +609,7 @@
     padding-left: 0;
   }
 
-  .home-benefits__inner > * + * {
-    border-left: 1px solid #e5e5e5;
-  }
-
-  /* Categories */
+  /* Categorías */
 
   .home-categories {
     padding-block: 48px;
@@ -623,16 +634,20 @@
   }
 
   .home-category__heading h2 {
-    font-size: 28px;
+    font-size: 26px;
     line-height: 1.2;
   }
 
   .home-category > p {
-    font-size: 14px;
-    line-height: 1.55;
+    font-size: 15px;
+    line-height: 1.6;
   }
 
-  /* Secondary links */
+  .home-arrow-link {
+    min-height: 44px;
+  }
+
+  /* Accesos secundarios */
 
   .home-secondary-links {
     grid-template-columns: 1fr;
@@ -640,11 +655,7 @@
     margin-top: 40px;
   }
 
-  .home-secondary-link {
-    padding-block: 8px;
-  }
-
-  /* Christmas */
+  /* Navidad */
 
   .home-christmas {
     grid-template-columns: 1fr;
@@ -662,16 +673,17 @@
 
   .home-christmas__content h2 {
     margin-bottom: 12px;
-    font-size: 28px;
+    font-size: 26px;
+    line-height: 1.2;
   }
 
   .home-christmas__content p {
     margin-bottom: 24px;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.6;
   }
 
-  /* Featured products */
+  /* Piezas */
 
   .home-products {
     padding-block: 32px 48px;
@@ -680,7 +692,7 @@
   .home-products__heading {
     align-items: flex-start;
     flex-direction: column;
-    gap: 8px;
+    gap: 4px;
     margin-bottom: 24px;
   }
 
@@ -689,42 +701,38 @@
     line-height: 1.12;
   }
 
-  .home-products__heading .home-arrow-link {
-    font-size: 12px;
-  }
-
   .home-products__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 16px;
   }
 
   .home-product__image {
-    aspect-ratio: 4 / 5;
     margin-bottom: 12px;
     border-radius: 2px;
   }
 
   .home-product__info {
-    margin-bottom: 12px;
+    margin-bottom: 8px;
   }
 
   .home-product__info h3 {
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.4;
   }
 
   .home-product__info p {
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1.5;
   }
 
   .home-product__action {
     align-items: flex-start;
-    font-size: 12px;
+    padding-block: 4px;
+    font-size: 13px;
     line-height: 1.45;
   }
 
-  /* Location */
+  /* Dónde estamos */
 
   .home-location__inner {
     grid-template-columns: 1fr;
@@ -746,7 +754,7 @@
 
   .home-location__intro > p {
     margin-bottom: 20px;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.6;
   }
 
@@ -756,10 +764,10 @@
 
   .home-location__details p,
   .home-location__details a {
-    font-size: 14px;
+    font-size: 15px;
   }
 
-  /* Workshop */
+  /* Taller */
 
   .home-workshop {
     grid-template-columns: 1fr;
@@ -768,12 +776,7 @@
   }
 
   .home-workshop__image {
-    order: 0;
     aspect-ratio: 4 / 3;
-  }
-
-  .home-workshop__content {
-    order: 1;
   }
 
   .home-workshop__content h2 {
@@ -783,18 +786,17 @@
   .home-workshop__content ul {
     gap: 12px;
     margin-bottom: 24px;
-    font-size: 14px;
-    line-height: 1.55;
+    font-size: 15px;
+    line-height: 1.6;
   }
 }
 
-/* Reduced motion */
+/* Movimiento reducido */
 
 @media (prefers-reduced-motion: reduce) {
   .home *,
   .home *::before,
   .home *::after {
-    scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

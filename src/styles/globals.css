@@ -8,8 +8,9 @@
   --color-text: #262626;
   --color-border: #e5e5e5;
 
+  /* Los nombres tienen que coincidir con los que registra @fontsource ("Crimson Pro", "Inter") */
   --font-heading: "Crimson Pro", Georgia, serif;
-  --font-body: Inter, Arial, sans-serif;
+  --font-body: "Inter", Arial, sans-serif;
 }
 
 :root {
@@ -29,6 +30,11 @@
 html {
   min-width: 320px;
   scroll-behavior: smooth;
+}
+
+/* El header es fijo: deja espacio para que los anclas (#ubicacion) no queden tapados */
+[id] {
+  scroll-margin-top: 96px;
 }
 
 body {
@@ -55,4 +61,10 @@ a:focus-visible {
 
 #root {
   min-height: 100vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
