@@ -54,7 +54,7 @@ const products: Product[] = [
   {
     name: "Casio MTP-VT01L-7B2",
     category: "Casio · Clásicos",
-    image: "/casioclasico/MTP-VT01L-7B2.webp",
+    image: "/casioclasico/Mtp-vt01l-7B2.webp",
     alt: "Reloj Casio MTP-VT01L-7B2 con malla de cuero",
     message:
       "Hola Cuore, quiero consultar por el Casio MTP-VT01L-7B2.",
