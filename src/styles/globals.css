@@ -1,14 +1,16 @@
-﻿@import "tailwindcss";
+﻿
+@import "tailwindcss";
 
 @theme {
   --color-white: #ffffff;
   --color-surface: #f5f3f3;
   --color-brand: #cc0102;
-  --color-brand-hover: #9f0001;
+  --color-brand-hover: #a60102;
+  --color-brand-deep: #8f0102;
   --color-text: #262626;
-  --color-border: #e5e5e5;
+  --color-border: #d9d6d6;
 
-  /* Los nombres tienen que coincidir con los que registra @fontsource ("Crimson Pro", "Inter") */
+  /* Tipografías */
   --font-heading: "Crimson Pro", Georgia, serif;
   --font-body: "Inter", Arial, sans-serif;
 }
@@ -30,9 +32,29 @@
 html {
   min-width: 320px;
   scroll-behavior: smooth;
+
+  /* Scrollbar institucional */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-brand) var(--color-surface);
 }
 
-/* El header es fijo: deja espacio para que los anclas (#ubicacion) no queden tapados */
+html::-webkit-scrollbar {
+  width: 8px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--color-brand);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-hover);
+}
+
+/* Evita que los anclajes queden debajo del header */
 [id] {
   scroll-margin-top: 96px;
 }

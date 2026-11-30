@@ -1,5 +1,4 @@
-﻿
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import "./Footer.css";
 
 const navigation = [
@@ -16,19 +15,17 @@ export default function Footer() {
       <div className="footer-main">
         <div className="footer-brand">
           <Link to="/" aria-label="Cuore - Inicio">
-            <img
-              src="/cuorelogorojoo.png"
-              alt="Cuore Joyería y Relojería"
-            />
+            <img src="/cuorelogorojoo.png" alt="Cuore Joyería y Relojería" />
           </Link>
 
           <p>
-            Más de 40 años acompañando momentos importantes.
+            Joyería y relojería con más de 40 años de trayectoria en Río
+            Grande.
           </p>
         </div>
 
         <div className="footer-column">
-          <h2>Explorá Cuore</h2>
+          <h2>Páginas</h2>
 
           <nav aria-label="Navegación del pie de página">
             {navigation.map((item) => (
@@ -40,7 +37,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-column">
-          <h2>Encontranos</h2>
+          <h2>Local</h2>
 
           <address>
             <p>Av. Manuel Belgrano 616</p>
@@ -52,7 +49,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Instagram ↗
+            Instagram
           </a>
 
           <a
@@ -60,16 +57,20 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            WhatsApp ↗
+            WhatsApp
           </a>
         </div>
       </div>
 
       <div className="footer-bottom">
-        <span>
-          © {new Date().getFullYear()} Cuore Joyería y Relojería
-        </span>
-        <span>Río Grande · Tierra del Fuego</span>
+        <span>© {new Date().getFullYear()} Cuore Joyería y Relojería</span>
+        <a
+          href="https://www.heytrama.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Sitio web: heytrama
+        </a>
       </div>
     </footer>
   );

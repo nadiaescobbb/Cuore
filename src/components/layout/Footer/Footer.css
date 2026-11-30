@@ -1,5 +1,4 @@
-﻿
-.site-footer {
+﻿.site-footer {
   width: 100%;
   padding: 64px 48px 24px;
   color: #262626;
@@ -10,7 +9,7 @@
   display: grid;
   grid-template-columns: 1.2fr 1fr 1fr;
   gap: 48px;
-  max-width: 1400px;
+  max-width: none;
   margin: 0 auto;
   padding-bottom: 56px;
 }
@@ -25,7 +24,7 @@
 .footer-brand p {
   max-width: 260px;
   margin-top: 20px;
-  color: #666666;
+  color: #595959;
   font-size: 14px;
   line-height: 1.7;
 }
@@ -39,11 +38,10 @@
 
 .footer-column h2 {
   margin: 0 0 10px;
-  font-family: var(--font-body);
-  font-size: 12px;
+  font-family: var(--font-heading);
+  font-size: 20px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  line-height: 1.2;
 }
 
 .footer-column nav {
@@ -56,8 +54,8 @@
 .footer-column address,
 .footer-column p {
   margin: 0;
-  color: #666666;
-  font-size: 13px;
+  color: #595959;
+  font-size: 14px;
   font-style: normal;
   line-height: 1.7;
 }
@@ -79,14 +77,14 @@
 
 .footer-bottom {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 24px;
   max-width: 1400px;
   margin: 0 auto;
   padding-top: 20px;
-  color: #777777;
-  font-size: 11px;
-  border-top: 1px solid #e5e5e5;
+  color: #595959;
+  font-size: 12px;
 }
 
 @media (max-width: 700px) {
@@ -121,6 +119,7 @@
   }
 
   .footer-bottom {
+    align-items: flex-start;
     flex-direction: column;
     gap: 8px;
     padding-top: 16px;
