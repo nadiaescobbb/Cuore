@@ -52,7 +52,7 @@ const watches: Watch[] = [
     name: "Casio Edifice EFR-552D-1AV",
     image: "/casioedifice/casio-EFR-552D-1AV.webp",
     line: "edifice",
-    lineLabel: "Casio · Edifice",
+    lineLabel: "",
     detail: "Acero inoxidable · WR 100M",
   },
   {
@@ -60,7 +60,7 @@ const watches: Watch[] = [
     name: "Casio Edifice EF338DB-7AV",
     image: "/casioedifice/casio-EF338DB-7AV.webp",
     line: "edifice",
-    lineLabel: "Casio · Edifice",
+    lineLabel: "",
     detail: "Acero y bisel cobre · WR 100M",
   },
   {
@@ -68,7 +68,7 @@ const watches: Watch[] = [
     name: "Casio Edifice EF-328D-1A",
     image: "/casioedifice/casio-EF-328D-1A.webp",
     line: "edifice",
-    lineLabel: "Casio · Edifice",
+    lineLabel: "",
     detail: "Acero inoxidable · WR 100M",
   },
   {
@@ -76,7 +76,7 @@ const watches: Watch[] = [
     name: "Casio Edifice EF-334D-5A",
     image: "/casioedifice/casio-EF-334D-5A.webp",
     line: "edifice",
-    lineLabel: "Casio · Edifice",
+    lineLabel: "",
     detail: "Acero inoxidable · WR 100M",
   },
   {
@@ -84,7 +84,7 @@ const watches: Watch[] = [
     name: "Casio Edifice EF-129D-7A",
     image: "/casioedifice/EF-129D-7A.webp",
     line: "edifice",
-    lineLabel: "Casio · Edifice",
+    lineLabel: "",
     detail: "Acero inoxidable · Water Resist 100M",
   },
   {
@@ -92,7 +92,7 @@ const watches: Watch[] = [
     name: "Casio Edifice EF-339G-9A",
     image: "/casioedifice/Casio-EF-339G-9A.webp",
     line: "edifice",
-    lineLabel: "Casio · Edifice",
+    lineLabel: "",
     detail: "Acero tono cobre · WR 100M",
   },
 
@@ -102,7 +102,7 @@ const watches: Watch[] = [
     name: "Casio G-Shock GW-8900-1JF",
     image: "/gshock/GW-8900-1JF.webp",
     line: "g-shock",
-    lineLabel: "Casio · G-Shock",
+    lineLabel: "",
     detail: "Tough Solar · Water 20BAR Resist",
   },
   {
@@ -110,14 +110,14 @@ const watches: Watch[] = [
     name: "Casio G-Shock GA-110FC-1AJF",
     image: "/gshock/GA-110FC-1AJF.webp",
     line: "g-shock",
-    lineLabel: "Casio · G-Shock",
+    lineLabel: "",
   },
   {
     id: "DW-6900AC-2JF",
     name: "Casio G-Shock DW-6900AC-2JF",
     image: "/gshock/DW-6900AC-2JF.webp",
     line: "g-shock",
-    lineLabel: "Casio · G-Shock",
+    lineLabel: "",
     detail: "Digital",
   },
   {
@@ -125,7 +125,7 @@ const watches: Watch[] = [
     name: "Casio SGW-1000-1A",
     image: "/gshock/SGW-1000-1A.webp",
     line: "g-shock",
-    lineLabel: "Casio · G-Shock",
+    lineLabel: "G-Shock",
     detail: "Digital",
   },
   {
@@ -133,7 +133,7 @@ const watches: Watch[] = [
     name: "Casio SGW100-2B",
     image: "/gshock/SGW100-2B.webp",
     line: "g-shock",
-    lineLabel: "Casio · G-Shock",
+    lineLabel: "G-Shock",
     detail: "Digital",
   },
   {
@@ -141,42 +141,42 @@ const watches: Watch[] = [
     name: "Casio G-Shock GLX-6900-1JF",
     image: "/gshock/GLX-6900-1JF.webp",
     line: "g-shock",
-    lineLabel: "Casio · G-Shock",
+    lineLabel: "",
   },
   {
     id: "GLS-8900-9",
     name: "Casio G-Shock GLS-8900-9",
     image: "/gshock/GLS-8900-9.webp",
     line: "g-shock",
-    lineLabel: "Casio · G-Shock",
+    lineLabel: "",
   },
   {
     id: "GD-110-2JF",
     name: "Casio G-Shock GD-110-2JF",
     image: "/gshock/GD-110-2JF.webp",
     line: "g-shock",
-    lineLabel: "Casio · G-Shock",
+    lineLabel: "",
   },
   {
     id: "GA700-4A",
     name: "Casio G-Shock GA700-4A",
     image: "/gshock/GA700-4A.webp",
     line: "g-shock",
-    lineLabel: "Casio · G-Shock",
+    lineLabel: "",
   },
   {
     id: "GA-300A-1AJF",
     name: "Casio G-Shock GA-300A-1AJF",
     image: "/gshock/GA-300A-1AJF.webp",
     line: "g-shock",
-    lineLabel: "Casio · G-Shock",
+    lineLabel: "",
   },
   {
     id: "GA-200RG-1A",
     name: "Casio G-Shock GA-200RG-1A",
     image: "/gshock/GA-200RG-1A.webp",
     line: "g-shock",
-    lineLabel: "Casio · G-Shock",
+    lineLabel: "",
     detail: "Negro y cobre",
   },
 
@@ -186,7 +186,7 @@ const watches: Watch[] = [
     name: "Casio MTPE130D-2A",
     image: "/casioedifice/Casio-MTPE130D-2A.webp",
     line: "clasicos",
-    lineLabel: "Casio · Clásicos",
+    lineLabel: "Clásicos",
     detail: "Acero inoxidable plata · Resistente al agua",
   },
   {
@@ -194,7 +194,7 @@ const watches: Watch[] = [
     name: "Casio AMW-810D-9AV",
     image: "/casioedifice/casio-AMW-810D-9AV.webp",
     line: "clasicos",
-    lineLabel: "Casio · Clásicos",
+    lineLabel: "Clásicos",
     detail: "Acero inoxidable · WR 50M",
   },
   {
@@ -202,14 +202,14 @@ const watches: Watch[] = [
     name: "Casio MTP-1336D-1A",
     image: "/casioclasico/MTP-1336D-1A.webp",
     line: "clasicos",
-    lineLabel: "Casio · Clásicos",
+    lineLabel: "Clásicos",
   },
   {
     id: "MTP-VT01L-7B2",
     name: "Casio MTP-VT01L-7B2",
     image: "/casioclasico/MTP-VT01L-7B2.webp",
     line: "clasicos",
-    lineLabel: "Casio · Clásicos",
+    lineLabel: "Clásicos",
     detail: "Malla de cuero",
   },
   {
@@ -217,7 +217,7 @@ const watches: Watch[] = [
     name: "Casio MTP-1335D-7AV",
     image: "/casioclasico/MTP-1335D-7AV.webp",
     line: "clasicos",
-    lineLabel: "Casio · Clásicos",
+    lineLabel: "Clásicos",
     detail: "WR 50M",
   },
   {
@@ -225,56 +225,56 @@ const watches: Watch[] = [
     name: "Casio MTP-1130A-7A",
     image: "/casioclasico/MTP-1130A-7A.webp",
     line: "clasicos",
-    lineLabel: "Casio · Clásicos",
+    lineLabel: "Clásicos",
   },
   {
     id: "MTP-V002SG-9A",
     name: "Casio MTP-V002SG-9A",
     image: "/casioclasico/MTP-V002SG-9A.webp",
     line: "clasicos",
-    lineLabel: "Casio · Clásicos",
+    lineLabel: "Clásicos",
   },
   {
     id: "MTP-1303D-1A",
     name: "Casio MTP-1303D-1A",
     image: "/casioclasico/MTP-1303D-1A.webp",
     line: "clasicos",
-    lineLabel: "Casio · Clásicos",
+    lineLabel: "Clásicos",
   },
   {
     id: "MTP-1141A-7A",
     name: "Casio MTP-1141A-7A",
     image: "/casioclasico/MTP-1141A-7A.webp",
     line: "clasicos",
-    lineLabel: "Casio · Clásicos",
+    lineLabel: "Clásicos",
   },
   {
     id: "MTP-1128G-9A",
     name: "Casio MTP-1128G-9A",
     image: "/casioclasico/MTP-1128G-9A.webp",
     line: "clasicos",
-    lineLabel: "Casio · Clásicos",
+    lineLabel: "Clásicos",
   },
   {
     id: "LTP-1130N-7BR",
     name: "Casio LTP-1130N-7BR",
     image: "/casioclasico/LTP-1130N-7BR.webp",
     line: "clasicos",
-    lineLabel: "Casio · Clásicos",
+    lineLabel: "Clásicos",
   },
   {
     id: "LTP-1215A-2A2DF",
     name: "Casio LTP-1215A-2A2DF",
     image: "/casioclasico/LTP-1215A-2A2DF.webp",
     line: "clasicos",
-    lineLabel: "Casio · Clásicos",
+    lineLabel: "Clásicos",
   },
   {
     id: "MTP-1239D-7A",
     name: "Casio MTP-1239D-7A",
     image: "/casioclasico/MTP-1239D-7A.webp",
     line: "clasicos",
-    lineLabel: "Casio · Clásicos",
+    lineLabel: "Clásicos",
   },
 ];
 
@@ -409,7 +409,7 @@ export default function Relojeria() {
                   key={watch.id}
                   className="watch-card"
                   href={createWhatsAppUrl(
-                    `Hola Cuore, quiero consultar por ${watch.name}`,
+                    `Hola Cuore, quiero consultar por el reloj ${watch.name}.`,
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -425,7 +425,7 @@ export default function Relojeria() {
 
                   <div className="watch-card__info">
                     <h2>{watch.name}</h2>
-                    <p>{watch.lineLabel}</p>
+                    {watch.lineLabel && <p>{watch.lineLabel}</p>}
                     {watch.detail && <p>{watch.detail}</p>}
                   </div>
 

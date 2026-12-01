@@ -14,29 +14,29 @@ const INSTAGRAM_URL = "https://www.instagram.com/joyeria.relojeria.cuore/";
 
 const jewelryProducts = [
   {
-    name: "Anillo Alis - Oro 18K",
-    category: "Joyería · Oro 18 kt",
+    name: "Anillo Alis",
+    category: "Oro 18 kt",
     image: "/anillo-oro18k.webp",
     alt: "Anillo de oro 18 kt con circonios",
-    message: "Hola Cuore, quiero consultar por el Anillo Alis de oro 18K.",
+    message: "Hola Cuore, quiero consultar por el Anillo Alis.",
   },
   {
-    name: "Cadena Serafina - Plata 925",
-    category: "Collares · Plata 925",
+    name: "Cadena Serafina",
+    category: "Plata 925",
     image: "/joyeria-portada.jpg",
     alt: "Cadena Serafina de plata 925",
     message: "Hola Cuore, quiero consultar por la Cadena Serafina.",
   },
   {
     name: "Aros argolla clásicos",
-    category: "Aros · Plata 925",
+    category: "Plata 925",
     image: "/aros-portada.jpg",
     alt: "Aros argolla clásicos de plata 925",
     message: "Hola Cuore, quiero consultar por los aros argolla clásicos.",
   },
   {
     name: "Anillo Eterna",
-    category: "Anillos · Plata 925 y circonios",
+    category: "Plata 925 con circonios",
     image: "/AnilloEterna-Plata925yCirconios.jpg",
     alt: "Anillo Eterna de plata 925 con circonios",
     message: "Hola Cuore, quiero consultar por el Anillo Eterna.",
@@ -46,31 +46,31 @@ const jewelryProducts = [
 const watchProducts = [
   {
     name: "Casio Edifice EFR-552D-1AV",
-    category: "Casio · Edifice",
+    category: "",
     image: "/casioedifice/casio-EFR-552D-1AV.webp",
     alt: "Reloj Casio Edifice EFR-552D-1AV",
-    message: "Hola Cuore, quiero consultar por el Casio Edifice EFR-552D-1AV.",
+    message: "Hola Cuore, quiero consultar por el reloj Casio Edifice EFR-552D-1AV.",
   },
   {
     name: "Casio G-Shock GA-200RG-1A",
-    category: "Casio · G-Shock",
+    category: "",
     image: "/gshock/GA-200RG-1A.webp",
     alt: "Reloj Casio G-Shock GA-200RG-1A",
-    message: "Hola Cuore, quiero consultar por el Casio G-Shock GA-200RG-1A.",
+    message: "Hola Cuore, quiero consultar por el reloj Casio G-Shock GA-200RG-1A.",
   },
   {
     name: "Casio MTP-V002SG-9A",
-    category: "Casio · Clásicos",
+    category: "Clásicos",
     image: "/casioclasico/MTP-V002SG-9A.webp",
     alt: "Reloj Casio MTP-V002SG-9A",
-    message: "Hola Cuore, quiero consultar por el Casio MTP-V002SG-9A.",
+    message: "Hola Cuore, quiero consultar por el reloj Casio MTP-V002SG-9A.",
   },
   {
     name: "Casio Edifice EF-328D-1A",
-    category: "Casio · Edifice",
+    category: "",
     image: "/casioedifice/casio-EF-328D-1A.webp",
     alt: "Reloj Casio Edifice EF-328D-1A",
-    message: "Hola Cuore, quiero consultar por el Casio Edifice EF-328D-1A.",
+    message: "Hola Cuore, quiero consultar por el reloj Casio Edifice EF-328D-1A.",
   },
 ];
 
@@ -234,7 +234,9 @@ function Home() {
                 </span>
 
                 <span className="hm-jewelry-card__info">
-                  <span className="hm-meta">{product.category}</span>
+                  {product.category && (
+                    <span className="hm-meta">{product.category}</span>
+                  )}
                   <span className="hm-jewelry-card__name">
                     {product.name}
                   </span>
@@ -262,7 +264,9 @@ function Home() {
                     />
                   </span>
 
-                  <span className="hm-meta">{product.category}</span>
+                  {product.category && (
+                    <span className="hm-meta">{product.category}</span>
+                  )}
                   <span className="hm-watch-card__name">
                     {product.name}
                   </span>

@@ -35,77 +35,77 @@ const filters: { label: string; value: JewelryCategory }[] = [
 
 const products: JewelryProduct[] = [
   {
-    name: "Cadena Serafina - Plata 925",
+    name: "Cadena Serafina",
     category: "collares",
-    categoryLabel: "Collares · Plata 925",
+    categoryLabel: "Plata 925",
     image: "/joyeria-portada.jpg",
     alt: "Cadena de plata 925",
-    message: "Hola Cuore, quiero consultar por Cadena Serafina - Plata 925.",
+    message: "Hola Cuore, quiero consultar por la Cadena Serafina.",
   },
   {
     name: "Pulsera de eslabones",
     category: "pulseras",
-    categoryLabel: "Pulseras",
+    categoryLabel: "",
     image: "/pulceras-portada.webp",
     alt: "Pulsera de plata",
-    message: "Hola Cuore, quiero consultar por Pulsera de eslabones.",
+    message: "Hola Cuore, quiero consultar por la pulsera de eslabones.",
   },
   {
     name: "Aros argolla clásicos",
     category: "aros",
-    categoryLabel: "Aros",
+    categoryLabel: "",
     image: "/aros-portada.jpg",
     alt: "Aros argolla clásicos",
-    message: "Hola Cuore, quiero consultar por Aros argolla clásicos.",
+    message: "Hola Cuore, quiero consultar por los aros argolla clásicos.",
   },
   {
     name: "Medalla San Benito",
     category: "collares",
-    categoryLabel: "Collares · Plata 925",
+    categoryLabel: "Plata 925",
     image: "/medallasanbenito-plata925.jpg",
     alt: "Medalla San Benito en plata 925",
-    message: "Hola Cuore, quiero consultar por Medalla San Benito en Plata 925.",
+    message: "Hola Cuore, quiero consultar por la Medalla San Benito.",
   },
   {
-    name: "Gargantilla Plata 925",
+    name: "Gargantilla",
     category: "collares",
-    categoryLabel: "Collares · Plata 925",
+    categoryLabel: "Plata 925",
     image: "/gargantilla-plata925.jpg",
     alt: "Gargantilla de plata 925",
-    message: "Hola Cuore, quiero consultar por Gargantilla Plata 925.",
+    message: "Hola Cuore, quiero consultar por la gargantilla.",
   },
   {
-    name: "Anillo sello Plata y Oro",
+    name: "Anillo sello",
     category: "anillos",
-    categoryLabel: "Anillos · Plata con aplique en oro",
+    categoryLabel: "Plata con aplique en oro",
     image: "/anillo-plataconoro.webp",
     alt: "Anillo sello de plata y oro",
-    message: "Hola Cuore, quiero consultar por Anillo sello Plata y Oro.",
+    message: "Hola Cuore, quiero consultar por el anillo sello.",
   },
   {
     name: "Anillo Eterna",
     category: "anillos",
-    categoryLabel: "Anillos · Plata 925 y circonios · Hecho a medida en taller",
+    categoryLabel: "Plata 925 con circonios. Hecho a medida.",
     image: "/AnilloEterna-Plata925yCirconios.jpg",
     alt: "Anillo Eterna en plata 925 y circonios",
     message:
-      "Hola Cuore, quiero consultar por Anillo Eterna en Plata 925 y circonios.",
+      "Hola Cuore, quiero consultar por el Anillo Eterna.",
   },
   {
-    name: "Anillo Alis - Oro 18K",
+    name: "Anillo Alis",
     category: "anillos",
-    categoryLabel: "Anillos · Oro 18 kt",
+    categoryLabel: "Oro 18 kt",
     image: "/anillo-oro18k.webp",
     alt: "Anillo Alis de oro 18 kt",
-    message: "Hola Cuore, quiero consultar por Anillo Alis - Oro 18K.",
+    message: "Hola Cuore, quiero consultar por el Anillo Alis.",
   },
   {
-    name: "Anillo de promesa - Plata 925",
+    name: "Anillo de promesa",
     category: "anillos",
-    categoryLabel: "Anillos · Plata 925",
+    categoryLabel: "Plata 925",
     image: "/anillodepromesa-plata925.webp",
     alt: "Anillo de promesa en plata 925",
-    message: "Hola Cuore, quiero consultar por Anillo de promesa - Plata 925.",
+    message: "Hola Cuore, quiero consultar por el anillo de promesa.",
   },
 ];
 
@@ -223,7 +223,7 @@ function Joyeria() {
 
                 <div className="jewelry-product__info">
                   <h2>{product.name}</h2>
-                  <p>{product.categoryLabel}</p>
+                  {product.categoryLabel && <p>{product.categoryLabel}</p>}
                 </div>
 
                 <span className="jewelry-product__action">

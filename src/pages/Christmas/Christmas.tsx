@@ -6,7 +6,7 @@ const whatsappLink = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
 const productMessage = (name: string) =>
-  `Hola Cuore, quiero consultar por ${name} para Navidad.`;
+  `Hola Cuore, quiero consultar por ${name}.`;
 
 type Product = {
   name: string;
@@ -20,56 +20,56 @@ type Product = {
 const products: Product[] = [
   {
     name: "Gargantilla Plata 925",
-    category: "Collares · Plata 925",
+    category: "Plata 925",
     image: "/gargantilla-plata925.jpg",
     alt: "Gargantilla de plata 925 usada sobre piel",
     position: "50% 42%",
   },
   {
     name: "Pulsera de eslabones",
-    category: "Pulseras · Plata 925",
+    category: "Plata 925",
     image: "/pulceras-portada.webp",
     alt: "Pulsera de eslabones de plata 925 en muñeca",
     position: "50% 55%",
   },
   {
     name: "Aros argolla clásicos",
-    category: "Aros · Plata 925",
+    category: "Plata 925",
     image: "/aros-portada.jpg",
     alt: "Aros argolla clásicos de plata 925 sobre seda",
     position: "50% 50%",
   },
   {
     name: "Medalla San Benito",
-    category: "Collares · Plata 925",
+    category: "Plata 925",
     image: "/medalla-san-benito.jpg",
     alt: "Medalla San Benito de plata 925 con cadena",
     position: "50% 45%",
   },
   {
     name: "Anillo Eterna",
-    category: "Anillos · Plata 925 y circonios",
+    category: "Plata 925 con circonios",
     image: "/AnilloEterna-Plata925yCirconios.jpg",
     alt: "Anillo Eterna de plata 925 con circonios en mano",
     position: "50% 42%",
   },
   {
-    name: "Anillo Alis - Oro 18K",
-    category: "Anillos · Oro 18 kt",
+    name: "Anillo Alis",
+    category: "Oro 18 kt",
     image: "/anillo-oro18k.webp",
     alt: "Anillo Alis de oro 18 kt",
     position: "50% 50%",
   },
   {
     name: "Casio Edifice EFR-552D-1AV",
-    category: "Casio · Línea Edifice",
+    category: "",
     image: "/casioedifice/casio-EFR-552D-1AV.webp",
     alt: "Reloj Casio Edifice EFR-552D-1AV",
     position: "50% 50%",
   },
   {
     name: "Casio MTP-V002SG-9A",
-    category: "Casio · Analógico",
+    category: "Analógico",
     image: "/casioclasico/MTP-V002SG-9A.webp",
     alt: "Reloj Casio MTP-V002SG-9A",
     position: "50% 50%",
@@ -84,7 +84,7 @@ const featured = {
   image: "/casioedifice/casio-EFR-552D-1AV.webp",
   alt: "Reloj Casio Edifice EFR-552D-1AV de acero con cronógrafo",
   message:
-    "Hola Cuore, quiero consultar por el Casio Edifice EFR-552D-1AV para Navidad.",
+    "Hola Cuore, quiero consultar por el Casio Edifice EFR-552D-1AV.",
 };
 
 function Christmas() {
@@ -196,9 +196,11 @@ function Christmas() {
                 <span className="christmas-product__name">
                   {product.name}
                 </span>
-                <span className="christmas-product__category">
-                  {product.category}
-                </span>
+                {product.category && (
+                  <span className="christmas-product__category">
+                    {product.category}
+                  </span>
+                )}
               </span>
 
               <span className="christmas-sr-only">
