@@ -154,7 +154,6 @@ export default function Header() {
                   }
                 >
                   <span>{item.label}</span>
-                  <span aria-hidden="true">↗</span>
                 </Link>
               ))}
             </div>

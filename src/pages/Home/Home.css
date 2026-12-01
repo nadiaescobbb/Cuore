@@ -1,784 +1,934 @@
-.home {
+
+@import url("https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600&family=Inter:wght@400;500;600&display=swap");
+
+/* =========================================================
+   HOME — CUORE
+========================================================= */
+
+.hm {
+  --brand: #cc0102;
+  --brand-hover: #a60102;
+  --text: #262626;
+  --muted: #595959;
+  --surface: #f5f3f3;
+  --line: #d9d6d6;
+  --wa: #15803d;
+
   width: 100%;
   overflow: clip;
-  background: var(--color-white);
-  color: var(--color-text);
-  font-family: var(--font-body);
+  background: #ffffff;
+  color: var(--text);
+  font-family: "Inter", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-.home-container {
-  width: min(100% - 32px, 1200px);
-  margin-inline: auto;
+.hm *,
+.hm *::before,
+.hm *::after {
+  box-sizing: border-box;
 }
 
-.home img {
+.hm img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  max-width: 100%;
 }
 
-.home-button {
+.hm a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hm figure {
+  margin: 0;
+}
+
+.hm-wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 48px;
+}
+
+/* =========================================================
+   TYPOGRAPHY
+========================================================= */
+
+.hm-h2 {
+  margin: 0;
+  font-family: "Crimson Pro", Georgia, serif;
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.hm-p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.62;
+}
+
+.hm-meta {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   BUTTONS AND LINKS
+========================================================= */
+
+.hm-btn {
   display: inline-flex;
   min-height: 48px;
   align-items: center;
   justify-content: center;
-  padding: 14px 24px;
-  border: 0;
-  border-radius: 0;
-  background: var(--color-brand);
-  color: var(--color-white);
-  font-family: var(--font-body);
+  padding: 0 24px;
+  background: var(--brand);
+  color: #ffffff !important;
   font-size: 14px;
   font-weight: 600;
-  line-height: 20px;
-  text-decoration: none;
-  transition: background-color 150ms ease-out;
+  white-space: nowrap;
+  transition: background 180ms ease;
 }
 
-.home-button:hover {
-  background: var(--color-brand-hover);
+.hm-btn:hover {
+  background: var(--brand-hover);
 }
 
-.home-button:focus-visible,
-.home-arrow-link:focus-visible,
-.home-product__action:focus-visible,
-.home-category-card:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 4px;
+.hm-btn--ghost {
+  background: transparent;
+  color: var(--text) !important;
+  box-shadow: inset 0 0 0 1px var(--text);
 }
 
-.home-arrow-link {
+.hm-btn--ghost:hover {
+  background: var(--text);
+  color: #ffffff !important;
+}
+
+.hm-link {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  color: var(--color-brand);
-  font-family: var(--font-body);
+  color: var(--brand) !important;
   font-size: 14px;
   font-weight: 600;
-  line-height: 20px;
-  text-decoration: none;
+  transition: color 180ms ease;
 }
 
-.home-arrow-link:hover {
+.hm-link:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-.home-hero {
-  background: var(--color-white);
+/* =========================================================
+   HERO
+========================================================= */
+
+.hm-hero__heading {
+  padding-top: 44px;
 }
 
-.home-hero__image {
-  width: 100%;
-  aspect-ratio: 5 / 2;
-  overflow: hidden;
-  background: var(--color-surface);
-}
-
-.home-hero__image img {
-  object-position: center;
-}
-
-.home-hero__content {
-  display: grid;
-  grid-template-columns: 7.5fr 4.5fr;
-  align-items: end;
-  gap: 56px;
-  padding-block: 48px 80px;
-}
-
-.home-hero h1 {
-  max-width: 720px;
+.hm-hero h1 {
+  max-width: 950px;
   margin: 0;
-  font-family: var(--font-heading);
+  font-family: "Crimson Pro", Georgia, serif;
   font-size: 56px;
   font-weight: 600;
-  line-height: 1.06;
+  line-height: 1.04;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
-.home-hero__description {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+.hm-hero__image {
+  padding-top: 24px;
 }
 
-.home-hero__description p {
-  max-width: 420px;
-  margin: 0 0 24px;
-  color: rgb(38 38 38 / 82%);
-  font-family: var(--font-body);
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 1.5;
+.hm-hero__image figure {
+  height: 320px;
+  overflow: hidden;
+  background: var(--surface);
 }
 
-.home-benefits {
-  background: var(--color-surface);
+.hm-hero__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 44%;
 }
 
-.home-benefits__inner {
+.hm-hero__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 64px;
+  padding-top: 24px;
+  padding-bottom: 44px;
+}
+
+.hm-hero__content p {
+  max-width: 620px;
+}
+
+/* =========================================================
+   INFORMATION BANNER
+========================================================= */
+
+.hm-info {
+  background: var(--surface);
+}
+
+.hm-info .hm-wrap {
   display: flex;
   min-height: 56px;
   align-items: center;
   justify-content: center;
-  gap: 64px;
-  padding-block: 16px;
 }
 
-.home-benefits__inner > p {
+.hm-info p {
   margin: 0;
-  color: var(--color-text);
-  font-family: var(--font-body);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
   text-align: center;
 }
 
-.home-categories {
-  padding-block: 24px 0;
+/* =========================================================
+   CATEGORIES
+========================================================= */
+
+.hm-categories {
+  padding-top: 80px;
 }
 
-.home-category-grid {
+.hm-categories__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0;
+  grid-template-columns: 1.32fr 1fr;
+  align-items: start;
+  gap: 40px;
 }
 
-.home-category-card {
-  position: relative;
+.hm-category--watches {
+  margin-top: 120px;
+}
+
+.hm-category__main {
   display: block;
-  min-width: 0;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--color-surface);
-  color: var(--color-white);
-  text-decoration: none;
 }
 
-.home-category-card > img {
-  position: absolute;
-  inset: 0;
+.hm-category__main figure {
+  height: 520px;
+  margin-bottom: 24px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.hm-category--watches .hm-category__main figure {
+  height: 400px;
+}
+
+.hm-category__main img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  transition: transform 400ms ease;
 }
 
-.home-category-card:first-child > img {
-  object-position: 50% 62%;
+.hm-category__main:hover img {
+  transform: scale(1.025);
 }
 
-.home-category-card:last-child > img {
+.hm-category:first-child .hm-category__main img {
+  object-position: 50% 45%;
+}
+
+.hm-category--watches .hm-category__main img {
   object-position: 50% 52%;
 }
 
-.home-category-card__overlay {
-  position: absolute;
-  z-index: 0;
-  inset: auto 0 0;
-  height: 55%;
-  background: linear-gradient(
-    to bottom,
-    rgb(0 0 0 / 0%) 0%,
-    rgb(0 0 0 / 72%) 100%
-  );
+.hm-category__main h2 {
+  transition: color 180ms ease;
 }
 
-.home-category-card__content {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  padding: 48px;
+.hm-category__main:hover h2 {
+  color: var(--brand);
 }
 
-.home-category-card__title {
-  font-family: var(--font-heading);
-  font-size: 44px;
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+.hm-category > p {
+  max-width: 520px;
+  margin-top: 16px;
 }
 
-.home-category-card__bottom {
-  display: flex;
-  max-width: 480px;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 12px;
+.hm-category--watches > p {
+  max-width: 460px;
 }
 
-.home-category-card__description {
-  max-width: 440px;
-  color: var(--color-white);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.5;
+/* =========================================================
+   CHRISTMAS
+========================================================= */
+
+.hm-christmas {
+  padding-top: 88px;
 }
 
-.home-category-card__link {
-  display: inline-flex;
-  color: var(--color-white);
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
-}
-
-.home-category-card:hover > img {
-  transform: scale(1.02);
-  transition: transform 300ms ease;
-}
-
-.home-christmas-section {
-  width: 100%;
-  padding-block: 80px;
-  background: var(--color-white);
-}
-
-.home-christmas {
+.hm-christmas__grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  width: 100%;
+  grid-template-columns: 360px minmax(0, 1fr);
+  align-items: center;
+  gap: 72px;
 }
 
-.home-christmas__content {
-  grid-column: span 7;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 64px;
-  background: var(--color-surface);
-}
-
-.home-christmas__content h2 {
-  margin: 0;
-  color: var(--color-text);
-  font-family: var(--font-heading);
-  font-size: 44px;
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-}
-
-.home-christmas__content p {
-  max-width: 480px;
-  margin: 16px 0 32px;
-  color: rgb(38 38 38 / 80%);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.5;
-}
-
-.home-christmas__image {
-  grid-column: span 5;
-  min-width: 0;
-  aspect-ratio: 1 / 1;
+.hm-christmas__image {
+  height: 470px;
   overflow: hidden;
-  background: var(--color-surface);
+  background: var(--surface);
 }
 
-.home-christmas__image picture {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.home-christmas__image img {
-  display: block;
+.hm-christmas__image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: 50% 42%;
 }
 
-.home-products {
-  padding-block: 0 80px;
+.hm-christmas__content {
+  max-width: 560px;
 }
 
-.home-products__heading {
+.hm-christmas__content h2 {
+  font-size: 48px;
+}
+
+.hm-christmas__content p {
+  margin-top: 18px;
+}
+
+.hm-christmas__content .hm-btn {
+  margin-top: 28px;
+}
+
+/* =========================================================
+   FEATURED PRODUCTS
+========================================================= */
+
+.hm-products {
+  padding-top: 88px;
+  padding-bottom: 88px;
+}
+
+.hm-products__heading {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 32px;
+  margin-bottom: 36px;
 }
 
-.home-products__heading h2 {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: 44px;
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-.home-products__heading .home-arrow-link {
-  flex-shrink: 0;
-}
-
-.home-products__grid {
+.hm-jewelry-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: start;
-  gap: 32px;
+  gap: 28px;
 }
 
-.home-product {
+.hm-jewelry-card {
   display: flex;
   min-width: 0;
   flex-direction: column;
+  gap: 12px;
 }
 
-.home-product__image {
+.hm-jewelry-card__image {
+  display: block;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  margin-bottom: 14px;
-  background: var(--color-surface);
+  background: var(--surface);
 }
 
-.home-product__image img {
-  object-fit: contain;
-  object-position: center;
-}
-
-.home-product__info {
-  margin-bottom: 8px;
-}
-
-.home-product__info h3 {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.home-product__info p {
-  margin: 0 0 4px;
-  color: rgb(38 38 38 / 78%);
-  font-family: var(--font-body);
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.home-product__action {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  padding-block: 2px;
-  color: var(--color-brand);
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.45;
-  text-decoration: none;
-}
-
-.home-product__action:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.home-location {
-  background: var(--color-surface);
-}
-
-.home-location__inner {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: center;
-  gap: 48px;
-  padding-block: 80px;
-}
-
-.home-location__content {
-  display: flex;
-  grid-column: span 5;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.home-location__content h2,
-.home-workshop__content h2 {
-  margin: 0 0 16px;
-  font-family: var(--font-heading);
-  font-size: 44px;
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-.home-location__lead {
-  max-width: 460px;
-  margin: 0 0 28px;
-  color: rgb(38 38 38 / 80%);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
-}
-
-.home-location__details {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
+.hm-jewelry-card__image img {
   width: 100%;
-  margin-bottom: 32px;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 350ms ease;
 }
 
-.home-location__item {
+.hm-jewelry-card:hover .hm-jewelry-card__image img {
+  transform: scale(1.035);
+}
+
+.hm-jewelry-card:nth-child(2) .hm-jewelry-card__image img {
+  object-position: 50% 38%;
+}
+
+.hm-jewelry-card:nth-child(4) .hm-jewelry-card__image img {
+  object-position: 50% 42%;
+}
+
+.hm-jewelry-card__info {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.home-location__item span {
-  color: rgb(38 38 38 / 70%);
-  font-family: var(--font-body);
-  font-size: 13px;
+.hm-jewelry-card__name {
+  display: block;
+  font-family: "Crimson Pro", Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* =========================================================
+   WATCHES PANEL
+========================================================= */
+
+.hm-watches-panel {
+  margin-top: 40px;
+  padding: 32px;
+  background: var(--surface);
+}
+
+.hm-watches-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.hm-watch-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hm-watch-card__image {
+  display: block;
+  height: 190px;
+  overflow: hidden;
+}
+
+.hm-watch-card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 350ms ease;
+}
+
+.hm-watch-card:hover .hm-watch-card__image img {
+  transform: scale(1.04);
+}
+
+.hm-watch-card__name {
+  font-size: 15px;
+  font-weight: 600;
   line-height: 1.4;
 }
 
-.home-location__item p,
-.home-location__item a {
-  margin: 0;
-  color: var(--color-text);
-  font-family: var(--font-body);
+/* =========================================================
+   LOCATION
+========================================================= */
+
+.hm-location {
+  background: var(--surface);
+}
+
+.hm-location__grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: 56px;
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.hm-location__content > p {
+  max-width: 460px;
+  margin-top: 16px;
+}
+
+.hm-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.hm-contact > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hm-contact__value {
+  display: block;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.45;
-  text-decoration: none;
   overflow-wrap: anywhere;
 }
 
-.home-location__item a:hover {
-  color: var(--color-brand);
+.hm-location__content > .hm-btn {
+  margin-top: 28px;
 }
 
-.home-location__map-wrap {
-  grid-column: 6 / span 7;
+.hm-location__map {
   min-width: 0;
 }
 
-.home-location__map {
+.hm-location__map iframe {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: 420px;
   border: 0;
   background: #e5e5e5;
 }
 
-.home-workshop-section {
-  background: var(--color-white);
-}
+/* =========================================================
+   WORKSHOP
+========================================================= */
 
-.home-workshop {
+.hm-workshop__grid {
   display: grid;
-  grid-template-columns: 7fr 5fr;
+  grid-template-columns: minmax(0, 1fr) 480px;
   align-items: center;
-  gap: 64px;
-  padding-block: 80px;
+  gap: 72px;
+  padding-top: 80px;
+  padding-bottom: 80px;
 }
 
-.home-workshop__image {
-  aspect-ratio: 3 / 2;
+.hm-workshop__content {
+  max-width: 600px;
+}
+
+.hm-workshop__content p {
+  margin-top: 18px;
+}
+
+.hm-workshop__image {
+  height: 520px;
   overflow: hidden;
-  background: var(--color-surface);
+  background: var(--surface);
 }
 
-.home-workshop__image img {
-  object-position: 50% 35%;
+.hm-workshop__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
 }
 
-.home-workshop__content h2 {
-  margin-bottom: 24px;
-}
+/* =========================================================
+   RESPONSIVE — TABLET
+========================================================= */
 
-.home-workshop__content p {
-  margin: 0 0 32px;
-  color: rgb(38 38 38 / 80%);
-  font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.5;
-}
+@media (max-width: 1024px) {
+  .hm-wrap {
+    padding-inline: 32px;
+  }
 
-@media (max-width: 900px) {
-  .home-hero h1 {
+  .hm-hero h1 {
     font-size: 48px;
   }
 
-  .home-hero__content {
-    gap: 40px;
+  .hm-categories__grid {
+    gap: 28px;
   }
 
-  .home-category-card__content {
-    padding: 32px;
+  .hm-category__main figure {
+    height: 420px;
   }
 
-  .home-christmas__content {
-    padding: 40px;
+  .hm-category--watches .hm-category__main figure {
+    height: 340px;
   }
 
-  .home-products__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 36px;
+  .hm-christmas__grid {
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 48px;
   }
 
-  .home-workshop {
-    gap: 40px;
+  .hm-christmas__image {
+    height: 420px;
+  }
+
+  .hm-jewelry-grid,
+  .hm-watches-grid {
+    gap: 18px;
+  }
+
+  .hm-location__grid {
+    gap: 32px;
+  }
+
+  .hm-workshop__grid {
+    grid-template-columns: minmax(0, 1fr) 40%;
+    gap: 48px;
+  }
+
+  .hm-workshop__image {
+    height: 460px;
   }
 }
 
-@media (max-width: 767px) {
-  .home-container {
-    width: calc(100% - 40px);
-  }
+/* =========================================================
+   RESPONSIVE — MOBILE
+========================================================= */
 
-  .home-hero__image {
-    aspect-ratio: 16 / 9;
-  }
-
-  .home-hero__image img {
-    object-position: 50% 100%;
-  }
-
-  .home-hero__content {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding-block: 28px 48px;
-  }
-
-  .home-hero h1 {
-    font-size: 38px;
-    line-height: 1.06;
-  }
-
-  .home-hero__description p {
-    margin-bottom: 24px;
-    font-size: 16px;
-    line-height: 1.55;
-  }
-
-  .home-button {
-    width: 100%;
-    min-height: 48px;
+@media (max-width: 700px) {
+  .hm-wrap {
     padding-inline: 20px;
   }
 
-  .home-benefits__inner {
+  .hm-h2 {
+    font-size: 36px;
+  }
+
+  /* Hero */
+
+  .hm-hero__heading {
+    padding-top: 32px;
+  }
+
+  .hm-hero h1 {
+    font-size: clamp(38px, 10vw, 48px);
+    line-height: 1.04;
+  }
+
+  .hm-hero__image {
+    padding-top: 20px;
+  }
+
+  .hm-hero__image figure {
+    height: 240px;
+  }
+
+  .hm-hero__image img {
+    object-position: 50% 45%;
+  }
+
+  .hm-hero__content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: start;
+    padding-top: 20px;
+    padding-bottom: 32px;
+  }
+
+  .hm-hero__content p {
+    font-size: 15px;
+  }
+
+  .hm-hero__content .hm-btn {
+    justify-self: start;
+  }
+
+  /* Information */
+
+  .hm-info .hm-wrap {
+    min-height: 64px;
+  }
+
+  .hm-info p {
+    max-width: 320px;
+    font-size: 13px;
+  }
+
+  /* Categories */
+
+  .hm-categories {
+    padding-top: 48px;
+  }
+
+  .hm-categories__grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .hm-category--watches {
+    margin-top: 0;
+  }
+
+  .hm-category__main figure {
+    height: auto;
+    aspect-ratio: 0.88;
+    margin-bottom: 18px;
+  }
+
+  .hm-category--watches .hm-category__main figure {
+    height: auto;
+    aspect-ratio: 1.1;
+  }
+
+  .hm-category > p,
+  .hm-category--watches > p {
+    max-width: 100%;
+    margin-top: 12px;
+    font-size: 15px;
+  }
+
+  /* Christmas */
+
+  .hm-christmas {
+    padding-top: 64px;
+  }
+
+  .hm-christmas__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hm-christmas__image {
     width: 100%;
-    min-height: auto;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .hm-christmas__content h2 {
+    font-size: 40px;
+  }
+
+  .hm-christmas__content p {
+    margin-top: 14px;
+    font-size: 15px;
+  }
+
+  .hm-christmas__content .hm-btn {
+    margin-top: 22px;
+  }
+
+  /* Products */
+
+  .hm-products {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .hm-products__heading {
     flex-direction: column;
-    gap: 16px;
-    padding: 24px 20px;
-  }
-
-  .home-benefits__inner > p {
-    width: 100%;
-    font-size: 14px;
-  }
-
-  .home-category-grid {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .home-category-card {
-    aspect-ratio: 1 / 1;
-  }
-
-  .home-category-card__overlay {
-    height: 55%;
-    background: linear-gradient(
-      to bottom,
-      rgb(0 0 0 / 0%) 0%,
-      rgb(0 0 0 / 88%) 100%
-    );
-  }
-
-  .home-category-card__content {
-    justify-content: flex-end;
-    gap: 8px;
-    padding: 16px;
-  }
-
-  .home-category-card__title {
-    font-size: 32px;
-    line-height: 1.05;
-  }
-
-  .home-category-card__bottom {
-    gap: 6px;
-  }
-
-  .home-category-card__description {
-    font-size: 15px;
-    line-height: 1.35;
-  }
-
-  .home-category-card__link {
-    font-size: 14px;
-  }
-
-  .home-christmas-section {
-    padding-block: 48px;
-  }
-
-  .home-christmas {
-    grid-template-columns: 1fr;
-  }
-
-  .home-christmas__content {
-    grid-column: auto;
-    padding: 32px 20px;
-  }
-
-  .home-christmas__content h2 {
-    font-size: 32px;
-    line-height: 1.12;
-  }
-
-  .home-christmas__content p {
-    margin: 16px 0 24px;
-    font-size: 15px;
-    line-height: 1.55;
-  }
-
-  .home-christmas__image {
-    grid-column: auto;
-    aspect-ratio: 1;
-  }
-
-  .home-products {
-    padding-block: 48px;
-  }
-
-  .home-products__heading {
     align-items: flex-start;
-    flex-direction: column;
     gap: 8px;
     margin-bottom: 24px;
   }
 
-  .home-products__heading h2 {
-    font-size: 32px;
-    line-height: 1.1;
+  .hm-products__heading h2 {
+    max-width: 340px;
   }
 
-  .home-products__grid {
+  .hm-jewelry-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+  }
+
+  .hm-jewelry-card__name {
+    font-size: 20px;
+  }
+
+  .hm-meta {
+    font-size: 12px;
+  }
+
+  .hm-watches-panel {
+    margin-top: 28px;
+    padding: 20px 14px;
+  }
+
+  .hm-watches-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 16px;
   }
 
-  .home-product__image {
-    margin-bottom: 12px;
+  .hm-watch-card__image {
+    height: 150px;
   }
 
-  .home-product__info {
-    margin-bottom: 8px;
+  .hm-watch-card__name {
+    font-size: 14px;
   }
 
-  .home-product__info h3 {
-    font-size: 18px;
-    line-height: 1.25;
-  }
+  /* Location */
 
-  .home-product__info p {
-    font-size: 13px;
-    line-height: 1.5;
-  }
-
-  .home-product__action {
-    align-items: flex-start;
-    font-size: 13px;
-    line-height: 1.4;
-  }
-
-  .home-location__inner {
+  .hm-location__grid {
     grid-template-columns: 1fr;
-    gap: 24px;
-    padding-block: 48px;
+    gap: 32px;
+    padding-top: 56px;
+    padding-bottom: 56px;
   }
 
-  .home-location__content,
-  .home-location__map-wrap {
-    grid-column: auto;
+  .hm-location__content > p {
+    font-size: 15px;
   }
 
-  .home-location__content h2,
-  .home-workshop__content h2 {
-    margin-bottom: 12px;
+  .hm-location__map iframe {
+    height: 320px;
+  }
+
+  /* Workshop */
+
+  .hm-workshop__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+
+  .hm-workshop__content p {
+    margin-top: 14px;
+    font-size: 15px;
+  }
+
+  .hm-workshop__image {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+  .hm-wrap {
+    padding-inline: 16px;
+  }
+
+  .hm-hero h1 {
+    font-size: 36px;
+  }
+
+  .hm-h2 {
     font-size: 32px;
-    line-height: 1.12;
   }
 
-  .home-location__lead {
-    margin-bottom: 24px;
-    font-size: 15px;
-    line-height: 1.55;
+  .hm-jewelry-grid {
+    column-gap: 10px;
   }
 
-  .home-location__details {
-    gap: 16px;
-    margin-bottom: 24px;
+  .hm-watches-panel {
+    padding-inline: 10px;
   }
 
-  .home-location__item p,
-  .home-location__item a {
-    font-size: 15px;
-  }
-
-  .home-location__map {
-    aspect-ratio: 16 / 10;
-  }
-
-  .home-workshop {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding-block: 48px;
-  }
-
-  .home-workshop__image {
-    aspect-ratio: 3 / 2;
-  }
-
-  .home-workshop__content h2 {
-    margin-bottom: 16px;
-  }
-
-  .home-workshop__content p {
-    margin-bottom: 24px;
-    font-size: 15px;
-    line-height: 1.55;
+  .hm-watch-card__image {
+    height: 130px;
   }
 }
 
-@media (min-width: 768px) and (max-width: 1022px) {
-  .home-hero__image {
-    height: calc(496px - 8.333vw);
-    aspect-ratio: auto;
+/* =========================================================
+   MOBILE REFINEMENTS
+========================================================= */
+
+.hm-christmas__image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hm-christmas__image picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+
+@media (max-width: 700px) {
+  .hm {
+    overflow-x: clip;
   }
 
-  .home-category-grid {
-    grid-template-columns: 1fr;
+  .hm-hero h1 {
+    max-width: 560px;
+    font-size: clamp(38px, 9.5vw, 44px);
+    line-height: 1.02;
+  }
+
+  .hm-hero__image figure {
+    height: clamp(210px, 62vw, 260px);
+  }
+
+  .hm-hero__content {
+    gap: 18px;
+  }
+
+  .hm-hero__content .hm-btn,
+  .hm-christmas__content .hm-btn,
+  .hm-location__content > .hm-btn {
+    width: fit-content;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .hm-category__main figure {
+    aspect-ratio: 0.95;
+  }
+
+  .hm-category--watches .hm-category__main figure {
+    aspect-ratio: 1.1;
+  }
+
+  .hm-category__main h2 {
+    font-size: 38px;
+  }
+
+  .hm-products__heading h2 {
+    max-width: 100%;
+  }
+
+  .hm-jewelry-card,
+  .hm-watch-card {
+    min-width: 0;
+  }
+
+  .hm-jewelry-card__name,
+  .hm-watch-card__name {
+    overflow-wrap: anywhere;
+  }
+
+  .hm-watch-card__image {
+    height: clamp(125px, 38vw, 160px);
+  }
+
+  .hm-contact__value {
+    font-size: 15px;
+  }
+
+  .hm-location__map iframe {
+    height: 300px;
   }
 }
+
+@media (max-width: 380px) {
+  .hm-hero h1 {
+    font-size: 35px;
+  }
+
+  .hm-category__main h2 {
+    font-size: 34px;
+  }
+
+  .hm-jewelry-card__name {
+    font-size: 18px;
+  }
+
+  .hm-watch-card__image {
+    height: 125px;
+  }
+
+  .hm-location__map iframe {
+    height: 270px;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .home *,
-  .home *::before,
-  .home *::after {
+  .hm *,
+  .hm *::before,
+  .hm *::after {
+    scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
