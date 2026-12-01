@@ -85,6 +85,12 @@ a:focus-visible {
   min-height: 100vh;
 }
 
+@media (max-width: 900px) {
+  [id] {
+    scroll-margin-top: 64px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

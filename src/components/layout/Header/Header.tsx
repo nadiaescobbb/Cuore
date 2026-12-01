@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import "./Header.css";
@@ -22,17 +22,41 @@ const mobileNavigation = [
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+  const menuPanelRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!isMenuOpen) return;
 
     const previousOverflow = document.body.style.overflow;
+    const menuToggle = menuToggleRef.current;
 
     document.body.style.overflow = "hidden";
+    menuPanelRef.current?.querySelector<HTMLElement>("a, button")?.focus();
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setIsMenuOpen(false);
+        return;
+      }
+
+      if (event.key !== "Tab" || !menuPanelRef.current) return;
+
+      const focusableElements = Array.from(
+        menuPanelRef.current.querySelectorAll<HTMLElement>("a, button"),
+      );
+
+      if (focusableElements.length === 0) return;
+
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstElement) {
+        event.preventDefault();
+        lastElement.focus();
+      } else if (!event.shiftKey && document.activeElement === lastElement) {
+        event.preventDefault();
+        firstElement.focus();
       }
     }
 
@@ -41,6 +65,7 @@ export default function Header() {
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", handleKeyDown);
+      menuToggle?.focus();
     };
   }, [isMenuOpen]);
 
@@ -69,11 +94,7 @@ export default function Header() {
             ))}
           </div>
 
-          <Link
-            to="/"
-            className="header-logo"
-            aria-label="Cuore - Inicio"
-          >
+          <Link to="/" className="header-logo" aria-label="Cuore - Inicio">
             <img
               src="/cuorelogorojoo.png"
               alt="Cuore Joyería y Relojería"
@@ -103,6 +124,7 @@ export default function Header() {
           <button
             type="button"
             className="menu-toggle"
+            ref={menuToggleRef}
             aria-label={isMenuOpen ? "Cerrar menú" : "Abrir menú"}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
@@ -128,17 +150,24 @@ export default function Header() {
       </div>
 
       {isMenuOpen && (
-        <div className="mobile-menu-overlay">
+        <div
+          className="mobile-menu-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menú de navegación"
+        >
           <button
             type="button"
             className="mobile-menu-backdrop"
             aria-label="Cerrar menú"
+            tabIndex={-1}
             onClick={closeMenu}
           />
 
           <nav
             id="mobile-menu"
             className="mobile-menu-panel"
+            ref={menuPanelRef}
             aria-label="Navegación móvil"
           >
             <div className="mobile-menu-links">

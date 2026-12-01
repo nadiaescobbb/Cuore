@@ -207,7 +207,7 @@ const watches: Watch[] = [
   {
     id: "MTP-VT01L-7B2",
     name: "Casio MTP-VT01L-7B2",
-    image: "/casioclasico/Mtp-vt01l-7B2.webp",
+    image: "/casioclasico/MTP-VT01L-7B2.webp",
     line: "clasicos",
     lineLabel: "Casio · Clásicos",
     detail: "Malla de cuero",
@@ -404,7 +404,7 @@ export default function Relojeria() {
             aria-live="polite"
           >
             <div className="watch-grid">
-              {visibleWatches.map((watch) => (
+              {visibleWatches.map((watch, index) => (
                 <a
                   key={watch.id}
                   className="watch-card"
@@ -419,7 +419,7 @@ export default function Relojeria() {
                     <img
                       src={watch.image}
                       alt={watch.name}
-                      loading="lazy"
+                      loading={index < 4 ? "eager" : "lazy"}
                     />
                   </div>
 

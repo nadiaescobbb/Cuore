@@ -176,7 +176,7 @@ function Joyeria() {
               <img
                 src="/alianza-portada.webp"
                 alt="Alianzas fabricadas en Cuore"
-                loading="lazy"
+                loading="eager"
               />
             </a>
 
