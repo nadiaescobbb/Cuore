@@ -1,24 +1,25 @@
+/* Taller — Cuore
+   Mismo sistema editorial que Home, Navidad, Joyería y Relojería:
+   blanco, gris de superficie y carbón. El rojo queda para la acción
+   principal; los enlaces de servicio van en carbón. */
 
 .workshop {
+  --color-muted: #595959;
+
   width: 100%;
-  padding-top: 64px;
-  background: #ffffff;
-  color: #262626;
-  font-family: "Inter", sans-serif;
+  overflow: clip;
+  background: var(--color-white);
+  color: var(--color-text);
+  font-family: var(--font-body);
 }
 
-/* Hero */
-
-.workshop-hero {
-  display: flex;
-  flex-direction: column;
-}
+/* Apertura */
 
 .workshop-hero__image {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 440px;
   overflow: hidden;
-  background: #f5f3f3;
+  background: var(--color-surface);
 }
 
 .workshop-hero__image img {
@@ -26,138 +27,136 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: 50% 45%;
 }
 
 .workshop-hero__content {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 32px 20px 40px;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 44px 48px 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  column-gap: 64px;
+  row-gap: 20px;
+  align-items: end;
 }
 
 .workshop-title {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
   margin: 0;
-  color: #262626;
-  font-family: "Crimson Pro", serif;
-  font-size: 36px;
+  font-family: var(--font-heading);
+  font-size: clamp(44px, 4.6vw, 64px);
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
 }
 
 .workshop-text {
   margin: 0;
-  color: #595959;
-  font-family: "Inter", sans-serif;
-  font-size: 15px;
-  font-weight: 400;
-  line-height: 1.6;
+  color: var(--color-muted);
+  font-size: 16px;
+  line-height: 1.62;
 }
 
-/* Primary CTA */
+.workshop-hero__content .workshop-text {
+  grid-column: 2;
+  grid-row: 1;
+  max-width: 400px;
+}
 
 .workshop-button {
   display: inline-flex;
-  width: 100%;
-  min-height: 48px;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin-top: 4px;
-  padding: 14px 24px;
-  border-radius: 4px;
-  background: #cc0102;
-  color: #ffffff;
-  font-family: "Inter", sans-serif;
-  font-size: 15px;
-  font-weight: 500;
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  min-height: 48px;
+  padding: 0 24px;
+  background: var(--color-brand);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
   text-align: center;
   text-decoration: none;
-  transition: background 150ms ease-out;
+  transition: background 180ms ease;
 }
 
 .workshop-button:hover {
-  background: #9f0001;
+  background: var(--color-brand-hover);
 }
 
-/* Services */
+/* Servicios */
 
 .workshop-services {
-  display: flex;
-  flex-direction: column;
-  padding: 0 20px 48px;
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 88px 48px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 96px;
 }
 
 .workshop-service {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  padding: 24px 0;
-  border-bottom: 1px solid #e5e5e5;
-}
-
-.workshop-service:first-child {
-  border-top: 0;
-}
-
-.workshop-service:last-child {
-  border-bottom: 0;
-}
-
-.workshop-eyebrow {
-  color: #cc0102;
-  font-family: "Inter", sans-serif;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  gap: 12px;
 }
 
 .workshop-service h2,
 .workshop-location h2 {
   margin: 0;
-  color: #262626;
-  font-family: "Crimson Pro", serif;
-  font-size: 24px;
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 2.8vw, 40px);
   font-weight: 600;
-  line-height: 1.33;
-  letter-spacing: -0.015em;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.workshop-service h2 {
+  max-width: 420px;
+}
+
+.workshop-service .workshop-text {
+  max-width: 460px;
 }
 
 .workshop-link {
   display: inline-flex;
-  min-height: 40px;
   align-items: center;
-  gap: 6px;
-  margin-top: 2px;
-  color: #cc0102;
-  font-family: "Inter", sans-serif;
-  font-size: 15px;
-  font-weight: 500;
+  min-height: 44px;
+  margin-top: 4px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
   text-decoration: none;
-  transition: color 150ms ease-out;
 }
 
 .workshop-link:hover {
-  color: #9f0001;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-/* Location */
+/* Local y taller */
 
 .workshop-location {
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  background: var(--color-surface);
 }
 
 .workshop-location__image {
-  width: 100%;
-  aspect-ratio: 16 / 10;
+  min-width: 0;
+  height: 420px;
   overflow: hidden;
-  background: #f5f3f3;
 }
 
 .workshop-location__image img {
@@ -171,43 +170,154 @@
 .workshop-location__content {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 20px 20px 0;
+  justify-content: center;
+  gap: 14px;
+  padding: 64px 48px;
 }
 
 .workshop-location h2 {
-  font-size: 24px;
+  max-width: 460px;
 }
 
-/* Keyboard accessibility */
+.workshop-location .workshop-text {
+  max-width: 440px;
+}
+
+/* Foco */
 
 .workshop-link:focus-visible,
 .workshop-button:focus-visible {
-  outline: 2px solid #262626;
+  outline: 2px solid var(--color-brand);
   outline-offset: 4px;
 }
 
-/* Reduced motion */
+/* Tableta */
 
-@media (prefers-reduced-motion: reduce) {
-  .workshop-link,
-  .workshop-button {
-    transition: none;
-  }
-}
-
-/* Small screens */
-
-@media (max-width: 380px) {
+@media (max-width: 1024px) {
   .workshop-hero__content {
-    padding-inline: 16px;
+    padding-inline: 40px;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    column-gap: 48px;
+  }
+
+  .workshop-hero__image {
+    height: 380px;
   }
 
   .workshop-services {
-    padding-inline: 16px;
+    padding: 72px 40px;
+    column-gap: 72px;
+  }
+
+  .workshop-location__image {
+    height: 380px;
   }
 
   .workshop-location__content {
-    padding-inline: 16px;
+    padding: 56px 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  .workshop-hero__content {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 18px;
+    padding: 36px 40px 40px;
+  }
+
+  .workshop-title {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .workshop-hero__content .workshop-text,
+  .workshop-button {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .workshop-hero__content .workshop-text {
+    max-width: 540px;
+  }
+
+  .workshop-services {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+    padding-block: 64px;
+  }
+
+  .workshop-location {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workshop-location__content {
+    padding: 40px;
+  }
+}
+
+/* Celular */
+
+@media (max-width: 767px) {
+  .workshop-hero__image {
+    height: 280px;
+  }
+
+  .workshop-hero__image img {
+    object-position: 50% 48%;
+  }
+
+  .workshop-hero__content {
+    padding: 28px 20px 32px;
+  }
+
+  .workshop-title {
+    font-size: clamp(38px, 10vw, 44px);
+    line-height: 1.04;
+  }
+
+  .workshop-text {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .workshop-button {
+    display: flex;
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  .workshop-services {
+    gap: 40px;
+    padding: 48px 20px;
+  }
+
+  .workshop-service {
+    gap: 12px;
+  }
+
+  .workshop-service h2,
+  .workshop-location h2 {
+    font-size: 28px;
+    line-height: 1.1;
+  }
+
+  .workshop-service h2 {
+    max-width: 300px;
+  }
+
+  .workshop-location__image {
+    height: 240px;
+  }
+
+  .workshop-location__content {
+    padding: 28px 20px 36px;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workshop-button,
+  .workshop-link {
+    transition: none;
   }
 }

@@ -37,8 +37,7 @@ function Workshop() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>Consultar por WhatsApp</span>
-            <span aria-hidden="true">→</span>
+            Consultar por WhatsApp
           </a>
         </div>
       </section>
@@ -49,8 +48,6 @@ function Workshop() {
         aria-label="Servicios del taller"
       >
         <article className="workshop-service">
-          <span className="workshop-eyebrow">A medida</span>
-
           <h2>Fabricación de alianzas</h2>
 
           <p className="workshop-text">
@@ -67,14 +64,11 @@ function Workshop() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>Consultar por alianzas</span>
-            <span aria-hidden="true">→</span>
+            Consultar por alianzas
           </a>
         </article>
 
         <article className="workshop-service">
-          <span className="workshop-eyebrow">Joyas y relojes</span>
-
           <h2>Reparación y servicio técnico</h2>
 
           <p className="workshop-text">
@@ -90,8 +84,7 @@ function Workshop() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span>Consultar por una reparación</span>
-            <span aria-hidden="true">→</span>
+            Consultar por una reparación
           </a>
         </article>
       </section>

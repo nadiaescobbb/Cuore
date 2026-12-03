@@ -8,10 +8,6 @@ function Gold() {
     <main className="gold">
       <div className="gold-container">
         <section className="gold-intro">
-          <span className="gold-eyebrow">
-            JOYERÍA Y RELOJERÍA CUORE
-          </span>
-
           <h1 className="gold-title">Compramos oro</h1>
 
           <p className="gold-description">
@@ -26,7 +22,6 @@ function Gold() {
             rel="noopener noreferrer"
           >
             Consultar por WhatsApp
-            <span aria-hidden="true">↗</span>
           </a>
         </section>
 

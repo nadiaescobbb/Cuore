@@ -1,9 +1,14 @@
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import "./Relojeria.css";
 
 const WHATSAPP_URL = "https://wa.me/5492964557378";
-const INITIAL_LIMIT = 12;
+const INITIAL_VISIBLE = 4;
+const VISIBLE_STEP = 4;
+
+const createWhatsAppUrl = (message: string) =>
+  `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
 
 const brands = [
   "Bulova",
@@ -25,24 +30,20 @@ const brands = [
 
 type BrandFilter = "todos" | "Casio" | (typeof brands)[number];
 
-type CasioLine = "todos" | "edifice" | "g-shock" | "clasicos";
-
-type WatchLine = Exclude<CasioLine, "todos">;
+type WatchLine = "edifice" | "g-shock" | "clasicos";
 
 type Watch = {
   id: string;
   name: string;
   image: string;
   line: WatchLine;
-  lineLabel: string;
   detail?: string;
 };
 
-const casioLines: { value: CasioLine; label: string }[] = [
-  { value: "todos", label: "Todos" },
-  { value: "edifice", label: "Edifice" },
-  { value: "g-shock", label: "G-Shock" },
-  { value: "clasicos", label: "Clásicos" },
+const lines: { key: WatchLine; label: string; short: string }[] = [
+  { key: "edifice", label: "Casio Edifice", short: "Edifice" },
+  { key: "g-shock", label: "Casio G-Shock", short: "G-Shock" },
+  { key: "clasicos", label: "Casio Clásicos", short: "Clásicos" },
 ];
 
 const watches: Watch[] = [
@@ -52,7 +53,6 @@ const watches: Watch[] = [
     name: "Casio Edifice EFR-552D-1AV",
     image: "/casioedifice/casio-EFR-552D-1AV.webp",
     line: "edifice",
-    lineLabel: "",
     detail: "Acero inoxidable · WR 100M",
   },
   {
@@ -60,7 +60,6 @@ const watches: Watch[] = [
     name: "Casio Edifice EF338DB-7AV",
     image: "/casioedifice/casio-EF338DB-7AV.webp",
     line: "edifice",
-    lineLabel: "",
     detail: "Acero y bisel cobre · WR 100M",
   },
   {
@@ -68,7 +67,6 @@ const watches: Watch[] = [
     name: "Casio Edifice EF-328D-1A",
     image: "/casioedifice/casio-EF-328D-1A.webp",
     line: "edifice",
-    lineLabel: "",
     detail: "Acero inoxidable · WR 100M",
   },
   {
@@ -76,7 +74,6 @@ const watches: Watch[] = [
     name: "Casio Edifice EF-334D-5A",
     image: "/casioedifice/casio-EF-334D-5A.webp",
     line: "edifice",
-    lineLabel: "",
     detail: "Acero inoxidable · WR 100M",
   },
   {
@@ -84,7 +81,6 @@ const watches: Watch[] = [
     name: "Casio Edifice EF-129D-7A",
     image: "/casioedifice/EF-129D-7A.webp",
     line: "edifice",
-    lineLabel: "",
     detail: "Acero inoxidable · Water Resist 100M",
   },
   {
@@ -92,7 +88,6 @@ const watches: Watch[] = [
     name: "Casio Edifice EF-339G-9A",
     image: "/casioedifice/Casio-EF-339G-9A.webp",
     line: "edifice",
-    lineLabel: "",
     detail: "Acero tono cobre · WR 100M",
   },
 
@@ -102,7 +97,6 @@ const watches: Watch[] = [
     name: "Casio G-Shock GW-8900-1JF",
     image: "/gshock/GW-8900-1JF.webp",
     line: "g-shock",
-    lineLabel: "",
     detail: "Tough Solar · Water 20BAR Resist",
   },
   {
@@ -110,14 +104,12 @@ const watches: Watch[] = [
     name: "Casio G-Shock GA-110FC-1AJF",
     image: "/gshock/GA-110FC-1AJF.webp",
     line: "g-shock",
-    lineLabel: "",
   },
   {
     id: "DW-6900AC-2JF",
     name: "Casio G-Shock DW-6900AC-2JF",
     image: "/gshock/DW-6900AC-2JF.webp",
     line: "g-shock",
-    lineLabel: "",
     detail: "Digital",
   },
   {
@@ -125,7 +117,6 @@ const watches: Watch[] = [
     name: "Casio SGW-1000-1A",
     image: "/gshock/SGW-1000-1A.webp",
     line: "g-shock",
-    lineLabel: "G-Shock",
     detail: "Digital",
   },
   {
@@ -133,7 +124,6 @@ const watches: Watch[] = [
     name: "Casio SGW100-2B",
     image: "/gshock/SGW100-2B.webp",
     line: "g-shock",
-    lineLabel: "G-Shock",
     detail: "Digital",
   },
   {
@@ -141,42 +131,36 @@ const watches: Watch[] = [
     name: "Casio G-Shock GLX-6900-1JF",
     image: "/gshock/GLX-6900-1JF.webp",
     line: "g-shock",
-    lineLabel: "",
   },
   {
     id: "GLS-8900-9",
     name: "Casio G-Shock GLS-8900-9",
     image: "/gshock/GLS-8900-9.webp",
     line: "g-shock",
-    lineLabel: "",
   },
   {
     id: "GD-110-2JF",
     name: "Casio G-Shock GD-110-2JF",
     image: "/gshock/GD-110-2JF.webp",
     line: "g-shock",
-    lineLabel: "",
   },
   {
     id: "GA700-4A",
     name: "Casio G-Shock GA700-4A",
     image: "/gshock/GA700-4A.webp",
     line: "g-shock",
-    lineLabel: "",
   },
   {
     id: "GA-300A-1AJF",
     name: "Casio G-Shock GA-300A-1AJF",
     image: "/gshock/GA-300A-1AJF.webp",
     line: "g-shock",
-    lineLabel: "",
   },
   {
     id: "GA-200RG-1A",
     name: "Casio G-Shock GA-200RG-1A",
     image: "/gshock/GA-200RG-1A.webp",
     line: "g-shock",
-    lineLabel: "",
     detail: "Negro y cobre",
   },
 
@@ -186,7 +170,6 @@ const watches: Watch[] = [
     name: "Casio MTPE130D-2A",
     image: "/casioedifice/Casio-MTPE130D-2A.webp",
     line: "clasicos",
-    lineLabel: "Clásicos",
     detail: "Acero inoxidable plata · Resistente al agua",
   },
   {
@@ -194,7 +177,6 @@ const watches: Watch[] = [
     name: "Casio AMW-810D-9AV",
     image: "/casioedifice/casio-AMW-810D-9AV.webp",
     line: "clasicos",
-    lineLabel: "Clásicos",
     detail: "Acero inoxidable · WR 50M",
   },
   {
@@ -202,14 +184,12 @@ const watches: Watch[] = [
     name: "Casio MTP-1336D-1A",
     image: "/casioclasico/MTP-1336D-1A.webp",
     line: "clasicos",
-    lineLabel: "Clásicos",
   },
   {
     id: "MTP-VT01L-7B2",
     name: "Casio MTP-VT01L-7B2",
     image: "/casioclasico/MTP-VT01L-7B2.webp",
     line: "clasicos",
-    lineLabel: "Clásicos",
     detail: "Malla de cuero",
   },
   {
@@ -217,7 +197,6 @@ const watches: Watch[] = [
     name: "Casio MTP-1335D-7AV",
     image: "/casioclasico/MTP-1335D-7AV.webp",
     line: "clasicos",
-    lineLabel: "Clásicos",
     detail: "WR 50M",
   },
   {
@@ -225,282 +204,324 @@ const watches: Watch[] = [
     name: "Casio MTP-1130A-7A",
     image: "/casioclasico/MTP-1130A-7A.webp",
     line: "clasicos",
-    lineLabel: "Clásicos",
   },
   {
     id: "MTP-V002SG-9A",
     name: "Casio MTP-V002SG-9A",
     image: "/casioclasico/MTP-V002SG-9A.webp",
     line: "clasicos",
-    lineLabel: "Clásicos",
   },
   {
     id: "MTP-1303D-1A",
     name: "Casio MTP-1303D-1A",
     image: "/casioclasico/MTP-1303D-1A.webp",
     line: "clasicos",
-    lineLabel: "Clásicos",
   },
   {
     id: "MTP-1141A-7A",
     name: "Casio MTP-1141A-7A",
     image: "/casioclasico/MTP-1141A-7A.webp",
     line: "clasicos",
-    lineLabel: "Clásicos",
   },
   {
     id: "MTP-1128G-9A",
     name: "Casio MTP-1128G-9A",
     image: "/casioclasico/MTP-1128G-9A.webp",
     line: "clasicos",
-    lineLabel: "Clásicos",
   },
   {
     id: "LTP-1130N-7BR",
     name: "Casio LTP-1130N-7BR",
     image: "/casioclasico/LTP-1130N-7BR.webp",
     line: "clasicos",
-    lineLabel: "Clásicos",
   },
   {
     id: "LTP-1215A-2A2DF",
     name: "Casio LTP-1215A-2A2DF",
     image: "/casioclasico/LTP-1215A-2A2DF.webp",
     line: "clasicos",
-    lineLabel: "Clásicos",
   },
   {
     id: "MTP-1239D-7A",
     name: "Casio MTP-1239D-7A",
     image: "/casioclasico/MTP-1239D-7A.webp",
     line: "clasicos",
-    lineLabel: "Clásicos",
   },
 ];
 
-function createWhatsAppUrl(message: string) {
-  return `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
-}
+const brandOptions: { label: string; value: BrandFilter }[] = [
+  { label: "Todas las marcas", value: "todos" },
+  { label: "Casio", value: "Casio" },
+  ...brands.map((brand) => ({ label: brand, value: brand })),
+];
 
 export default function Relojeria() {
-  const [activeBrand, setActiveBrand] = useState<BrandFilter>("todos");
-  const [activeLine, setActiveLine] = useState<CasioLine>("todos");
-  const [expanded, setExpanded] = useState(false);
+  const [brand, setBrand] = useState<BrandFilter>("todos");
+  const [isBrandPanelOpen, setIsBrandPanelOpen] = useState(false);
+  const [visibleByLine, setVisibleByLine] = useState<
+    Record<WatchLine, number>
+  >({
+    edifice: INITIAL_VISIBLE,
+    "g-shock": INITIAL_VISIBLE,
+    clasicos: INITIAL_VISIBLE,
+  });
 
-  const filteredWatches =
-    activeBrand === "todos"
-      ? watches
-      : activeBrand === "Casio"
-        ? watches.filter(
-            (watch) =>
-              activeLine === "todos" || watch.line === activeLine,
-          )
-        : [];
+  const selectWrapRef = useRef<HTMLDivElement>(null);
+  const selectRef = useRef<HTMLButtonElement>(null);
 
-  const visibleWatches = expanded
-    ? filteredWatches
-    : filteredWatches.slice(0, INITIAL_LIMIT);
+  useEffect(() => {
+    if (!isBrandPanelOpen) return;
 
-  const hasMoreWatches =
-    filteredWatches.length > INITIAL_LIMIT && !expanded;
+    function handlePointerDown(event: MouseEvent | TouchEvent) {
+      if (!selectWrapRef.current?.contains(event.target as Node)) {
+        setIsBrandPanelOpen(false);
+      }
+    }
 
-  function handleBrandChange(brand: BrandFilter) {
-    setActiveBrand(brand);
-    setActiveLine("todos");
-    setExpanded(false);
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+
+      setIsBrandPanelOpen(false);
+      selectRef.current?.focus();
+    }
+
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("touchstart", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("touchstart", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isBrandPanelOpen]);
+
+  const brandLabel = brand === "todos" ? "Todas las marcas" : brand;
+  const showsCasioLines = brand === "todos" || brand === "Casio";
+
+  function handleBrandChange(value: BrandFilter) {
+    setBrand(value);
+    setIsBrandPanelOpen(false);
+    selectRef.current?.focus();
   }
 
-  function handleLineChange(line: CasioLine) {
-    setActiveLine(line);
-    setExpanded(false);
+  function showMore(line: WatchLine) {
+    setVisibleByLine((current) => ({
+      ...current,
+      [line]: current[line] + VISIBLE_STEP,
+    }));
   }
-
-  const emptyMessage =
-    activeBrand === "todos"
-      ? ""
-      : `Hola Cuore, quiero consultar por relojes ${activeBrand}.`;
 
   return (
     <main className="watch-page">
-      <div className="watch-page__container">
-        <section className="watch-intro" aria-labelledby="watch-title">
-          <div className="watch-intro__text">
-            <h1 id="watch-title">Relojería</h1>
-            <p>
-              Relojes Casio y de otras marcas, clásicos y deportivos.
-              Reparamos relojes en nuestro taller.
-            </p>
-          </div>
+      <section className="rj-intro" aria-labelledby="watch-title">
+        <div className="rj-container">
+          <h1 className="rj-h1" id="watch-title">
+            Relojería
+          </h1>
 
-          <div
-            className="watch-filters"
-            role="group"
-            aria-label="Filtrar por marca"
-          >
-            <button
-              type="button"
-              className={`watch-filter ${
-                activeBrand === "todos" ? "is-active" : ""
-              }`}
-              aria-pressed={activeBrand === "todos"}
-              onClick={() => handleBrandChange("todos")}
-            >
-              Todas las marcas
-            </button>
+          <p className="rj-p rj-intro__text">
+            Relojes Casio y de otras marcas, clásicos y deportivos. Reparamos
+            relojes en nuestro taller.
+          </p>
+        </div>
+      </section>
 
-            <button
-              type="button"
-              className={`watch-filter ${
-                activeBrand === "Casio" ? "is-active" : ""
-              }`}
-              aria-pressed={activeBrand === "Casio"}
-              onClick={() => handleBrandChange("Casio")}
-            >
-              Casio
-            </button>
-
-            {brands.map((brand) => (
-              <button
-                key={brand}
-                type="button"
-                className={`watch-filter ${
-                  activeBrand === brand ? "is-active" : ""
-                }`}
-                aria-pressed={activeBrand === brand}
-                onClick={() => handleBrandChange(brand)}
-              >
-                {brand}
-              </button>
-            ))}
-          </div>
-
-          {activeBrand === "Casio" && (
-            <div
-              className="watch-filters watch-filters--sub"
-              role="group"
-              aria-label="Filtrar categorías Casio"
-            >
-              {casioLines.map((line) => (
-                <button
-                  key={line.value}
-                  type="button"
-                  className={`watch-filter ${
-                    activeLine === line.value ? "is-active" : ""
-                  }`}
-                  aria-pressed={activeLine === line.value}
-                  onClick={() => handleLineChange(line.value)}
-                >
-                  {line.label}
-                </button>
-              ))}
-            </div>
-          )}
-        </section>
-
-        {filteredWatches.length > 0 ? (
-          <section
-            className="watch-catalog"
-            aria-label="Catálogo de relojes"
-            aria-live="polite"
-          >
-            <div className="watch-grid">
-              {visibleWatches.map((watch, index) => (
-                <a
-                  key={watch.id}
-                  className="watch-card"
-                  href={createWhatsAppUrl(
-                    `Hola Cuore, quiero consultar por el reloj ${watch.name}.`,
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Consultar por ${watch.name} por WhatsApp`}
-                >
-                  <div className="watch-card__image">
-                    <img
-                      src={watch.image}
-                      alt={watch.name}
-                      loading={index < 4 ? "eager" : "lazy"}
-                    />
-                  </div>
-
-                  <div className="watch-card__info">
-                    <h2>{watch.name}</h2>
-                    {watch.lineLabel && <p>{watch.lineLabel}</p>}
-                    {watch.detail && <p>{watch.detail}</p>}
-                  </div>
-
-                  <span className="watch-card__action">
-                    Consultar por este reloj
-                    <span aria-hidden="true">→</span>
-                  </span>
-                </a>
-              ))}
-            </div>
-
-            {hasMoreWatches && (
-              <div className="watch-more">
-                <button
-                  type="button"
-                  className="watch-more__button"
-                  onClick={() => setExpanded(true)}
-                >
-                  Ver más relojes
-                  <span aria-hidden="true">↓</span>
-                </button>
-              </div>
-            )}
-          </section>
-        ) : (
-          <section className="watch-empty" aria-live="polite">
-            <h2>{activeBrand}</h2>
-            <p>
-              Consultanos por disponibilidad de relojes de esta marca.
-            </p>
-            <a
-              href={createWhatsAppUrl(emptyMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="watch-empty__link"
-            >
-              Consultar por WhatsApp
-              <span aria-hidden="true">→</span>
-            </a>
-          </section>
-        )}
-
-        <section
-          className="watch-service"
-          id="featured-servicio"
-          aria-labelledby="watch-service-title"
-        >
-          <div className="watch-service__image">
+      <section className="rj-band" aria-label="Reloj Casio en uso">
+        <div className="rj-container">
+          <figure>
             <img
-              src="/destacados-relojeria.webp"
-              alt="Servicio técnico de relojes"
-              loading="lazy"
+              src="/relojes-portada.png"
+              alt="Reloj Casio en muñeca"
+              fetchPriority="high"
+              decoding="async"
             />
+          </figure>
+        </div>
+      </section>
+
+      <section className="rj-catalog" aria-label="Catálogo de relojes">
+        <div className="rj-container">
+          <div className="rj-brandbar">
+            <div className="rj-select-wrap" ref={selectWrapRef}>
+              <button
+                type="button"
+                className="rj-select"
+                ref={selectRef}
+                aria-expanded={isBrandPanelOpen}
+                aria-controls="brand-panel"
+                onClick={() => setIsBrandPanelOpen((current) => !current)}
+              >
+                <span className="rj-select__group">
+                  <span className="rj-select__label">Marca</span>
+                  <span className="rj-select__value">{brandLabel}</span>
+                </span>
+                <span className="rj-select__icon" aria-hidden="true">
+                  <ChevronDown size={16} />
+                </span>
+              </button>
+
+              {isBrandPanelOpen && (
+                <ul className="rj-panel" id="brand-panel">
+                  {brandOptions.map((option) => (
+                    <li key={option.value}>
+                      <button
+                        type="button"
+                        className={`rj-panel__option ${
+                          brand === option.value ? "is-selected" : ""
+                        }`}
+                        aria-pressed={brand === option.value}
+                        onClick={() => handleBrandChange(option.value)}
+                      >
+                        {option.label}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
 
-          <div className="watch-service__content">
-            <span className="watch-service__eyebrow">
-              CUORE · RELOJERÍA
-            </span>
-            <h2 id="watch-service-title">Servicio técnico propio</h2>
-            <p>Reparamos relojes en nuestro taller.</p>
+          {showsCasioLines ? (
+            lines.map((line) => {
+              const lineWatches = watches.filter(
+                (watch) => watch.line === line.key,
+              );
+              const visibleCount = visibleByLine[line.key];
+              const shownWatches = lineWatches.slice(0, visibleCount);
+              const remaining = lineWatches.length - shownWatches.length;
+              const moreLabel = `Ver ${remaining} modelos más de ${line.short}`;
+
+              return (
+                <section
+                  className="rj-group"
+                  key={line.key}
+                  aria-labelledby={`rj-line-${line.key}`}
+                >
+                  <div className="rj-group__head">
+                    <h2
+                      className="rj-h2"
+                      id={`rj-line-${line.key}`}
+                    >
+                      {line.label}
+                    </h2>
+
+                    <p className="rj-group__count">
+                      {lineWatches.length} modelos
+                    </p>
+
+                    {remaining > 0 && (
+                      <button
+                        type="button"
+                        className="rj-group__more"
+                        aria-label={moreLabel}
+                        onClick={() => showMore(line.key)}
+                      >
+                        Ver más
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="rj-grid">
+                    {shownWatches.map((watch) => (
+                      <a
+                        key={watch.id}
+                        className="rj-card"
+                        href={createWhatsAppUrl(
+                          `Hola Cuore, quiero consultar por el reloj ${watch.name}.`,
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Consultar por ${watch.name} en WhatsApp`}
+                      >
+                        <span className="rj-card__media">
+                          <img
+                            src={watch.image}
+                            alt={watch.name}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        </span>
+
+                        <span className="rj-card__info">
+                          <span className="rj-card__code">{watch.id}</span>
+                          {watch.detail && (
+                            <span className="rj-card__detail">
+                              {watch.detail}
+                            </span>
+                          )}
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+
+                  {remaining > 0 && (
+                    <button
+                      type="button"
+                      className="rj-group__more rj-group__more--mobile"
+                      aria-label={moreLabel}
+                      onClick={() => showMore(line.key)}
+                    >
+                      Ver más
+                    </button>
+                  )}
+                </section>
+              );
+            })
+          ) : (
+            <section className="rj-brand" aria-labelledby="rj-brand-title">
+              <h2 className="rj-h2" id="rj-brand-title">
+                {brand}
+              </h2>
+
+              <p className="rj-p rj-brand__text">
+                Consultanos por disponibilidad de relojes de esta marca.
+              </p>
+
+              <a
+                className="rj-btn"
+                href={createWhatsAppUrl(
+                  `Hola Cuore, quiero consultar por relojes ${brand}.`,
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Consultar por WhatsApp
+              </a>
+            </section>
+          )}
+        </div>
+      </section>
+
+      <section className="rj-close" aria-labelledby="rj-close-title">
+        <div className="rj-container rj-close__grid">
+          <div className="rj-close__text">
+            <h2 className="rj-h2" id="rj-close-title">
+              Servicio técnico propio
+            </h2>
+
+            <p className="rj-p">Reparamos relojes en nuestro taller.</p>
+          </div>
+
+          <div className="rj-close__aside">
+            <div className="rj-close__facts">
+              <p className="rj-fact">Envíos dentro de Tierra del Fuego</p>
+              <p className="rj-fact">3 y 6 cuotas sin interés</p>
+            </div>
+
             <a
+              className="rj-btn"
               href={createWhatsAppUrl(
-                "Hola Cuore, quiero consultar por una reparación de reloj",
+                "Hola Cuore, quiero consultar por una reparación de reloj.",
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="watch-service__link"
             >
               Consultar por una reparación
-              <span aria-hidden="true">→</span>
             </a>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
   );
 }

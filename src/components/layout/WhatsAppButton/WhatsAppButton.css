@@ -1,4 +1,7 @@
-﻿
+/* Acción flotante de WhatsApp.
+   Plana y cuadrada, como el resto de la interfaz: sin sombra ni
+   desplazamiento al pasar el mouse. */
+
 .floating-whatsapp {
   position: fixed;
   right: 24px;
@@ -7,24 +10,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
   color: #ffffff;
   background: #25d366;
-  border-radius: 50%;
-  box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
-  transition:
-    background 180ms ease,
-    transform 180ms ease;
+  transition: background 180ms ease;
 }
 
 .floating-whatsapp:hover {
   background: #1ebe5d;
-  transform: translateY(-3px);
 }
 
 .floating-whatsapp:focus-visible {
-  outline: 3px solid #262626;
+  outline: 2px solid #262626;
   outline-offset: 4px;
 }
 
@@ -32,15 +30,13 @@
   .floating-whatsapp {
     right: 16px;
     bottom: 16px;
+    width: 48px;
+    height: 48px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .floating-whatsapp {
     transition: none;
-  }
-
-  .floating-whatsapp:hover {
-    transform: none;
   }
 }

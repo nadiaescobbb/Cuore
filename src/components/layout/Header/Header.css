@@ -1,12 +1,15 @@
-﻿
+/* Header — Cuore
+   Barra blanca sin línea inferior: la separación la hace el espacio y el
+   peso tipográfico. El logo se mide por alto porque el archivo original
+   es cuadrado. */
+
 .site-header {
   position: sticky;
   top: 0;
   z-index: 100;
   width: 100%;
   height: 96px;
-  background: #ffffff;
-  border-bottom: 1px solid #e5e5e5;
+  background: var(--color-white);
 }
 
 .header-inner {
@@ -29,7 +32,7 @@
 .navigation-group {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 2.2vw, 36px);
+  gap: clamp(20px, 2.4vw, 40px);
 }
 
 .navigation-left {
@@ -41,12 +44,14 @@
 }
 
 .header-link {
-  position: relative;
-  padding: 8px 0;
-  color: #262626;
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 13px;
   font-weight: 500;
-  letter-spacing: 0.045em;
+  letter-spacing: 0.02em;
   white-space: nowrap;
   text-decoration: none;
   transition: color 180ms ease;
@@ -54,21 +59,24 @@
 
 .header-link:hover,
 .header-link.is-active {
-  color: #cc0102;
+  color: var(--color-brand);
+}
+
+.header-link.is-active {
+  font-weight: 600;
 }
 
 .header-logo {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 132px;
 }
 
 .header-logo img {
   display: block;
-  width: 100%;
-  max-height: 58px;
-  object-fit: contain;
+  height: 48px;
+  width: auto;
+  max-width: 100%;
 }
 
 .mobile-navigation {
@@ -82,10 +90,13 @@
 .header-link:focus-visible,
 .menu-toggle:focus-visible,
 .mobile-menu-link:focus-visible,
+.mobile-menu-footer a:focus-visible,
 .mobile-header-logo:focus-visible {
-  outline: 2px solid #cc0102;
+  outline: 2px solid var(--color-brand);
   outline-offset: 4px;
 }
+
+/* Celular y tableta */
 
 @media (max-width: 900px) {
   .site-header {
@@ -115,9 +126,9 @@
     width: 44px;
     height: 44px;
     padding: 0;
-    color: #262626;
-    background: transparent;
     border: 0;
+    background: transparent;
+    color: var(--color-text);
     cursor: pointer;
   }
 
@@ -125,14 +136,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 112px;
   }
 
   .mobile-header-logo img {
     display: block;
-    width: 100%;
-    max-height: 42px;
-    object-fit: contain;
+    height: 32px;
+    width: auto;
   }
 
   .mobile-header-spacer {
@@ -152,8 +161,8 @@
     width: 100%;
     height: 100%;
     padding: 0;
-    background: rgb(0 0 0 / 35%);
     border: 0;
+    background: rgb(0 0 0 / 40%);
     cursor: pointer;
   }
 
@@ -167,42 +176,63 @@
     width: min(86%, 420px);
     height: 100%;
     max-height: calc(100dvh - 64px);
-    padding: 28px 24px 24px;
+    padding: 28px 24px 32px;
     overflow-y: auto;
-    background: #ffffff;
+    background: var(--color-white);
     animation: menu-enter 180ms ease-out;
   }
 
   .mobile-menu-links {
     display: flex;
     flex-direction: column;
+    gap: 4px;
   }
 
   .mobile-menu-link {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    min-height: 64px;
-    color: #262626;
+    min-height: 60px;
+    color: var(--color-text);
     font-family: var(--font-heading);
-    font-size: 25px;
+    font-size: 26px;
+    font-weight: 500;
     text-decoration: none;
-    border-bottom: 1px solid #e5e5e5;
   }
 
-  .mobile-menu-link.location-link {
-    margin-top: 20px;
-    color: #cc0102;
+  .mobile-menu-link.is-active {
+    color: var(--color-brand);
+    font-weight: 600;
   }
 
   .mobile-menu-footer {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding-top: 28px;
-    color: #777777;
-    font-size: 9px;
-    letter-spacing: 0.12em;
+    gap: 6px;
+    padding-top: 32px;
+  }
+
+  .mobile-menu-footer p {
+    margin: 0;
+    color: #595959;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .mobile-menu-footer a {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    min-height: 44px;
+    margin-top: 6px;
+    color: var(--color-text);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .mobile-menu-footer a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 }
 

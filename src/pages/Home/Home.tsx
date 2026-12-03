@@ -195,8 +195,12 @@ function Home() {
               compra en cualquier punto de Tierra del Fuego.
             </p>
 
-            <Link to="/navidad" className="hm-btn">
-              Ver selección de Navidad
+            <Link
+              to="/navidad"
+              className="hm-btn"
+              aria-label="Ver la selección de Navidad"
+            >
+              Ver selección
             </Link>
           </div>
         </div>
@@ -210,8 +214,12 @@ function Home() {
               Algunas de nuestras piezas
             </h2>
 
-            <Link to="/joyeria" className="hm-link">
-              Ver catálogo de joyería
+            <Link
+              to="/joyeria"
+              className="hm-link"
+              aria-label="Ver el catálogo de joyería"
+            >
+              Ver catálogo
             </Link>
           </div>
 

@@ -14,11 +14,7 @@ const rightNavigation = [
   { label: "Navidad", path: "/navidad" },
 ];
 
-const mobileNavigation = [
-  ...leftNavigation,
-  ...rightNavigation,
-  { label: "Dónde estamos", path: "/#ubicacion" },
-];
+const mobileNavigation = [...leftNavigation, ...rightNavigation];
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -96,7 +92,7 @@ export default function Header() {
 
           <Link to="/" className="header-logo" aria-label="Cuore - Inicio">
             <img
-              src="/cuorelogorojoo.png"
+              src="/cuore-logotipo.png"
               alt="Cuore Joyería y Relojería"
             />
           </Link>
@@ -140,7 +136,7 @@ export default function Header() {
             onClick={closeMenu}
           >
             <img
-              src="/cuorelogorojoo.png"
+              src="/cuore-logotipo.png"
               alt="Cuore Joyería y Relojería"
             />
           </Link>
@@ -172,24 +168,38 @@ export default function Header() {
           >
             <div className="mobile-menu-links">
               {mobileNavigation.map((item) => (
-                <Link
+                <NavLink
                   key={item.path}
                   to={item.path}
                   onClick={closeMenu}
-                  className={
-                    item.path === "/#ubicacion"
-                      ? "mobile-menu-link location-link"
-                      : "mobile-menu-link"
+                  className={({ isActive }) =>
+                    isActive ? "mobile-menu-link is-active" : "mobile-menu-link"
                   }
                 >
-                  <span>{item.label}</span>
-                </Link>
+                  {item.label}
+                </NavLink>
               ))}
+
+              <Link
+                to="/#ubicacion"
+                onClick={closeMenu}
+                className="mobile-menu-link"
+              >
+                Dónde estamos
+              </Link>
             </div>
 
             <div className="mobile-menu-footer">
-              <span>JOYERÍA · RELOJERÍA</span>
-              <span>RÍO GRANDE, TIERRA DEL FUEGO</span>
+              <p>Av. Manuel Belgrano 616</p>
+              <p>Río Grande, Tierra del Fuego</p>
+
+              <a
+                href="https://wa.me/5492964557378"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Consultar por WhatsApp
+              </a>
             </div>
           </nav>
         </div>

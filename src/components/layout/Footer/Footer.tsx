@@ -14,8 +14,8 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="footer-main">
         <div className="footer-brand">
-          <Link to="/" aria-label="Cuore - Inicio">
-            <img src="/cuorelogorojoo.png" alt="Cuore Joyería y Relojería" />
+          <Link to="/" aria-label="Cuore - Inicio" className="footer-logo">
+            <img src="/cuore-logotipo.png" alt="Cuore Joyería y Relojería" />
           </Link>
 
           <p>
