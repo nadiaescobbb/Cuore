@@ -1,221 +1,266 @@
+import { X } from "lucide-react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import "./Christmas.css";
+import {
+  christmasCategoryDefinitions,
+  christmasInventory,
+  type ChristmasProduct,
+} from "./christmasInventory";
 
 const WHATSAPP_NUMBER = "5492964557378";
+const MAPS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Av.+Manuel+Belgrano+616%2C+R%C3%ADo+Grande%2C+Tierra+del+Fuego";
 
 const whatsappLink = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
-const productMessage = (name: string) =>
-  `Hola Cuore, quiero consultar por ${name}.`;
+const productMessage = (product: ChristmasProduct) =>
+  `Hola Cuore, quiero consultar por ${product.label}, código ${product.code}.`;
 
-type Product = {
-  name: string;
-  category: string;
-  image: string;
-  alt: string;
-  /** Punto focal del recorte, para que cada pieza quede legible en la grilla. */
-  position: string;
-};
+function ProductItem({
+  product,
+  onOpen,
+  isPriority,
+}: {
+  product: ChristmasProduct;
+  onOpen: (product: ChristmasProduct, trigger: HTMLButtonElement) => void;
+  isPriority: boolean;
+}) {
+  const [imageFailed, setImageFailed] = useState(false);
 
-const products: Product[] = [
-  {
-    name: "Gargantilla Plata 925",
-    category: "Plata 925",
-    image: "/gargantilla-plata925.jpg",
-    alt: "Gargantilla de plata 925 usada sobre piel",
-    position: "50% 42%",
-  },
-  {
-    name: "Pulsera de eslabones",
-    category: "Plata 925",
-    image: "/pulceras-portada.webp",
-    alt: "Pulsera de eslabones de plata 925 en muñeca",
-    position: "50% 55%",
-  },
-  {
-    name: "Aros argolla clásicos",
-    category: "Plata 925",
-    image: "/aros-portada.jpg",
-    alt: "Aros argolla clásicos de plata 925 sobre seda",
-    position: "50% 50%",
-  },
-  {
-    name: "Medalla San Benito",
-    category: "Plata 925",
-    image: "/medalla-san-benito.jpg",
-    alt: "Medalla San Benito de plata 925 con cadena",
-    position: "50% 45%",
-  },
-  {
-    name: "Anillo Eterna",
-    category: "Plata 925 con circonios",
-    image: "/AnilloEterna-Plata925yCirconios.jpg",
-    alt: "Anillo Eterna de plata 925 con circonios en mano",
-    position: "50% 42%",
-  },
-  {
-    name: "Anillo Alis",
-    category: "Oro 18 kt",
-    image: "/anillo-oro18k.webp",
-    alt: "Anillo Alis de oro 18 kt",
-    position: "50% 50%",
-  },
-  {
-    name: "Casio Edifice EFR-552D-1AV",
-    category: "",
-    image: "/casioedifice/casio-EFR-552D-1AV.webp",
-    alt: "Reloj Casio Edifice EFR-552D-1AV",
-    position: "50% 50%",
-  },
-  {
-    name: "Casio MTP-V002SG-9A",
-    category: "Analógico",
-    image: "/casioclasico/MTP-V002SG-9A.webp",
-    alt: "Reloj Casio MTP-V002SG-9A",
-    position: "50% 50%",
-  },
-];
-
-const featured = {
-  name: "Casio Edifice",
-  model: "EFR-552D",
-  description:
-    "Cronógrafo de acero inoxidable. Una opción para quienes buscan un reloj de diseño deportivo y presencia clásica.",
-  image: "/casioedifice/casio-EFR-552D-1AV.webp",
-  alt: "Reloj Casio Edifice EFR-552D-1AV de acero con cronógrafo",
-  message:
-    "Hola Cuore, quiero consultar por el Casio Edifice EFR-552D-1AV.",
-};
-
-function Christmas() {
   return (
-    <main className="christmas">
-      <section className="christmas-hero" aria-labelledby="christmas-title">
-        <div className="christmas-hero__media">
-          <img
-            src="/navidad-campana.jpg"
-            alt="Lazo de raso rojo con aros de perla dorados sobre una superficie de yeso marfil"
-            fetchPriority="high"
-            decoding="async"
-          />
+    <article className={`christmas-product christmas-product--${product.category}`}>
+      <button
+        className="christmas-product__trigger"
+        type="button"
+        onClick={(event) => onOpen(product, event.currentTarget)}
+        aria-label={`Ver ${product.label}, código ${product.code}`}
+      >
+        <span className="christmas-product__media">
+          {!imageFailed ? (
+            <img
+              src={product.image}
+              alt={product.alt}
+              loading={isPriority ? "eager" : "lazy"}
+              decoding="async"
+              onError={() => setImageFailed(true)}
+            />
+          ) : (
+            <span className="christmas-product__missing" role="img" aria-label={product.alt}>
+              No encontramos la fotografía de este producto.
+            </span>
+          )}
+        </span>
+
+        <span className="christmas-product__info">
+          <span className="christmas-product__name">{product.label}</span>
+          <span className="christmas-product__code">Cód. {product.code}</span>
+        </span>
+      </button>
+    </article>
+  );
+}
+
+function ProductDialog({
+  product,
+  dialogRef,
+  onClose,
+}: {
+  product: ChristmasProduct | null;
+  dialogRef: RefObject<HTMLDialogElement | null>;
+  onClose: () => void;
+}) {
+  const [imageFailed, setImageFailed] = useState(false);
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [product]);
+
+  if (!product) return null;
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="christmas-dialog"
+      aria-labelledby="christmas-dialog-title"
+      aria-describedby="christmas-dialog-description"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="christmas-dialog__panel">
+        <button
+          className="christmas-dialog__close"
+          type="button"
+          onClick={onClose}
+          aria-label="Cerrar detalle del producto"
+        >
+          <X aria-hidden="true" />
+        </button>
+
+        <div className="christmas-dialog__media">
+          {!imageFailed ? (
+            <img
+              src={product.image}
+              alt={product.alt}
+              decoding="async"
+              onError={() => setImageFailed(true)}
+            />
+          ) : (
+            <p className="christmas-dialog__missing">
+              No encontramos la fotografía de este producto.
+            </p>
+          )}
         </div>
 
-        <div className="christmas-container christmas-hero__foot">
-          <h1 id="christmas-title">
-            Esta Navidad,
-            <br />
-            elegí Cuore.
-          </h1>
+        <div className="christmas-dialog__content">
+          <h2 id="christmas-dialog-title">{product.label}</h2>
+          <p id="christmas-dialog-description" className="christmas-dialog__category">
+            {product.category === "decoracion"
+              ? "Decoración para la casa"
+              : "Producto navideño"}
+          </p>
+          <p className="christmas-dialog__code">Cód. {product.code}</p>
+          <a
+            className="christmas-button"
+            href={whatsappLink(productMessage(product))}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consultar por WhatsApp
+          </a>
+        </div>
+      </div>
+    </dialog>
+  );
+}
 
-          <div className="christmas-hero__aside">
+function Christmas() {
+  const [selectedProduct, setSelectedProduct] =
+    useState<ChristmasProduct | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+
+    if (selectedProduct && dialog && !dialog.open) {
+      dialog.showModal();
+    }
+  }, [selectedProduct]);
+
+  const openProduct = (
+    product: ChristmasProduct,
+    trigger: HTMLButtonElement,
+  ) => {
+    triggerRef.current = trigger;
+    setSelectedProduct(product);
+  };
+
+  const closeProduct = () => {
+    dialogRef.current?.close();
+    setSelectedProduct(null);
+    requestAnimationFrame(() => triggerRef.current?.focus());
+  };
+
+  return (
+    <main className="christmas">
+      <section className="christmas-intro" aria-labelledby="christmas-title">
+        <div className="christmas-container christmas-intro__inner">
+          <div className="christmas-intro__copy">
+            <h1 id="christmas-title">Navidad en Cuore</h1>
             <p>
-              Encontrá ese regalo especial para alguien importante o elegí
-              algo para vos. Te ayudamos a encontrar una pieza para
-              compartir, regalar y recordar.
+              Este año trajimos pesebres, árboles, Papá Noel y adornos para la
+              casa. Vení a verlos al local o escribinos por WhatsApp y te
+              decimos qué hay.
             </p>
+            <p className="christmas-intro__history">Más de 40 años en el rubro.</p>
+            <div className="christmas-intro__actions">
+              <a className="christmas-button christmas-button--light" href="#productos">
+                Ver productos
+              </a>
+              <a
+                className="christmas-intro__whatsapp"
+                href={whatsappLink("Hola Cuore, quiero consultar por la mercadería de Navidad.")}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Consultar por WhatsApp
+              </a>
+            </div>
+          </div>
 
-            <a className="christmas-button" href="#grilla">
-              Ver regalos
-            </a>
+          <div className="christmas-intro__media">
+            <img
+              src="/navidad-portada.jpg"
+              alt="Papá Noel con regalos de Navidad en Cuore"
+              fetchPriority="high"
+              decoding="async"
+            />
           </div>
         </div>
       </section>
 
-      <section className="christmas-benefits" aria-label="Beneficios de compra">
-        <div className="christmas-container christmas-benefits__inner">
-          <span>Envíos dentro de Tierra del Fuego</span>
-
-          <span
-            className="christmas-benefits__divider"
-            aria-hidden="true"
-          />
-
-          <span>3 y 6 cuotas sin interés</span>
-        </div>
-      </section>
-
-      <section
-        className="christmas-featured"
-        aria-labelledby="christmas-featured-title"
-      >
-        <div className="christmas-featured__media">
-          <img
-            src={featured.image}
-            alt={featured.alt}
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-
-        <div className="christmas-featured__info">
-          <h2 id="christmas-featured-title">
-            {featured.name}{" "}
-            <span className="christmas-featured__model">{featured.model}</span>
-          </h2>
-
-          <p>{featured.description}</p>
-
-          <a
-            className="christmas-button"
-            href={whatsappLink(featured.message)}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Consultar por esta pieza
-          </a>
-        </div>
-      </section>
-
-      <section
-        className="christmas-container christmas-catalog"
-        id="grilla"
-        aria-labelledby="christmas-catalog-title"
-      >
-        <h2 id="christmas-catalog-title">Encontrá tu próximo regalo</h2>
-
-        <div className="christmas-catalog__grid">
-          {products.map((product) => (
-            <a
-              key={product.name}
-              className="christmas-product"
-              href={whatsappLink(productMessage(product.name))}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="christmas-product__media">
-                <img
-                  src={product.image}
-                  alt={product.alt}
-                  loading="lazy"
-                  decoding="async"
-                  style={{ objectPosition: product.position }}
-                />
-              </span>
-
-              <span className="christmas-product__info">
-                <span className="christmas-product__name">
-                  {product.name}
-                </span>
-                {product.category && (
-                  <span className="christmas-product__category">
-                    {product.category}
-                  </span>
-                )}
-              </span>
-
-              <span className="christmas-sr-only">
-                Consultar por WhatsApp
-              </span>
+      <nav className="christmas-category-nav" aria-label="Categorías de Navidad">
+        <div className="christmas-container christmas-category-nav__inner">
+          {christmasCategoryDefinitions.map((category) => (
+            <a key={category.id} href={`#${category.id}`}>
+              {category.label}
             </a>
           ))}
         </div>
-      </section>
+      </nav>
 
       <section
-        className="christmas-contact"
-        aria-labelledby="christmas-contact-title"
+        className="christmas-catalog christmas-container"
+        id="productos"
+        aria-labelledby="christmas-catalog-title"
       >
-        <div className="christmas-contact__media">
+        <div className="christmas-catalog__heading">
+          <h2 id="christmas-catalog-title">Lo que trajimos esta temporada</h2>
+          <p>{christmasInventory.length} productos para consultar por código.</p>
+        </div>
+
+        {christmasCategoryDefinitions.map((category, categoryIndex) => {
+          const products = christmasInventory.filter(
+            (product) => product.category === category.id,
+          );
+
+          if (products.length === 0) return null;
+
+          return (
+            <section
+              className={`christmas-category christmas-category--${category.id}`}
+              id={category.id}
+              key={category.id}
+              aria-labelledby={`${category.id}-title`}
+            >
+              <div className="christmas-category__heading">
+                <h3 id={`${category.id}-title`}>{category.label}</h3>
+                <span>{products.length} productos</span>
+              </div>
+
+              <div className="christmas-products">
+                {products.map((product, productIndex) => (
+                  <ProductItem
+                    key={product.id}
+                    product={product}
+                    onOpen={openProduct}
+                    isPriority={categoryIndex === 0 && productIndex < 4}
+                  />
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </section>
+
+      <section className="christmas-store" aria-labelledby="christmas-store-title">
+        <div className="christmas-store__media">
           <img
             src="/hero.webp"
             alt="Frente del local de Cuore en Av. Manuel Belgrano 616, Río Grande"
@@ -223,31 +268,35 @@ function Christmas() {
             decoding="async"
           />
         </div>
-
-        <div className="christmas-container christmas-contact__body">
-          <h2 id="christmas-contact-title">
-            ¿Buscás otro modelo o talle?
-          </h2>
-
-          <div className="christmas-contact__aside">
+        <div className="christmas-container christmas-store__body">
+          <div>
+            <h2 id="christmas-store-title">Vení a verlos al local</h2>
             <p>
-              Escribinos por WhatsApp y te mostramos lo que tenemos
-              disponible en la joyería para que elijas sin vueltas.
+              Estamos en Av. Manuel Belgrano 616, Río Grande. Si buscás algo en
+              particular, escribinos y te decimos qué hay.
             </p>
-
+          </div>
+          <div className="christmas-store__actions">
             <a
               className="christmas-button"
-              href={whatsappLink(
-                "Hola Cuore, estoy buscando otro modelo o talle para Navidad.",
-              )}
+              href={whatsappLink("Hola Cuore, quiero consultar por la mercadería de Navidad.")}
               target="_blank"
               rel="noopener noreferrer"
             >
               Consultar por WhatsApp
             </a>
+            <a className="christmas-store__map" href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+              Cómo llegar
+            </a>
           </div>
         </div>
       </section>
+
+      <ProductDialog
+        product={selectedProduct}
+        dialogRef={dialogRef}
+        onClose={closeProduct}
+      />
     </main>
   );
 }

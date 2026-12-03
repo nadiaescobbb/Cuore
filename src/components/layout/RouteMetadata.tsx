@@ -25,7 +25,7 @@ const metadata: Record<string, { title: string; description: string }> = {
   "/navidad": {
     title: "Navidad — Cuore",
     description:
-      "Encontrá joyas y relojes para regalar esta Navidad en Cuore.",
+      "Pesebres, árboles, Papá Noel y decoración navideña en Cuore, Río Grande. Consultá por WhatsApp o visitanos en Av. Belgrano 616.",
   },
   "/compramos-oro": {
     title: "Compramos oro — Cuore",
