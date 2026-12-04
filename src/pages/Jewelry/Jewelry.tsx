@@ -100,7 +100,7 @@ const products: JewelryProduct[] = [
   {
     name: "Anillo Eterna",
     category: "anillos",
-    categoryLabel: "Plata 925 con circonios. Hecho a medida.",
+    categoryLabel: "Plata 925 con circonios",
     image: "/AnilloEterna-Plata925yCirconios.jpg",
     alt: "Anillo Eterna de plata 925 con circonios",
     position: "50% 42%",
@@ -154,8 +154,9 @@ function Joyeria() {
           <h1 id="jewelry-title">Joyería</h1>
 
           <p>
-            Recorré nuestras piezas y escribinos por WhatsApp para consultar
-            disponibilidad, medidas y opciones en el local.
+            Anillos, collares, pulseras, aros y alianzas en oro 18 kt, plata
+            925 y plata con oro. Escribinos por WhatsApp para consultar
+            disponibilidad y medidas.
           </p>
         </div>
       </section>
@@ -185,7 +186,10 @@ function Joyeria() {
           <div className="jewelry-alliances__content">
             <h2 id="alliances-title">Alianzas</h2>
 
-            <p>Las fabricamos en nuestro taller, en plata 925 y oro 18 kt.</p>
+            <p>
+              Las fabricamos en nuestro taller de Río Grande, en plata 925,
+              plata con oro y oro 18 kt.
+            </p>
 
             <a
               className="jewelry-button"
@@ -283,13 +287,12 @@ function Joyeria() {
             <h2 id="workshop-title">Nuestro taller</h2>
 
             <p>
-              En nuestro taller propio fabricamos alianzas y realizamos
-              reparaciones de joyas y relojes.
+              Fabricamos alianzas y reparamos joyas y relojes.
             </p>
           </div>
 
           <div className="jewelry-close__aside">
-            <p className="jewelry-fact">Envíos dentro de Tierra del Fuego</p>
+            <p className="jewelry-fact">Envíos en Tierra del Fuego</p>
             <p className="jewelry-fact">3 y 6 cuotas sin interés</p>
 
             <a

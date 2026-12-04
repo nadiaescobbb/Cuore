@@ -11,8 +11,8 @@ function Gold() {
           <h1 className="gold-title">Compramos oro</h1>
 
           <p className="gold-description">
-            Atención y tasación presencial en nuestro local de
-            Av. Belgrano 616.
+            Compramos oro usado de 18 kt. La tasación es presencial, en el
+            local, y el pago es inmediato y en efectivo.
           </p>
 
           <a

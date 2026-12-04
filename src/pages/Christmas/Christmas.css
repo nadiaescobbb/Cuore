@@ -83,6 +83,17 @@
   background: #000;
 }
 
+.christmas-button--soft {
+  padding-inline: 32px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.christmas-button--soft:hover {
+  background: var(--color-surface);
+  color: var(--color-brand);
+}
+
 /* Apertura */
 
 .christmas-opening {
@@ -289,6 +300,10 @@
   line-height: 1;
 }
 
+.christmas-catalog h2:focus {
+  outline: none;
+}
+
 .christmas-products {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -395,8 +410,16 @@
   outline-offset: 6px;
 }
 
-.christmas-catalog__more {
+.christmas-catalog__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   margin-top: 56px;
+}
+
+/* Siempre en el extremo derecho, haya o no "Ver más". */
+.christmas-catalog__next {
+  margin-left: auto;
 }
 
 /* Local */
@@ -606,9 +629,15 @@
     margin-top: 4px;
   }
 
-  .christmas-catalog__more {
-    width: 100%;
+  .christmas-catalog__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
     margin-top: 36px;
+  }
+
+  .christmas-catalog__next {
+    margin-left: 0;
   }
 
   .christmas-store__photo {

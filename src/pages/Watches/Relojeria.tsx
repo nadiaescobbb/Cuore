@@ -17,7 +17,7 @@ const brands = [
   "Festina",
   "Hugo Boss",
   "Hummer",
-  "Maxima",
+  "Máxima",
   "Montreal",
   "Orient",
   "Puma",
@@ -53,42 +53,42 @@ const watches: Watch[] = [
     name: "Casio Edifice EFR-552D-1AV",
     image: "/casioedifice/casio-EFR-552D-1AV.webp",
     line: "edifice",
-    detail: "Acero inoxidable · WR 100M",
+    detail: "Acero inoxidable · Resistente al agua 100 m",
   },
   {
     id: "EF338DB-7AV",
     name: "Casio Edifice EF338DB-7AV",
     image: "/casioedifice/casio-EF338DB-7AV.webp",
     line: "edifice",
-    detail: "Acero y bisel cobre · WR 100M",
+    detail: "Acero con bisel color cobre · Resistente al agua 100 m",
   },
   {
     id: "EF-328D-1A",
     name: "Casio Edifice EF-328D-1A",
     image: "/casioedifice/casio-EF-328D-1A.webp",
     line: "edifice",
-    detail: "Acero inoxidable · WR 100M",
+    detail: "Acero inoxidable · Resistente al agua 100 m",
   },
   {
     id: "EF-334D-5A",
     name: "Casio Edifice EF-334D-5A",
     image: "/casioedifice/casio-EF-334D-5A.webp",
     line: "edifice",
-    detail: "Acero inoxidable · WR 100M",
+    detail: "Acero inoxidable · Resistente al agua 100 m",
   },
   {
     id: "EF-129D-7A",
     name: "Casio Edifice EF-129D-7A",
     image: "/casioedifice/EF-129D-7A.webp",
     line: "edifice",
-    detail: "Acero inoxidable · Water Resist 100M",
+    detail: "Acero inoxidable · Resistente al agua 100 m",
   },
   {
     id: "EF-339G-9A",
     name: "Casio Edifice EF-339G-9A",
     image: "/casioedifice/Casio-EF-339G-9A.webp",
     line: "edifice",
-    detail: "Acero tono cobre · WR 100M",
+    detail: "Acero tono cobre · Resistente al agua 100 m",
   },
 
   // G-SHOCK
@@ -97,7 +97,7 @@ const watches: Watch[] = [
     name: "Casio G-Shock GW-8900-1JF",
     image: "/gshock/GW-8900-1JF.webp",
     line: "g-shock",
-    detail: "Tough Solar · Water 20BAR Resist",
+    detail: "Tough Solar · Resistente al agua 20 bar",
   },
   {
     id: "GA-110FC-1AJF",
@@ -170,14 +170,14 @@ const watches: Watch[] = [
     name: "Casio MTPE130D-2A",
     image: "/casioedifice/Casio-MTPE130D-2A.webp",
     line: "clasicos",
-    detail: "Acero inoxidable plata · Resistente al agua",
+    detail: "Acero inoxidable plateado",
   },
   {
     id: "AMW-810D-9AV",
     name: "Casio AMW-810D-9AV",
     image: "/casioedifice/casio-AMW-810D-9AV.webp",
     line: "clasicos",
-    detail: "Acero inoxidable · WR 50M",
+    detail: "Acero inoxidable · Resistente al agua 50 m",
   },
   {
     id: "MTP-1336D-1A",
@@ -197,7 +197,7 @@ const watches: Watch[] = [
     name: "Casio MTP-1335D-7AV",
     image: "/casioclasico/MTP-1335D-7AV.webp",
     line: "clasicos",
-    detail: "WR 50M",
+    detail: "Resistente al agua 50 m",
   },
   {
     id: "MTP-1130A-7A",
@@ -321,8 +321,8 @@ export default function Relojeria() {
           </h1>
 
           <p className="rj-p rj-intro__text">
-            Relojes Casio y de otras marcas, clásicos y deportivos. Reparamos
-            relojes en nuestro taller.
+            Casio Edifice, G-Shock y clásicos, y relojes de otras marcas. Todos
+            tienen dos años de garantía.
           </p>
         </div>
       </section>
@@ -475,7 +475,8 @@ export default function Relojeria() {
               </h2>
 
               <p className="rj-p rj-brand__text">
-                Consultanos por disponibilidad de relojes de esta marca.
+                Consultá por WhatsApp qué modelos de {brand} tenemos en el
+                local.
               </p>
 
               <a
@@ -497,15 +498,15 @@ export default function Relojeria() {
         <div className="rj-container rj-close__grid">
           <div className="rj-close__text">
             <h2 className="rj-h2" id="rj-close-title">
-              Servicio técnico propio
+              Reparación de relojes
             </h2>
 
-            <p className="rj-p">Reparamos relojes en nuestro taller.</p>
+            <p className="rj-p">Los reparamos en nuestro taller de Río Grande.</p>
           </div>
 
           <div className="rj-close__aside">
             <div className="rj-close__facts">
-              <p className="rj-fact">Envíos dentro de Tierra del Fuego</p>
+              <p className="rj-fact">Envíos en Tierra del Fuego</p>
               <p className="rj-fact">3 y 6 cuotas sin interés</p>
             </div>
 

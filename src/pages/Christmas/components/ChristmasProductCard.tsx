@@ -23,7 +23,7 @@ function ChristmasProductCard({ product, isFeatured, isPriority }: ChristmasProd
         <span className="christmas-product__media">
           {imageFailed ? (
             <span className="christmas-product__missing" role="img" aria-label={product.alt}>
-              No encontramos la fotografía de este producto.
+              Foto no disponible.
             </span>
           ) : (
             <img

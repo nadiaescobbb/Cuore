@@ -143,6 +143,10 @@
   text-wrap: balance;
 }
 
+.hm-hero__trade {
+  display: block;
+}
+
 .hm-hero__image {
   padding-top: 24px;
 }
@@ -189,6 +193,10 @@
 }
 
 .hm-info p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 40px;
   margin: 0;
   font-size: 14px;
   font-weight: 500;

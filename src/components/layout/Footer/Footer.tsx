@@ -4,7 +4,7 @@ import "./Footer.css";
 const navigation = [
   { label: "Joyería", path: "/joyeria" },
   { label: "Relojería", path: "/relojeria" },
-  { label: "Taller propio", path: "/taller" },
+  { label: "Taller", path: "/taller" },
   { label: "Compramos oro", path: "/compramos-oro" },
   { label: "Navidad", path: "/navidad" },
 ];

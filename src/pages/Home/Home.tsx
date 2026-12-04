@@ -1,4 +1,4 @@
-﻿
+
 import { Link } from "react-router-dom";
 import "./Home.css";
 
@@ -46,14 +46,14 @@ const jewelryProducts = [
 const watchProducts = [
   {
     name: "Casio Edifice EFR-552D-1AV",
-    category: "",
+    category: "Edifice",
     image: "/casioedifice/casio-EFR-552D-1AV.webp",
     alt: "Reloj Casio Edifice EFR-552D-1AV",
     message: "Hola Cuore, quiero consultar por el reloj Casio Edifice EFR-552D-1AV.",
   },
   {
     name: "Casio G-Shock GA-200RG-1A",
-    category: "",
+    category: "G-Shock",
     image: "/gshock/GA-200RG-1A.webp",
     alt: "Reloj Casio G-Shock GA-200RG-1A",
     message: "Hola Cuore, quiero consultar por el reloj Casio G-Shock GA-200RG-1A.",
@@ -67,7 +67,7 @@ const watchProducts = [
   },
   {
     name: "Casio Edifice EF-328D-1A",
-    category: "",
+    category: "Edifice",
     image: "/casioedifice/casio-EF-328D-1A.webp",
     alt: "Reloj Casio Edifice EF-328D-1A",
     message: "Hola Cuore, quiero consultar por el reloj Casio Edifice EF-328D-1A.",
@@ -81,7 +81,8 @@ function Home() {
       <section className="hm-hero" aria-labelledby="hm-title">
         <div className="hm-wrap hm-hero__heading">
           <h1 id="hm-title">
-            Más de 40 años acompañando historias en Río Grande.
+            Más de 40 años en Río Grande.
+            <span className="hm-hero__trade">Joyería y relojería.</span>
           </h1>
         </div>
 
@@ -89,7 +90,7 @@ function Home() {
           <figure>
             <img
               src="/hero.webp"
-              alt="Frente del local de Cuore en Av. Belgrano 616, Río Grande"
+              alt="Frente del local de Cuore en Av. Manuel Belgrano 616, Río Grande"
               fetchPriority="high"
             />
           </figure>
@@ -97,12 +98,12 @@ function Home() {
 
         <div className="hm-wrap hm-hero__content">
           <p>
-            Fabricamos alianzas en nuestro taller y trabajamos con joyas y
-            relojes. Estamos en Av. Manuel Belgrano 616.
+            Vendemos joyas y relojes, y en nuestro taller propio fabricamos
+            alianzas.
           </p>
 
           <Link to="/joyeria" className="hm-btn">
-            Explorar joyería
+            Ver joyería
           </Link>
         </div>
       </section>
@@ -110,7 +111,10 @@ function Home() {
       {/* INFORMACIÓN */}
       <section className="hm-info" aria-label="Información de Cuore">
         <div className="hm-wrap">
-          <p>Envíos en Tierra del Fuego / 3 y 6 cuotas sin interés</p>
+          <p>
+            <span>Envíos en Tierra del Fuego</span>
+            <span>3 y 6 cuotas sin interés</span>
+          </p>
         </div>
       </section>
 
@@ -133,12 +137,12 @@ function Home() {
             </Link>
 
             <p className="hm-p">
-              Alianzas y joyas para momentos importantes. Fabricamos nuestras
-              alianzas en Río Grande, en plata 925, plata con oro y oro 18 kt.
+              Anillos, collares, pulseras y aros. Las alianzas las fabricamos en
+              nuestro taller, en plata 925, plata con oro y oro 18 kt.
             </p>
 
             <Link to="/joyeria" className="hm-link">
-              Explorar joyería
+              Ver joyería
             </Link>
           </article>
 
@@ -155,13 +159,12 @@ function Home() {
             </Link>
 
             <p className="hm-p">
-              Trabajamos con 32 marcas de relojes para distintos estilos y
-              preferencias. Todos nuestros relojes cuentan con dos años de
-              garantía.
+              Trabajamos con 32 marcas de relojes. Todos nuestros relojes
+              cuentan con dos años de garantía.
             </p>
 
             <Link to="/relojeria" className="hm-link">
-              Explorar relojería
+              Ver relojería
             </Link>
           </article>
         </div>
@@ -178,7 +181,7 @@ function Home() {
             />
           <img
               src="/portada-navidad-des.webp"
-              alt="Imagen de la campaña de Navidad de Cuore"
+              alt="Papá Noel con cajas de regalo de Cuore"
               loading="lazy"
             />
           </picture>
@@ -186,19 +189,18 @@ function Home() {
 
           <div className="hm-christmas__content">
             <h2 className="hm-h2" id="hm-navidad">
-              Navidad en Cuore
+              La Navidad llega a Cuore.
             </h2>
 
             <p className="hm-p">
-              Un regalo para recordar. Encontrá joyas y relojes para regalar
-              esta Navidad. Comprá en 3 y 6 cuotas sin interés y recibí tu
-              compra en cualquier punto de Tierra del Fuego.
+              Una selección especial para llenar de Navidad estas fiestas:
+              pesebres, árboles, Papá Noel y adornos.
             </p>
 
             <Link
               to="/navidad"
               className="hm-btn"
-              aria-label="Ver la selección de Navidad"
+              aria-label="Ver pesebres, árboles, Papá Noel y adornos de Navidad"
             >
               Ver selección
             </Link>
@@ -219,7 +221,7 @@ function Home() {
               className="hm-link"
               aria-label="Ver el catálogo de joyería"
             >
-              Ver catálogo
+              Ver joyería
             </Link>
           </div>
 
@@ -290,20 +292,19 @@ function Home() {
         <div className="hm-wrap hm-location__grid">
           <div className="hm-location__content">
             <h2 className="hm-h2" id="hm-ubi">
-              Estamos en Río Grande
+              Estamos en Río Grande.
             </h2>
 
             <p className="hm-p">
-              Estamos en Av. Manuel Belgrano 616, Río Grande. Podés visitarnos
-              o escribirnos por WhatsApp para consultar por nuestros productos
-              y servicios.
+              Atendemos en el local. Si querés saber si tenemos algo antes de
+              venir, escribinos por WhatsApp.
             </p>
 
             <div className="hm-contact">
               <div>
                 <span className="hm-meta">Dirección</span>
                 <span className="hm-contact__value">
-                  Av. Manuel Belgrano 616 — Río Grande, Tierra del Fuego.
+                  Av. Manuel Belgrano 616, Río Grande, Tierra del Fuego
                 </span>
               </div>
 
@@ -362,10 +363,8 @@ function Home() {
             </h2>
 
             <p className="hm-p">
-              Fabricación y reparación, en Río Grande. En nuestro taller
-              propio fabricamos alianzas y realizamos reparaciones de joyas y
-              relojes. Trabajamos cada pieza con atención y conocimiento del
-              oficio.
+              En nuestro taller de Río Grande fabricamos alianzas y reparamos
+              joyas y relojes.
             </p>
           </div>
 

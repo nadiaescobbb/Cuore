@@ -24,9 +24,8 @@ function Workshop() {
           <h1 className="workshop-title">Taller propio</h1>
 
           <p className="workshop-text">
-            Contamos con taller propio en nuestro local de Río Grande para
-            fabricar alianzas a medida y reparar o restaurar tus joyas y
-            relojes.
+            En nuestro local de Río Grande tenemos taller propio. Fabricamos
+            alianzas y reparamos joyas y relojes.
           </p>
 
           <a
@@ -51,15 +50,14 @@ function Workshop() {
           <h2>Fabricación de alianzas</h2>
 
           <p className="workshop-text">
-            Las hacemos desde cero en nuestro taller de Río Grande, en oro
-            18 kt, plata o combinaciones, con medida exacta y grabado
-            personalizado.
+            Las fabricamos en el taller, en plata 925, plata con oro y oro
+            18 kt.
           </p>
 
           <a
             className="workshop-link"
             href={whatsappLink(
-              "Hola Cuore, quiero consultar por alianzas a medida.",
+              "Hola Cuore, quiero consultar por alianzas.",
             )}
             target="_blank"
             rel="noopener noreferrer"
@@ -69,17 +67,16 @@ function Workshop() {
         </article>
 
         <article className="workshop-service">
-          <h2>Reparación y servicio técnico</h2>
+          <h2>Reparación de joyas y relojes</h2>
 
           <p className="workshop-text">
-            Realizamos ajustes de tamaño, soldaduras, engastes, pulidos y
-            servicio técnico de relojería sin mandar tus piezas afuera.
+            Reparamos joyas y relojes en el taller del local.
           </p>
 
           <a
             className="workshop-link"
             href={whatsappLink(
-              "Hola Cuore, quiero consultar por reparación o restauración.",
+              "Hola Cuore, quiero consultar por una reparación.",
             )}
             target="_blank"
             rel="noopener noreferrer"
@@ -100,11 +97,11 @@ function Workshop() {
         </div>
 
         <div className="workshop-location__content">
-          <h2>Traenos tu pieza a Av. Belgrano 616</h2>
+          <h2>Traenos tu pieza al local</h2>
 
           <p className="workshop-text">
-            La revisamos juntos en el momento para decirte qué trabajo
-            necesita, o escribinos antes por WhatsApp.
+            Estamos en Av. Manuel Belgrano 616, Río Grande. También podés
+            escribirnos antes por WhatsApp.
           </p>
         </div>
       </section>

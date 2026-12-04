@@ -10,7 +10,7 @@ export default function WhatsAppButton() {
       href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Contactar a Cuore por WhatsApp"
+      aria-label="Consultar por WhatsApp"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

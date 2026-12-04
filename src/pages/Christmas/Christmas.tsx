@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import "./Christmas.css";
 import {
   christmasCategoryDefinitions,
@@ -36,13 +36,27 @@ function Christmas() {
     [activeCategory],
   );
 
-  const activeLabel =
-    christmasCategoryDefinitions.find((category) => category.id === activeCategory)?.label ?? "";
+  const pickerRef = useRef<HTMLDivElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
+  const activeIndex = christmasCategoryDefinitions.findIndex(
+    (category) => category.id === activeCategory,
+  );
+  const activeLabel = christmasCategoryDefinitions[activeIndex]?.label ?? "";
+  // Después de la última categoría vuelve a la primera.
+  const nextCategory =
+    christmasCategoryDefinitions[(activeIndex + 1) % christmasCategoryDefinitions.length];
 
   const handleSelectCategory = useCallback((category: ChristmasCategory) => {
     setActiveCategory(category);
     setExtraPages(0);
   }, []);
+
+  const handleNextCategory = () => {
+    handleSelectCategory(nextCategory.id);
+    pickerRef.current?.scrollIntoView({ block: "start" });
+    headingRef.current?.focus({ preventScroll: true });
+  };
 
   return (
     <main className="christmas">
@@ -74,7 +88,7 @@ function Christmas() {
         </div>
       </section>
 
-      <div className="christmas-picker" id="productos">
+      <div className="christmas-picker" id="productos" ref={pickerRef}>
         <ChristmasCategoryPicker
           categories={christmasCategoryDefinitions}
           activeCategory={activeCategory}
@@ -83,7 +97,7 @@ function Christmas() {
       </div>
 
       <section className="christmas-container christmas-catalog" aria-labelledby="christmas-catalog-title">
-        <h2 id="christmas-catalog-title" aria-live="polite">
+        <h2 id="christmas-catalog-title" aria-live="polite" tabIndex={-1} ref={headingRef}>
           {activeLabel}
         </h2>
 
@@ -98,15 +112,25 @@ function Christmas() {
           ))}
         </ul>
 
-        {visibleCount < products.length && (
+        <div className="christmas-catalog__actions">
+          {visibleCount < products.length && (
+            <button
+              type="button"
+              className="christmas-button christmas-button--dark"
+              onClick={() => setExtraPages((pages) => pages + 1)}
+            >
+              Ver más
+            </button>
+          )}
           <button
             type="button"
-            className="christmas-button christmas-button--dark christmas-catalog__more"
-            onClick={() => setExtraPages((pages) => pages + 1)}
+            className="christmas-button christmas-button--soft christmas-catalog__next"
+            aria-label={`Pasar a la categoría ${nextCategory.label}`}
+            onClick={handleNextCategory}
           >
-            Ver más
+            Ver {nextCategory.label}
           </button>
-        )}
+        </div>
       </section>
 
       <section className="christmas-store" aria-labelledby="christmas-store-title">

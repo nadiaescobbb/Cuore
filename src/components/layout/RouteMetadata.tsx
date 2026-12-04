@@ -5,32 +5,32 @@ const metadata: Record<string, { title: string; description: string }> = {
   "/": {
     title: "Cuore — Joyería y Relojería en Río Grande",
     description:
-      "Joyería y relojería en Río Grande, Tierra del Fuego. Más de 40 años de trayectoria, alianzas a medida, taller propio y atención personalizada.",
+      "Joyería y relojería en Río Grande, Tierra del Fuego, con más de 40 años de trayectoria. Taller propio, fabricación de alianzas y compra de oro 18 kt.",
   },
   "/joyeria": {
     title: "Joyería — Cuore",
     description:
-      "Joyas, alianzas y piezas en plata 925 y oro 18 kt. Consultá disponibilidad y medidas en Cuore, Río Grande.",
+      "Anillos, collares, pulseras, aros y alianzas en oro 18 kt, plata 925 y plata con oro. Consultas por WhatsApp.",
   },
   "/relojeria": {
     title: "Relojería — Cuore",
     description:
-      "Relojes Casio y de otras marcas, además de servicio técnico propio en Río Grande.",
+      "Relojes Casio y de otras marcas, con dos años de garantía. Reparación de relojes en taller propio en Río Grande.",
   },
   "/taller": {
     title: "Taller propio — Cuore",
     description:
-      "Fabricación de alianzas a medida y reparación de joyas y relojes en el taller propio de Cuore.",
+      "Fabricación de alianzas y reparación de joyas y relojes en el taller propio de Cuore, en Río Grande.",
   },
   "/navidad": {
     title: "Navidad — Cuore",
     description:
-      "Pesebres, árboles, Papá Noel y decoración navideña en Cuore, Río Grande. Consultá por WhatsApp o visitanos en Av. Belgrano 616.",
+      "Pesebres, árboles, Papá Noel y adornos de Navidad en Cuore, Av. Manuel Belgrano 616, Río Grande. Consultas por WhatsApp.",
   },
   "/compramos-oro": {
     title: "Compramos oro — Cuore",
     description:
-      "Tasación y compra de oro con atención presencial en Av. Belgrano 616, Río Grande.",
+      "Compramos oro usado de 18 kt. Tasación presencial y pago en efectivo en Av. Manuel Belgrano 616, Río Grande.",
   },
 };
 
