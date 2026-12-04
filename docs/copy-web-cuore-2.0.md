@@ -134,14 +134,15 @@ Lo marcado como **Verificar** necesita confirmación de Cuore antes de publicar.
 
 ### Detalle de tarjetas
 - **Objetivo UX:** dar un dato útil por modelo, sin especificaciones dudosas.
-- **Normalización (Mejorar), sin agregar datos nuevos:**
-  - «WR 100M» / «Water Resist 100M» pasan a «Resistente al agua 100 m»
-  - «WR 50M» pasa a «Resistente al agua 50 m»
-  - «Water 20BAR Resist» pasa a «Resistente al agua 20 bar»
-  - «Acero y bisel cobre» pasa a «Acero con bisel color cobre»
-  - «Acero inoxidable plata · Resistente al agua» pasa a «Acero inoxidable plateado»
-  - «Tough Solar» se conserva (nombre de la tecnología de Casio).
-- **Observaciones:** hoy hay cuatro formas distintas de escribir lo mismo y mezcla de inglés y español. **Verificar** cada dato contra la caja o el manual de cada modelo antes de publicar.
+- **Formato (Aplicado):** un solo rótulo con el tipo de reloj. Se quitan materiales y resistencia al agua.
+  - Cronógrafo estándar: EFR-552D-1AV
+  - Analógico de tres agujas: EF-129D-7A, MTP-1130A-7A, LTP-1130N-7BR
+  - Reloj analógico: EF338DB-7AV, EF-328D-1A, EF-334D-5A, EF-339G-9A y el resto de Clásicos
+  - Reloj digital: GW-8900-1JF, DW-6900AC-2JF, GLX-6900-1JF, GLS-8900-9, GD-110-2JF
+  - Reloj analógico-digital: GA-110FC-1AJF, GA700-4A, GA-300A-1AJF, GA-200RG-1A, AMW-810D-9AV
+  - Digital con triple sensor: SGW-1000-1A
+  - Digital con doble sensor: SGW100-2B
+- **Observaciones:** el tipo sale de la ficha oficial de Casio o, si no hay ficha, de la variante de color del mismo modelo. Sin ficha oficial (revisados con comercios y la foto del producto): EF-328D-1A, EF-334D-5A, EF-339G-9A, MTPE130D-2A, AMW-810D-9AV, MTP-1336D-1A, MTP-V002SG-9A, MTP-1141A-7A, MTP-1128G-9A, LTP-1215A-2A2DF. GLX-6900 y GLS-8900 figuran como digitales porque son de las series 6900 y 8900.
 
 ### Marca sin catálogo cargado
 - **Título:** {Marca}
