@@ -74,8 +74,9 @@ function Christmas() {
         <div className="christmas-opening__copy">
           <h1 id="christmas-title">Navidad en Cuore</h1>
           <p>
-            Este año trajimos pesebres, árboles, Papá Noel y adornos para la casa.
-            Vení a verlos al local o escribinos por WhatsApp y te decimos qué hay.
+            Una selección de temporada para preparar la casa para las fiestas:
+            pesebres, árboles, Papá Noel y adornos. Todo está en el local, y podés
+            consultar por cada producto por WhatsApp.
           </p>
           <a
             className="christmas-button christmas-button--light"

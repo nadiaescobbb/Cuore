@@ -12,7 +12,7 @@ Lo marcado como **Verificar** necesita confirmación de Cuore antes de publicar.
 - **Objetivo UX:** decir en una lectura qué es Cuore y desde cuándo está en la ciudad.
 - **Título (Conservar):** Más de 40 años en Río Grande.
   Joyería y relojería.
-- **Texto (Mejorar):** Vendemos joyas y relojes, y en nuestro taller propio fabricamos alianzas.
+- **Texto (Aprobado):** Llevamos más de cuatro décadas en el oficio. Vendemos joyas y relojes, y en nuestro taller propio fabricamos alianzas y reparamos joyas y relojes.
 - **CTA (Mejorar):** Ver joyería
 - **Observaciones:** el texto aprobado («Desde hace más de cuatro décadas, Cuore forma parte de Río Grande…») repite el título casi literal: 40 años = cuatro décadas, Río Grande dos veces. La propuesta usa ese espacio para la actividad. Si preferís mantener el aprobado, no hay error de datos, solo repetición. «Explorar» pasa a «Ver» para unificar con el resto de los CTA.
 
@@ -54,7 +54,7 @@ Lo marcado como **Verificar** necesita confirmación de Cuore antes de publicar.
 ### Ubicación
 - **Objetivo UX:** que el usuario sepa dónde está el local y cómo llegar.
 - **Título (Conservar, aprobado):** Estamos en Río Grande.
-- **Texto (Mejorar):** Atendemos en el local. Si querés saber si tenemos algo antes de venir, escribinos por WhatsApp.
+- **Texto (Aprobado):** Te esperamos en el local. Las consultas sobre productos y disponibilidad también las atendemos por WhatsApp.
 - **Datos de contacto (Mejorar):**
   - Dirección: Av. Manuel Belgrano 616, Río Grande, Tierra del Fuego
   - WhatsApp: +54 9 2964 55-7378
@@ -65,7 +65,7 @@ Lo marcado como **Verificar** necesita confirmación de Cuore antes de publicar.
 ### Nuestro taller
 - **Objetivo UX:** decir qué trabajos se hacen en el taller.
 - **Título (Conservar):** Nuestro taller
-- **Texto (Reescribir):** En nuestro taller de Río Grande fabricamos alianzas y reparamos joyas y relojes.
+- **Texto (Aprobado):** Alianzas en plata 925, plata con oro y oro 18 kt, y reparación de joyas y relojes. Todo el trabajo se hace en el taller del local.
 - **CTA:** hoy no tiene. Recomendación, pendiente de tu decisión: «Conocer el taller», que lleva a /taller. Implica sumar un enlace.
 - **Observaciones:** se eliminan «Fabricación y reparación, en Río Grande.» porque repite la frase siguiente, y «Trabajamos cada pieza con atención y conocimiento del oficio.» porque es un cliché que no informa.
 
@@ -194,7 +194,7 @@ Lo marcado como **Verificar** necesita confirmación de Cuore antes de publicar.
 ### Apertura
 - **Objetivo UX:** decir que este año hay mercadería de Navidad y cómo verla.
 - **Título (Conservar):** Navidad en Cuore
-- **Texto (Conservar):** Este año trajimos pesebres, árboles, Papá Noel y adornos para la casa. Vení a verlos al local o escribinos por WhatsApp y te decimos qué hay.
+- **Texto (Aprobado):** Una selección de temporada para preparar la casa para las fiestas: pesebres, árboles, Papá Noel y adornos. Todo está en el local, y podés consultar por cada producto por WhatsApp.
 - **CTA (Conservar):** Consultar por WhatsApp
 - **Observaciones:** es la voz de mostrador definida para la campaña. El título de la página nombra la sección. «La Navidad llega a Cuore.» queda para el anuncio en el Home, así no se repite.
 

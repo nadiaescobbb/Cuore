@@ -98,8 +98,9 @@ function Home() {
 
         <div className="hm-wrap hm-hero__content">
           <p>
-            Vendemos joyas y relojes, y en nuestro taller propio fabricamos
-            alianzas.
+            Llevamos más de cuatro décadas en el oficio. Vendemos joyas y
+            relojes, y en nuestro taller propio fabricamos alianzas y reparamos
+            joyas y relojes.
           </p>
 
           <Link to="/joyeria" className="hm-btn">
@@ -296,8 +297,8 @@ function Home() {
             </h2>
 
             <p className="hm-p">
-              Atendemos en el local. Si querés saber si tenemos algo antes de
-              venir, escribinos por WhatsApp.
+              Te esperamos en el local. Las consultas sobre productos y
+              disponibilidad también las atendemos por WhatsApp.
             </p>
 
             <div className="hm-contact">
@@ -363,8 +364,8 @@ function Home() {
             </h2>
 
             <p className="hm-p">
-              En nuestro taller de Río Grande fabricamos alianzas y reparamos
-              joyas y relojes.
+              Alianzas en plata 925, plata con oro y oro 18 kt, y reparación de
+              joyas y relojes. Todo el trabajo se hace en el taller del local.
             </p>
           </div>
 
