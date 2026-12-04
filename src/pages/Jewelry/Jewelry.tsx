@@ -176,7 +176,7 @@ function Joyeria() {
             aria-label="Consultar por alianzas"
           >
             <img
-              src="/alianza-portada.webp"
+              src="/alianza-portada.png"
               alt="Alianza de plata con circonios en mano"
               fetchPriority="high"
               decoding="async"

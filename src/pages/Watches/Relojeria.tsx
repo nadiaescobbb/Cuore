@@ -347,7 +347,7 @@ export default function Relojeria() {
           <figure>
             <img
               src="/banner-relojeria.png"
-              alt="Reloj Casio en muñeca"
+              alt="Relojes banner publicitario"
               fetchPriority="high"
               decoding="async"
             />
