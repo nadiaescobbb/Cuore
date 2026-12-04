@@ -177,7 +177,7 @@ function Joyeria() {
           >
             <img
               src="/alianzas-portada.png"
-              alt="Alianza de plata con circonios en mano"
+              alt="Alianza de oro"
               fetchPriority="high"
               decoding="async"
             />
