@@ -3,8 +3,7 @@ export type ChristmasCategory =
   | "arboles"
   | "papa-noel"
   | "adornos"
-  | "decoracion"
-  | "sin-clasificar";
+  | "decoracion";
 
 export interface ChristmasProduct {
   id: string;
@@ -16,237 +15,195 @@ export interface ChristmasProduct {
 }
 
 export interface ChristmasCategoryDefinition {
-  id: Exclude<ChristmasCategory, "sin-clasificar">;
+  id: ChristmasCategory;
   label: string;
+  /** Foto de un producto de la categoría usada como miniatura en el selector. */
+  thumbnail: string;
 }
 
+const productImage = (code: string) => `/navidad-cuore/${code}.webp`;
+
 export const christmasCategoryDefinitions: ChristmasCategoryDefinition[] = [
-  { id: "pesebres", label: "Pesebres" },
-  { id: "arboles", label: "Árboles" },
-  { id: "papa-noel", label: "Papá Noel" },
-  { id: "adornos", label: "Adornos" },
-  { id: "decoracion", label: "Decoración para la casa" },
+  { id: "pesebres", label: "Pesebres", thumbnail: productImage("030-492860") },
+  { id: "arboles", label: "Árboles", thumbnail: productImage("110-0100021") },
+  { id: "papa-noel", label: "Papá Noel", thumbnail: productImage("160-4503737B") },
+  { id: "adornos", label: "Adornos", thumbnail: productImage("130-2502228") },
+  {
+    id: "decoracion",
+    label: "Decoración para la casa",
+    thumbnail: productImage("065-292099"),
+  },
 ];
 
-const inventoryFileNames = `
-024-494303MA.jpg
-025-495683.jpg
-025-495906.jpg
-026-490383.jpg
-026-490385.jpg
-030-492728.jpg
-030-492860.jpg
-046-475543.jpg
-065-292099.jpg
-068-299706.jpg
-100-0400349.jpg
-100-0400460.jpg
-100-0400461.jpg
-100-4900623.jpg
-100-4900717.jpg
-100-4900718.jpg
-100-4900720.jpg
-100-4900724.jpg
-100-4900726.jpg
-110-0100017.jpg
-110-0100018.jpg
-110-0100019.jpg
-110-0100021.jpg
-110-0100046.jpg
-110-0100061.jpg
-110-0100063.jpg
-110-0100064.jpg
-110-0100192.jpg
-110-0100271.jpg
-110-0100272.jpg
-110-1400289.jpg
-110-1400291.jpg
-110-1400299.jpg
-130-0200045.jpg
-130-0700875.jpg
-130-0700922.jpg
-130-1900374.jpg
-130-1900377.jpg
-130-2501286.jpg
-130-2501287.jpg
-130-2502108.jpg
-130-2502228.jpg
-130-2502229.jpg
-130-2502294.jpg
-130-2502312.jpg
-130-2502507.jpg
-130-2502510.jpg
-130-2502547.jpg
-130-9501554.jpg
-130-9502724.jpg
-140-0500644.jpg
-140-2200439.jpg
-140-2200534.jpg
-140-2200581.jpg
-140-2500930.jpg
-140-3000017.jpg
-140-3000029.jpg
-140-4700563.jpg
-140-4700571.jpg
-140-5201201.jpg
-140-5201204.jpg
-140-5201729.jpg
-140-5201735.jpg
-140-5702307.jpg
-140-5702317.jpg
-140-5702326.jpg
-140-5702354.jpg
-140-5702355.jpg
-140-5702690.jpg
-140-5702835.jpg
-150-1500071.jpg
-160-4502141.jpg
-160-4503479.jpg
-160-4503484.jpg
-160-4503486.jpg
-160-4503504B.jpg
-160-4503737B.jpg
-160-4503780.jpg
-160-7001215.jpg
-160-7001230.jpg
-160-7001234.jpg
-160-7001243.jpg
-170-2500274.jpg
-170-2500902.jpg
-170-2701153.jpg
-170-2800185.jpg
-180-0300050.jpg
-180-0500067.jpg
-180-0500068.jpg
-180-0500070.jpg
-180-0500071.jpg
-180-0500140.jpg
-180-0500142.jpg
-180-0500143.jpg
-180-2000050.jpg
-180-2000051.jpg
-180-2200306.jpg
-180-3100107.jpg
-180-4700009.jpg
-180-4700049.jpg
-200-1000135.jpg
-200-2000270.jpg
-200-2100065.jpg
-200-2100329B.jpg
-200-2100462.jpg
-200-2500140.jpg
-200-2500141.jpg
-200-3700024B.jpg
-200-4200249.jpg
-200-4300029.jpg
-200-4300043.jpg
-200-4300074.jpg
-200-4300075.jpg
-200-4300099.jpg
-200-4300115B.jpg
-200-5800323.jpg
-200-6700123.jpg
-200-6700132.jpg
-200-6700145B.jpg
-200-6700153.jpg
-200-9100027.jpg
-200-9100067B.jpg
-200-9100068B.jpg
-200-9100297.jpg
-200-9100298.jpg
-200-9100305.jpg
-200-9600152.jpg
-200-9600161.jpg
-200-9900013_1.jpg
-200-9900024_1.jpg
-201-0100262.jpg
-201-0900122.jpg
-201-3500118.jpg
-201-3500169.jpg
-201-4600045.jpg
-201-4600147.jpg
-201-5400018.jpg
-201-6100019.jpg
-201-7800105B.jpg
-201-8900615.jpg
-201-9500067.jpg
-202-1800007.jpg
-202-2000001.jpg
-202-2100003.jpg
-202-5600024.jpg
-410-070014.jpg
-412-364201.jpg
-415-652037.jpg
-415-652117.jpg
-415-690008.jpg
-420-105387.jpg
-424-100013.jpg
-424-100048.jpg
-441-667334.jpg
-448-2214400.jpg
-448-2214401.jpg
-448-2820001.jpg
-448-2820003.jpg
-448-5714856.jpg
-449-286229.jpg
-449-337263.jpg
-449-497618.jpg
-449-497619.jpg
-449-8410120.jpg
-454-4300004.jpg
-454-5400006.jpg
-531-42267.jpg
-531-57197.jpg
-531-57198.jpg
-532-52013.jpg
-541-432929.jpg
-541-620001.jpg
-541-620083.jpg
-542-640030.jpg
-592-1434465.jpg
-`
-  .trim()
-  .split("\n");
+type CatalogEntry = readonly [code: string, label: string];
 
-const categoryForCode = (code: string): ChristmasCategory => {
-  if (
-    /^(024|025|026|030)-/.test(code) ||
-    ["100-4900623", "130-2501286", "201-0100262"].includes(code)
-  ) {
-    return "pesebres";
-  }
-
-  if (/^110-010|^110-140|^200-2100065/.test(code)) {
-    return "arboles";
-  }
-
-  if (
-    code === "150-1500071" ||
-    /^160-450|^160-700/.test(code) ||
-    ["200-4300029", "200-4300043", "200-6700123"].includes(code)
-  ) {
-    return "papa-noel";
-  }
-
-  if (/^(410|412|415|420|424|441|448|449|454|531|532|541|542|592)-/.test(code)) {
-    return "decoracion";
-  }
-
-  return "adornos";
+// Catálogo definido por Cuore: nombre del producto y código REF, en este orden.
+// Los nombres no llevan el material (resina, cerámica, vidrio, metal, etc.).
+const catalog: Record<ChristmasCategory, CatalogEntry[]> = {
+  pesebres: [
+    ["024-494303MA", "Pesebre clásico con Reyes Magos"],
+    ["025-495683", "Pesebre con ángel y Reyes Magos"],
+    ["025-495906", "Pesebre con Reyes Magos y camello"],
+    ["026-490383", "Pesebre de figuras grandes"],
+    ["026-490385", "Pesebre con ángel"],
+    ["030-492728", "Pesebre tradicional de 11 piezas"],
+    ["030-492860", "Pesebre con arco y estrella"],
+    ["100-4900623", "Pesebre bordó y dorado"],
+    ["100-4900717", "Pesebre beige y dorado"],
+    ["100-4900718", "Pesebre azul y plateado"],
+    ["100-4900720", "Pesebre plateado"],
+    ["100-4900724", "Pesebre azul y plateado"],
+    ["100-4900726", "Pesebre plateado"],
+    ["201-0100262", "Pesebre dorado"],
+  ],
+  arboles: [
+    ["110-0100017", "Árbol nevado frondoso"],
+    ["110-0100018", "Árbol verde con efecto nieve"],
+    ["110-0100019", "Árbol nevado frondoso"],
+    ["110-0100021", "Árbol verde con piñas y bayas"],
+    ["110-0100046", "Árbol nevado de mesa"],
+    ["110-0100061", "Árbol nevado estilizado"],
+    ["110-0100063", "Árbol verde con puntas nevadas"],
+    ["110-0100064", "Árbol nevado estilizado"],
+    ["110-0100192", "Árbol verde frondoso"],
+    ["110-0100271", "Árbol verde tradicional"],
+    ["110-0100272", "Árbol verde escarchado"],
+    ["110-1400291", "Árbol verde con bayas rojas"],
+  ],
+  "papa-noel": [
+    ["150-1500071", "Papá Noel musical con saxofón"],
+    ["160-4503479", "Papá Noel dorado sentado"],
+    ["160-4503484", "Papá Noel dorado con bolsa de regalos"],
+    ["160-4503486", "Papá Noel dorado sentado de piernas largas"],
+    ["160-4503504B", "Papá Noel dorado y blanco con regalos"],
+    ["160-4503737B", "Papá Noel rojo con bolsa de regalos"],
+    ["160-7001215", "Papá Noel con abrigo rojo y regalos"],
+    ["160-7001230", "Papá Noel con bastón y chaleco"],
+    ["160-7001234", "Papá Noel con bastón y regalo"],
+    ["160-7001243", "Papá Noel con bolsa y regalo"],
+    ["200-6700123", "Papá Noel con árbol"],
+    ["200-6700145B", "Casita navideña con Papá Noel"],
+    ["200-6700153", "Papá Noel con bolsa"],
+  ],
+  adornos: [
+    ["100-0400349", "Reno con pecho blanco"],
+    ["100-0400460", "Reno con montura roja"],
+    ["100-0400461", "Reno con montura roja"],
+    ["110-1400289", "Guirnalda nevada"],
+    ["110-1400299", "Guirnalda verde con bayas y piñas"],
+    ["130-0200045", "Estrella plateada para punta de árbol"],
+    ["130-0700875", "Farol rojo con escarcha y piñas"],
+    ["130-0700922", "Colgante de copos de nieve"],
+    ["130-1900374", "Copo de nieve plateado con escarcha"],
+    ["130-1900377", "Copo de nieve dorado con escarcha"],
+    ["130-2501286", "Esfera transparente con casita y pinos"],
+    ["130-2501287", "Esfera transparente con casita y pinos"],
+    ["130-2502108", "Esferas rojas y doradas en tubo"],
+    ["130-2502228", "Esfera roja con escarcha"],
+    ["130-2502229", "Esfera dorada con escarcha"],
+    ["130-2502294", "Esferas rojas escocesas, caja de 4"],
+    ["130-2502312", "Esferas doradas surtidas en tubo"],
+    ["130-2502507", "Esferas transparentes con confeti dorado, caja de 6"],
+    ["130-2502510", "Esferas transparentes con detalles dorados, tubo de 3"],
+    ["130-2502547", "Esferas rojas escocesas, caja de 6"],
+    ["130-9501554", "Esferas rojas mate y brillantes"],
+    ["130-9502724", "Esferas surtidas rojas, verdes y doradas, caja de 4"],
+    ["140-0500644", "Reno dorado texturado"],
+    ["140-2200439", "Rama de hojas doradas"],
+    ["140-2200534", "Rama con bayas rojas y hojas doradas"],
+    ["140-2200581", "Rama de hojas plateadas"],
+    ["140-2500930", "Rama de pino con bayas rojas y piña"],
+    ["140-3000017", "Rama de pino con bayas rojas"],
+    ["140-3000029", "Rama de bayas rojas"],
+    ["140-4700563", "Reno dorado con brillos"],
+    ["140-4700571", "Reno dorado con brillos"],
+    ["140-5201201", "Flor de Navidad roja con escarcha"],
+    ["140-5201204", "Flor de Navidad bordó con detalles dorados"],
+    ["140-5201729", "Rama de pino con bayas rojas y piña"],
+    ["140-5201735", "Rama con manzana roja y bayas"],
+    ["140-5702307", "Guirnalda con flores de Navidad y piñas"],
+    ["140-5702317", "Corona con flores de Navidad y piñas"],
+    ["140-5702326", "Flor de Navidad bordó grande"],
+    ["140-5702354", "Corona con flores de Navidad y bayas blancas"],
+    ["140-5702355", "Guirnalda corta con flores de Navidad"],
+    ["140-5702690", "Corona de esferas doradas"],
+    ["140-5702835", "Rama con bayas, piñas y esfera roja"],
+    ["160-4503780", "Bota navideña roja"],
+    ["200-1000135", "Farol rojo con Papá Noel y nieve"],
+    ["200-2000270", "Esferas transparentes con brillos, exhibidor"],
+    ["200-2100329B", "Caja de regalo decorativa con lentejuelas"],
+    ["200-2500140", "Reno con corona"],
+    ["200-2500141", "Reno echado con corona"],
+    ["200-4300043", "Farol de calle rojo"],
+    ["200-4300074", "Bola de nieve con Papá Noel"],
+    ["200-4300099", "Farol de calle rojo con esfera"],
+    ["200-4300115B", "Buzón de Papá Noel con escena nevada"],
+    ["200-9100027", "Cilindro ámbar con luces"],
+    ["200-9100068B", "Vela LED blanca"],
+    ["200-9100297", "Vela LED roja"],
+    ["200-9100305", "Portavela ámbar"],
+    ["200-9600152", "Vela navideña"],
+    ["201-0900122", "Campana roja con bayas y piñas"],
+    ["201-3500118", "Flor de Navidad roja con borde dorado"],
+    ["201-3500169", "Rama dorada con bayas rojas"],
+    ["201-4600045", "Cartel Polo Norte"],
+    ["201-4600147", "Trineo con renos"],
+    ["201-6100019", "Canasto bicolor"],
+    ["201-9500067", "Casita navideña Gift Shop"],
+    ["202-1800007", "Campana roja con árboles"],
+    ["202-5600024", "Ángeles para colgar, exhibidor"],
+  ],
+  decoracion: [
+    ["046-475543", "Individuales navideños estampados"],
+    ["065-292099", "Copas rojas, set de 4"],
+    ["068-299706", "Copa de champagne con filete dorado"],
+    ["160-4502141", "Camino de mesa rojo con detalles dorados"],
+    ["170-2500274", "Mantel rojo bordado con flores de Navidad"],
+    ["170-2500902", "Camino de mesa blanco con árbol bordado"],
+    ["170-2701153", "Camino de mesa rojo bordado"],
+    ["170-2800185", "Almohadón rulo con Papá Noel y trineo"],
+    ["180-0300050", "Sacacorchos y destapador con imán"],
+    ["180-0500067", "Individual plateado calado con hojas"],
+    ["180-0500068", "Individual dorado calado con hojas"],
+    ["180-0500070", "Individual redondo rojo"],
+    ["180-0500071", "Individual redondo plateado"],
+    ["180-0500140", "Individual rosado calado con hojas"],
+    ["180-0500142", "Individual dorado con hojas"],
+    ["180-0500143", "Camino de mesa dorado con hojas"],
+    ["180-2000050", "Cazuelas con tabla y Papá Noel"],
+    ["180-3100107", "Bandeja con Papá Noel"],
+    ["200-2100065", "Conos de luz dorados, set de 3"],
+    ["200-5800323", "Florero craquelado"],
+    ["410-070014", "Canastos azul y blanco, set de 3"],
+    ["412-364201", "Florero marmolado"],
+    ["415-652037", "Vela aromática en frasco"],
+    ["420-105387", "Bandeja rectangular con arcos"],
+    ["424-100013", "Alfombra redonda"],
+    ["424-100048", "Alfombra rectangular"],
+    ["441-667334", "Mesas auxiliares doradas, set de 2"],
+    ["448-2820001", "Bandejas redondas azules, set de 2"],
+    ["448-2820003", "Bandejas redondas marmoladas, set de 2"],
+    ["449-286229", "Macetas negras con patas, set de 3"],
+    ["449-337263", "Cuadros abstractos, set de 2"],
+    ["449-497618", "Farol negro"],
+    ["449-497619", "Farol negro"],
+    ["449-8410120", "Mesa auxiliar dorada"],
+    ["454-4300004", "Estantería"],
+    ["454-5400006", "Faroles, set de 2"],
+    ["531-57197", "Farol plateado"],
+    ["531-57198", "Farol dorado"],
+    ["532-52013", "Mesa ratona"],
+  ],
 };
 
-export const christmasInventory: ChristmasProduct[] = inventoryFileNames.map(
-  (fileName) => {
-    const code = fileName.replace(/\.jpg$/i, "");
-    const safeId = code.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-
-    return {
-      id: safeId,
+export const christmasInventory: ChristmasProduct[] =
+  christmasCategoryDefinitions.flatMap(({ id: category }) =>
+    catalog[category].map(([code, label]) => ({
+      id: code.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
       code,
-      image: `/navidad-cuore/${fileName}`,
-      category: categoryForCode(code),
-      label: "Producto navideño",
-      alt: `Producto navideño, código ${code}`,
-    };
-  },
-);
+      image: productImage(code),
+      category,
+      label,
+      alt: `${label}, código ${code}`,
+    })),
+  );

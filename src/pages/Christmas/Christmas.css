@@ -1,7 +1,7 @@
 .christmas {
   --christmas-muted: #595959;
-  --christmas-backdrop: rgb(38 38 38 / 68%);
-  --christmas-gutter: 48px;
+  --christmas-gutter: 40px;
+  --christmas-shadow-menu: 0 12px 32px rgb(38 38 38 / 16%);
 
   width: 100%;
   overflow: clip;
@@ -18,24 +18,24 @@
 
 .christmas h1,
 .christmas h2,
-.christmas h3,
 .christmas p {
   margin: 0;
 }
 
 .christmas h1,
-.christmas h2,
-.christmas h3 {
+.christmas h2 {
   font-family: var(--font-heading);
   font-weight: 600;
   letter-spacing: -0.03em;
 }
 
-.christmas p {
-  color: var(--christmas-muted);
-  font-size: 16px;
-  line-height: 1.65;
+.christmas ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
+
+/* Botones */
 
 .christmas-button {
   display: inline-flex;
@@ -43,14 +43,17 @@
   align-items: center;
   justify-content: center;
   padding: 0 24px;
+  border: 0;
   background: var(--color-brand);
   color: var(--color-white);
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 600;
   text-align: center;
-  text-decoration: none;
-  transition: background 180ms ease;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
 }
 
 .christmas-button:hover {
@@ -67,215 +70,254 @@
   color: var(--color-brand-deep);
 }
 
+.christmas-button--light:focus-visible {
+  outline-color: var(--color-white);
+}
+
+.christmas-button--dark {
+  padding-inline: 32px;
+  background: var(--color-text);
+}
+
+.christmas-button--dark:hover {
+  background: #000;
+}
+
 /* Apertura */
 
-.christmas-intro {
+.christmas-opening {
+  display: grid;
+  grid-template-columns: 58% 42%;
+  height: 540px;
+}
+
+.christmas-opening__photo {
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.christmas-opening__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 26%;
+}
+
+.christmas-opening__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 56px 56px 64px 48px;
   background: var(--color-brand);
   color: var(--color-white);
 }
 
-.christmas-intro__inner {
-  min-height: 480px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 420px;
-  gap: 64px;
-  align-items: stretch;
+.christmas-opening h1 {
+  max-width: 420px;
+  font-size: 72px;
+  line-height: 0.96;
 }
 
-.christmas-intro__copy {
-  align-self: center;
-  max-width: 620px;
-  padding-block: 56px;
-}
-
-.christmas-intro h1 {
-  max-width: 560px;
-  font-size: clamp(52px, 6vw, 76px);
-  line-height: 0.98;
-}
-
-.christmas-intro p {
-  max-width: 560px;
+.christmas-opening p {
+  max-width: 410px;
   margin-top: 28px;
-  color: rgb(255 255 255 / 88%);
+  color: rgb(255 255 255 / 90%);
   font-size: 17px;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
-.christmas-intro__history {
-  margin-top: 18px !important;
-  color: var(--color-white) !important;
-  font-size: 14px !important;
-  font-weight: 600;
+.christmas-opening .christmas-button {
+  margin-top: 36px;
 }
 
-.christmas-intro__actions {
+/* Selector de categoría */
+
+.christmas-picker {
+  scroll-margin-top: 96px;
+}
+
+.christmas-tabs {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 24px;
-  margin-top: 32px;
+  gap: 8px;
+  padding-top: 40px;
 }
 
-.christmas-intro__whatsapp {
-  color: var(--color-white);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.christmas-intro__media {
-  min-height: 480px;
+.christmas-tabs__item {
   display: flex;
+  height: 64px;
   align-items: center;
-  justify-content: center;
-  padding-block: 40px;
+  gap: 14px;
+  padding: 0 22px 0 8px;
+  border: 0;
+  background: var(--color-white);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
 }
 
-.christmas-intro__media img {
+.christmas-tabs__item img {
   display: block;
-  width: 100%;
-  height: 100%;
-  max-height: 400px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
-}
-
-/* Navegación */
-
-.christmas-category-nav {
   background: var(--color-white);
 }
 
-.christmas-category-nav__inner {
-  min-height: 72px;
+.christmas-tabs__item:hover {
+  background: var(--color-surface);
+}
+
+.christmas-tabs__item.is-active {
+  background: var(--color-brand);
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.christmas-select {
+  display: none;
+  position: relative;
+  padding-top: 28px;
+}
+
+.christmas-select__label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--christmas-muted);
+  font-size: 13px;
+}
+
+.christmas-select__trigger,
+.christmas-select__option {
+  width: 100%;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 12px 32px;
-}
-
-.christmas-category-nav a {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
+  gap: 12px;
+  border: 0;
   color: var(--color-text);
-  font-size: 14px;
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.christmas-select__trigger {
+  height: 56px;
+  padding: 0 16px 0 6px;
+  background: var(--color-surface);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.christmas-select__trigger img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  background: var(--color-white);
+}
+
+.christmas-select__trigger span {
+  flex: 1;
+}
+
+.christmas-select__chevron {
+  flex-shrink: 0;
+  color: var(--color-text);
+  transition: transform 180ms ease;
+}
+
+.christmas-select__chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.christmas-select__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: var(--christmas-gutter);
+  right: var(--christmas-gutter);
+  z-index: 5;
+  padding: 6px 0 !important;
+  background: var(--color-white);
+  box-shadow: var(--christmas-shadow-menu);
+}
+
+.christmas-select__list[hidden] {
+  display: none;
+}
+
+.christmas-select__option {
+  height: 52px;
+  padding: 0 16px 0 6px;
+  background: var(--color-white);
+  font-size: 15px;
   font-weight: 500;
-  text-decoration: none;
-  transition: color 150ms ease;
 }
 
-.christmas-category-nav a:hover,
-.christmas-category-nav a:focus-visible {
+.christmas-select__option img {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.christmas-select__option:hover {
+  background: var(--color-surface);
+}
+
+.christmas-select__option.is-active {
   color: var(--color-brand);
-}
-
-.christmas-category-nav a:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 4px;
+  font-weight: 600;
 }
 
 /* Catálogo */
 
 .christmas-catalog {
-  padding-block: 64px 112px;
+  padding-block: 56px 104px;
 }
 
-.christmas-catalog__heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 32px;
-  margin-bottom: 72px;
-}
-
-.christmas-catalog__heading h2 {
-  max-width: 660px;
-  font-size: clamp(40px, 4.6vw, 60px);
+.christmas-catalog h2 {
+  margin-bottom: 36px;
+  font-size: 52px;
   line-height: 1;
-}
-
-.christmas-catalog__heading p {
-  max-width: 240px;
-  font-size: 14px;
-  line-height: 1.5;
-  text-align: right;
-}
-
-.christmas-category {
-  scroll-margin-top: 96px;
-}
-
-.christmas-category + .christmas-category {
-  margin-top: 96px;
-}
-
-.christmas-category__heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 28px;
-}
-
-.christmas-category__heading h3 {
-  font-size: clamp(32px, 3.4vw, 46px);
-  line-height: 1.05;
-}
-
-.christmas-category__heading span {
-  color: var(--christmas-muted);
-  font-size: 14px;
-  line-height: 1.5;
-  white-space: nowrap;
 }
 
 .christmas-products {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 48px 24px;
+  gap: 40px 24px;
+  align-items: start;
 }
 
 .christmas-product {
   min-width: 0;
 }
 
-.christmas-product__trigger {
-  width: 100%;
+.christmas-product--featured {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.christmas-product__link {
   display: flex;
   min-width: 0;
   flex-direction: column;
   gap: 12px;
-  padding: 0;
-  border: 0;
-  background: transparent;
   color: var(--color-text);
-  text-align: left;
-  cursor: pointer;
 }
 
 .christmas-product__media {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  aspect-ratio: 1;
   overflow: hidden;
   background: var(--color-white);
-}
-
-.christmas-product--pesebres .christmas-product__media {
-  aspect-ratio: 5 / 4;
-}
-
-.christmas-product--arboles .christmas-product__media,
-.christmas-product--papa-noel .christmas-product__media {
-  aspect-ratio: 4 / 5;
-}
-
-.christmas-product--decoracion .christmas-product__media {
-  aspect-ratio: 5 / 4;
 }
 
 .christmas-product__media img {
@@ -284,10 +326,6 @@
   height: 100%;
   object-fit: contain;
   transition: opacity 180ms ease;
-}
-
-.christmas-product__trigger:hover .christmas-product__media img {
-  opacity: 0.82;
 }
 
 .christmas-product__missing {
@@ -316,76 +354,110 @@
   font-size: 15px;
   font-weight: 600;
   line-height: 1.4;
+  transition: color 150ms ease;
+}
+
+.christmas-product--featured .christmas-product__name {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .christmas-product__code {
   color: var(--christmas-muted);
   font-size: 13px;
-  line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
 
-.christmas-product__trigger:hover .christmas-product__name {
+.christmas-product__cta {
+  margin-top: 6px;
   color: var(--color-brand);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
-.christmas-product__trigger:focus-visible {
-  outline: 2px solid var(--color-brand);
+.christmas-product--featured .christmas-product__cta {
+  font-size: 14px;
+}
+
+@media (hover: hover) {
+  .christmas-product__link:hover .christmas-product__name {
+    color: var(--color-brand);
+  }
+
+  .christmas-product__link:hover img {
+    opacity: 0.85;
+  }
+}
+
+.christmas-product__link:focus-visible {
   outline-offset: 6px;
 }
 
-/* Cierre del local */
+.christmas-catalog__more {
+  margin-top: 56px;
+}
+
+/* Local */
 
 .christmas-store {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   background: var(--color-surface);
 }
 
-.christmas-store__media {
-  height: 320px;
+.christmas-store__photo {
+  height: 460px;
   overflow: hidden;
 }
 
-.christmas-store__media img {
+.christmas-store__photo img {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: cover;
-  object-position: 50% 32%;
+  object-position: 28% 50%;
 }
 
-.christmas-store__body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  gap: 80px;
-  align-items: start;
-  padding-block: 64px 88px;
+.christmas-store__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px 56px;
 }
 
 .christmas-store h2 {
-  max-width: 540px;
-  font-size: clamp(38px, 4vw, 54px);
+  font-size: 52px;
   line-height: 1;
 }
 
 .christmas-store p {
-  max-width: 500px;
-  margin-top: 18px;
+  margin-top: 20px;
+  color: var(--christmas-muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.christmas-store .christmas-store__history {
+  margin-top: 12px;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .christmas-store__actions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
-}
-
-.christmas-store__actions .christmas-button {
-  width: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 36px;
 }
 
 .christmas-store__map {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
   color: var(--color-text);
   font-size: 14px;
   font-weight: 600;
@@ -393,329 +465,195 @@
   text-underline-offset: 4px;
 }
 
-/* Detalle */
-
-.christmas-dialog {
-  width: min(920px, calc(100% - 40px));
-  max-width: none;
-  padding: 0;
-  border: 0;
-  background: var(--color-white);
-  color: var(--color-text);
-  box-shadow: 0 20px 60px rgb(38 38 38 / 18%);
-}
-
-.christmas-dialog::backdrop {
-  background: var(--christmas-backdrop);
-}
-
-.christmas-dialog__panel {
-  min-height: 520px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
-  position: relative;
-}
-
-.christmas-dialog__close {
-  width: 48px;
-  height: 48px;
-  position: absolute;
-  z-index: 1;
-  top: 16px;
-  right: 16px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  background: var(--color-white);
-  color: var(--color-text);
-  cursor: pointer;
-}
-
-.christmas-dialog__close svg {
-  width: 20px;
-  height: 20px;
-  color: currentColor;
-}
-
-.christmas-dialog__close:hover {
-  color: var(--color-brand);
-}
-
-.christmas-dialog__close:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 4px;
-}
-
-.christmas-dialog__media {
-  min-height: 520px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-white);
-}
-
-.christmas-dialog__media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-height: 620px;
-  object-fit: contain;
-}
-
-.christmas-dialog__missing {
-  max-width: 260px;
-  padding: 24px;
-  background: var(--color-surface);
-  color: var(--christmas-muted);
-  font-size: 14px;
-  text-align: center;
-}
-
-.christmas-dialog__content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 64px 56px;
-}
-
-.christmas-dialog h2 {
-  max-width: 360px;
-  font-size: clamp(34px, 4vw, 48px);
-  line-height: 1.02;
-}
-
-.christmas-dialog__category {
-  margin-top: 20px !important;
-  font-size: 15px !important;
-}
-
-.christmas-dialog__code {
-  margin-top: 8px !important;
-  color: var(--color-text) !important;
-  font-size: 14px !important;
-  font-variant-numeric: tabular-nums;
-}
-
-.christmas-dialog__content .christmas-button {
-  margin-top: 32px;
-}
+/* Tablet */
 
 @media (max-width: 1024px) {
-  .christmas-container {
-    --christmas-gutter: 40px;
+  .christmas-opening {
+    grid-template-columns: 52% 48%;
+    height: 480px;
   }
 
-  .christmas-intro__inner {
-    grid-template-columns: minmax(0, 1fr) 340px;
-    gap: 40px;
+  .christmas-opening__copy {
+    padding: 48px 40px 56px;
   }
 
-  .christmas-products {
-    gap: 40px 20px;
-  }
-
-  .christmas-store__body {
-    gap: 48px;
-  }
-}
-
-@media (max-width: 900px) {
-  .christmas-intro__inner {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-
-  .christmas-intro__copy {
-    padding-block: 48px 28px;
-  }
-
-  .christmas-intro__media {
-    min-height: 220px;
-    padding-block: 0 40px;
-  }
-
-  .christmas-intro__media img {
-    max-height: 220px;
+  .christmas-opening h1 {
+    font-size: 60px;
   }
 
   .christmas-products {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .christmas-store__body {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+  .christmas-store__copy {
+    padding: 56px 40px;
   }
 
-  .christmas-store__actions {
-    max-width: 360px;
+  .christmas-store h2 {
+    font-size: 44px;
   }
 }
 
+@media (max-width: 900px) {
+  .christmas-opening {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .christmas-opening__photo {
+    height: 380px;
+  }
+
+  .christmas-store {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .christmas-store__photo {
+    height: 300px;
+  }
+}
+
+/* Celular */
+
 @media (max-width: 700px) {
-  .christmas-container {
-    --christmas-gutter: 20px;
+  .christmas {
+    --christmas-gutter: 16px;
   }
 
-  .christmas-intro h1 {
-    max-width: 340px;
-    font-size: 48px;
+  .christmas-opening__photo {
+    height: 268px;
   }
 
-  .christmas-intro p {
-    max-width: 360px;
-    margin-top: 22px;
+  .christmas-opening__photo img {
+    object-position: 50% 8%;
+  }
+
+  .christmas-opening__copy {
+    align-items: stretch;
+    padding: 28px 16px 32px;
+  }
+
+  .christmas-opening h1 {
+    font-size: 44px;
+    line-height: 0.98;
+  }
+
+  .christmas-opening p {
+    margin-top: 16px;
     font-size: 15px;
   }
 
-  .christmas-intro__actions {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 18px;
-    margin-top: 28px;
+  .christmas-opening .christmas-button {
+    margin-top: 24px;
   }
 
-  .christmas-intro__actions .christmas-button {
-    width: 100%;
-  }
-
-  .christmas-category-nav {
-    overflow-x: auto;
-  }
-
-  .christmas-category-nav__inner {
-    width: max-content;
-    min-height: 64px;
-    gap: 24px;
-    padding-right: 20px;
-  }
-
-  .christmas-category-nav a {
-    font-size: 13px;
-    white-space: nowrap;
-  }
-
-  .christmas-catalog {
-    padding-block: 48px 64px;
-  }
-
-  .christmas-catalog__heading {
-    display: block;
-    margin-bottom: 48px;
-  }
-
-  .christmas-catalog__heading h2 {
-    max-width: 360px;
-    font-size: 38px;
-    line-height: 1.02;
-  }
-
-  .christmas-catalog__heading p {
-    max-width: none;
-    margin-top: 14px;
-    text-align: left;
-  }
-
-  .christmas-category {
+  .christmas-picker {
     scroll-margin-top: 64px;
   }
 
-  .christmas-category + .christmas-category {
-    margin-top: 64px;
+  .christmas-tabs {
+    display: none;
   }
 
-  .christmas-category__heading {
-    margin-bottom: 20px;
+  .christmas-select {
+    display: block;
   }
 
-  .christmas-category__heading h3 {
-    font-size: 32px;
+  .christmas-catalog {
+    padding-block: 32px 64px;
   }
 
-  .christmas-category__heading span {
-    font-size: 13px;
+  .christmas-catalog h2 {
+    margin-bottom: 24px;
+    font-size: 38px;
   }
 
   .christmas-products {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 16px;
+    gap: 28px 12px;
   }
 
-  .christmas-product__trigger {
+  .christmas-product--featured {
+    grid-row: auto;
+  }
+
+  .christmas-product--featured .christmas-product__media {
+    aspect-ratio: 4 / 3;
+    background: var(--color-surface);
+  }
+
+  .christmas-product--featured .christmas-product__media img {
+    mix-blend-mode: multiply;
+  }
+
+  .christmas-product__link {
     gap: 10px;
+  }
+
+  .christmas-product__info {
+    gap: 3px;
   }
 
   .christmas-product__name {
     font-size: 14px;
   }
 
-  .christmas-product__code {
-    font-size: 13px;
+  .christmas-product--featured .christmas-product__name {
+    font-size: 26px;
   }
 
-  .christmas-store__media {
-    height: 220px;
+  .christmas-product__cta {
+    margin-top: 4px;
   }
 
-  .christmas-store__body {
-    gap: 28px;
-    padding-block: 40px 56px;
+  .christmas-catalog__more {
+    width: 100%;
+    margin-top: 36px;
+  }
+
+  .christmas-store__photo {
+    height: 210px;
+  }
+
+  .christmas-store__photo img {
+    object-position: 22% 50%;
+  }
+
+  .christmas-store__copy {
+    padding: 32px 16px 44px;
   }
 
   .christmas-store h2 {
-    max-width: 340px;
-    font-size: 38px;
+    font-size: 36px;
   }
 
   .christmas-store p {
-    max-width: 360px;
+    margin-top: 14px;
     font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .christmas-store .christmas-store__history {
+    margin-top: 10px;
   }
 
   .christmas-store__actions {
-    width: 100%;
-    max-width: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 28px;
   }
 
   .christmas-store__map {
     align-self: flex-start;
   }
-
-  .christmas-dialog {
-    width: calc(100% - 24px);
-    max-height: calc(100% - 24px);
-  }
-
-  .christmas-dialog__panel {
-    min-height: 0;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .christmas-dialog__media {
-    min-height: 280px;
-    height: 52vh;
-    max-height: 460px;
-  }
-
-  .christmas-dialog__content {
-    padding: 28px 24px 32px;
-  }
-
-  .christmas-dialog h2 {
-    font-size: 36px;
-  }
-
-  .christmas-dialog__content .christmas-button {
-    width: 100%;
-    margin-top: 24px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .christmas-button,
-  .christmas-category-nav a,
+  .christmas-tabs__item,
+  .christmas-select__chevron,
+  .christmas-product__name,
   .christmas-product__media img {
     transition: none;
   }
