@@ -346,7 +346,7 @@ export default function Relojeria() {
         <div className="rj-container">
           <figure>
             <img
-              src="/banner-relojeria.jpg"
+              src="/banner-relojeria.png"
               alt="Reloj Casio en muñeca"
               fetchPriority="high"
               decoding="async"
