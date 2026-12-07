@@ -346,7 +346,7 @@ export default function Relojeria() {
         <div className="rj-container">
           <figure>
             <img
-              src="/banner-relojeria.png"
+              src="/banner-relojeria.webp"
               alt="Relojes banner publicitario"
               fetchPriority="high"
               decoding="async"
