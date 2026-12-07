@@ -195,7 +195,7 @@ const watches: Watch[] = [
   {
     id: "MTP-VT01L-7B2",
     name: "Casio MTP-VT01L-7B2",
-    image: "/casioclasico/MTP-VT01L-7B2.webp",
+    image: "/casioclasico/Mtp-vt01l-7B2.webp",
     line: "clasicos",
     detail: "Reloj analógico",
   },
