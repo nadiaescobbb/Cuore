@@ -788,17 +788,44 @@
   }
 
   .hm-christmas__layout {
-    grid-template-columns: 1fr;
-    gap: 18px;
+    grid-template-columns: minmax(100px, 0.34fr) minmax(0, 0.66fr);
+    gap: 12px;
   }
 
   .hm-christmas__promo {
-    width: min(220px, 75%);
-    margin-inline: auto;
+    width: auto;
+    align-self: center;
+  }
+
+  .hm-christmas__carousel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hm-christmas__arrow {
+    display: none;
   }
 
   .hm-christmas-card {
-    flex-basis: min(72vw, 190px);
+    flex-basis: clamp(130px, 40vw, 155px);
+  }
+
+  .hm-christmas-card__image {
+    height: clamp(78px, 23vw, 150px);
+    padding: 6px;
+  }
+
+  .hm-christmas-card__info {
+    gap: 4px;
+    padding: 8px;
+  }
+
+  .hm-christmas-card__name {
+    -webkit-line-clamp: 2;
+  }
+
+  .hm-christmas-card__action {
+    min-height: 30px;
+    font-size: 11px;
   }
 
   /* Products */
