@@ -23,21 +23,21 @@ const jewelryProducts = [
   {
     name: "Cadena Serafina",
     category: "Plata 925",
-    image: "/joyeria-portada.jpg",
+    image: "/optimized/products/joyeria-portada.webp",
     alt: "Cadena Serafina de plata 925",
     message: "Hola Cuore, quiero consultar por la Cadena Serafina.",
   },
   {
     name: "Aros argolla clásicos",
     category: "Plata 925",
-    image: "/aros-portada.jpg",
+    image: "/optimized/products/aros-portada.webp",
     alt: "Aros argolla clásicos de plata 925",
     message: "Hola Cuore, quiero consultar por los aros argolla clásicos.",
   },
   {
     name: "Anillo Eterna",
     category: "Plata 925 con circonios",
-    image: "/AnilloEterna-Plata925yCirconios.jpg",
+    image: "/optimized/products/AnilloEterna-Plata925yCirconios.webp",
     alt: "Anillo Eterna de plata 925 con circonios",
     message: "Hola Cuore, quiero consultar por el Anillo Eterna.",
   },
@@ -47,28 +47,28 @@ const watchProducts = [
   {
     name: "Casio Edifice EFR-552D-1AV",
     category: "Edifice",
-    image: "/casioedifice/casio-EFR-552D-1AV.webp",
+    image: "/optimized/watches/casioedifice/casio-EFR-552D-1AV.webp",
     alt: "Reloj Casio Edifice EFR-552D-1AV",
     message: "Hola Cuore, quiero consultar por el reloj Casio Edifice EFR-552D-1AV.",
   },
   {
     name: "Casio G-Shock GA-200RG-1A",
     category: "G-Shock",
-    image: "/gshock/GA-200RG-1A.webp",
+    image: "/optimized/watches/gshock/GA-200RG-1A.webp",
     alt: "Reloj Casio G-Shock GA-200RG-1A",
     message: "Hola Cuore, quiero consultar por el reloj Casio G-Shock GA-200RG-1A.",
   },
   {
     name: "Casio MTP-V002SG-9A",
     category: "Clásicos",
-    image: "/casioclasico/MTP-V002SG-9A.webp",
+    image: "/optimized/watches/casioclasico/MTP-V002SG-9A.webp",
     alt: "Reloj Casio MTP-V002SG-9A",
     message: "Hola Cuore, quiero consultar por el reloj Casio MTP-V002SG-9A.",
   },
   {
     name: "Casio Edifice EF-328D-1A",
     category: "Edifice",
-    image: "/casioedifice/casio-EF-328D-1A.webp",
+    image: "/optimized/watches/casioedifice/casio-EF-328D-1A.webp",
     alt: "Reloj Casio Edifice EF-328D-1A",
     message: "Hola Cuore, quiero consultar por el reloj Casio Edifice EF-328D-1A.",
   },
@@ -129,7 +129,7 @@ function Home() {
             <Link to="/joyeria" className="hm-category__main">
               <figure>
                 <img
-                  src="/joyeria-portada.jpg"
+                  src="/optimized/products/joyeria-portada.webp"
                   alt="Cadena Serafina de plata 925"
                   loading="lazy"
                 />
@@ -151,7 +151,7 @@ function Home() {
             <Link to="/relojeria" className="hm-category__main">
               <figure>
                 <img
-                  src="/relojes-portada.png"
+                  src="/optimized/products/relojes-portada.webp"
                   alt="Reloj Casio en muñeca"
                   loading="lazy"
                 />
@@ -178,10 +178,10 @@ function Home() {
           <picture>
             <source
               media="(max-width: 700px)"
-              srcSet="/portada-navidad-mob.webp"
+              srcSet="/optimized/banners/portada-navidad-mob.webp"
             />
           <img
-              src="/portada-navidad-des.webp"
+              src="/optimized/banners/portada-navidad-des.webp"
               alt="Papá Noel con cajas de regalo de Cuore"
               loading="lazy"
             />

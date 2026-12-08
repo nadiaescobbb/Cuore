@@ -13,7 +13,7 @@ function Workshop() {
       <section className="workshop-hero">
         <div className="workshop-hero__image">
           <img
-            src="/destacados-relojeria.webp"
+            src="/optimized/banners/destacados-relojeria.webp"
             alt="Servicio técnico de relojería y joyas en Cuore"
             loading="eager"
             fetchPriority="high"

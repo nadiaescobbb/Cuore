@@ -47,7 +47,7 @@ const products: JewelryProduct[] = [
     name: "Cadena Serafina",
     category: "collares",
     categoryLabel: "Plata 925",
-    image: "/joyeria-portada.jpg",
+    image: "/optimized/products/joyeria-portada.webp",
     alt: "Cadena Serafina de plata 925",
     position: "50% 54%",
     message: "Hola Cuore, quiero consultar por la Cadena Serafina.",
@@ -65,7 +65,7 @@ const products: JewelryProduct[] = [
     name: "Aros argolla clásicos",
     category: "aros",
     categoryLabel: "",
-    image: "/aros-portada.jpg",
+    image: "/optimized/products/aros-portada.webp",
     alt: "Aros argolla clásicos",
     position: "50% 50%",
     message: "Hola Cuore, quiero consultar por los aros argolla clásicos.",
@@ -83,7 +83,7 @@ const products: JewelryProduct[] = [
     name: "Gargantilla",
     category: "collares",
     categoryLabel: "Plata 925",
-    image: "/gargantilla-plata925.jpg",
+    image: "/optimized/products/gargantilla-plata925.webp",
     alt: "Gargantilla de plata 925",
     position: "50% 42%",
     message: "Hola Cuore, quiero consultar por la gargantilla.",
@@ -101,7 +101,7 @@ const products: JewelryProduct[] = [
     name: "Anillo Eterna",
     category: "anillos",
     categoryLabel: "Plata 925 con circonios",
-    image: "/AnilloEterna-Plata925yCirconios.jpg",
+    image: "/optimized/products/AnilloEterna-Plata925yCirconios.webp",
     alt: "Anillo Eterna de plata 925 con circonios",
     position: "50% 42%",
     message: "Hola Cuore, quiero consultar por el Anillo Eterna.",
@@ -176,7 +176,7 @@ function Joyeria() {
             aria-label="Consultar por alianzas"
           >
             <img
-              src="/alianzas-portada.png"
+              src="/optimized/products/alianzas-portada.webp"
               alt="Alianza de oro"
               fetchPriority="high"
               decoding="async"

@@ -62,9 +62,12 @@ function Christmas() {
     <main className="christmas">
       <section className="christmas-opening" aria-labelledby="christmas-title">
         <picture className="christmas-opening__photo">
-          <source media="(max-width: 700px)" srcSet="/portada-navidad-mob.webp" />
+          <source
+            media="(max-width: 700px)"
+            srcSet="/optimized/banners/portada-navidad-mob.webp"
+          />
           <img
-            src="/portada-navidad-des.webp"
+            src="/optimized/banners/portada-navidad-des.webp"
             alt="Papá Noel con cajas de regalo de Cuore"
             fetchPriority="high"
             decoding="async"
