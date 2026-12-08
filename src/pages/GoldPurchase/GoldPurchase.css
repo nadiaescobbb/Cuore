@@ -4,8 +4,6 @@
    Sin flechas y sin líneas: todo se separa con espacio. */
 
 .gold {
-  --color-muted: #595959;
-
   width: 100%;
   min-height: 65vh;
   overflow: clip;

@@ -4,8 +4,6 @@
    principal; los enlaces de servicio van en carbón. */
 
 .workshop {
-  --color-muted: #595959;
-
   width: 100%;
   overflow: clip;
   background: var(--color-white);

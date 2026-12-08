@@ -1,5 +1,4 @@
-﻿
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @theme {
   --color-white: #ffffff;
@@ -8,6 +7,7 @@
   --color-brand-hover: #a60102;
   --color-brand-deep: #8f0102;
   --color-text: #262626;
+  --color-muted: #595959;
   --color-border: #d9d6d6;
 
   /* Tipografías */

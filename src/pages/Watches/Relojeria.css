@@ -3,9 +3,6 @@
    superficie y carbón. El rojo queda reservado a la acción principal. */
 
 .watch-page {
-  /* Tono secundario de esta página, con alcance local. */
-  --color-muted: #595959;
-
   width: 100%;
   overflow: clip;
   background: var(--color-white);
