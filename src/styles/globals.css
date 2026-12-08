@@ -75,6 +75,24 @@ a {
   text-decoration: none;
 }
 
+/* Base compartida de acciones; cada página conserva color, layout y estados. */
+.hm-btn,
+.jewelry-button,
+.rj-btn,
+.workshop-button,
+.gold-link,
+.christmas-button {
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
 button:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--color-brand);
