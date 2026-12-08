@@ -176,12 +176,8 @@ function Home() {
         <div className="hm-wrap hm-christmas__grid">
         <figure className="hm-christmas__image">
           <picture>
-            <source
-              media="(max-width: 700px)"
-              srcSet="/optimized/banners/portada-navidad-mob.webp"
-            />
-          <img
-              src="/optimized/banners/portada-navidad-des.webp"
+            <img
+              src="/portada-navidad.webp"
               alt="Papá Noel con cajas de regalo de Cuore"
               loading="lazy"
             />
@@ -190,12 +186,11 @@ function Home() {
 
           <div className="hm-christmas__content">
             <h2 className="hm-h2" id="hm-navidad">
-              La Navidad llega a Cuore.
+              Es hora de renovar el arbolito, pesebres y adornos.
             </h2>
 
             <p className="hm-p">
-              Una selección especial para llenar de Navidad estas fiestas:
-              pesebres, árboles, Papá Noel y adornos.
+              Una selección especial para llenar de Navidad estas fiestas
             </p>
 
             <Link

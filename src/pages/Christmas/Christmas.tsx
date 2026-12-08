@@ -60,36 +60,25 @@ function Christmas() {
 
   return (
     <main className="christmas">
-      <section className="christmas-opening" aria-labelledby="christmas-title">
-        <picture className="christmas-opening__photo">
-          <source
-            media="(max-width: 700px)"
-            srcSet="/optimized/banners/portada-navidad-mob.webp"
-          />
-          <img
-            src="/optimized/banners/portada-navidad-des.webp"
-            alt="Papá Noel con cajas de regalo de Cuore"
-            fetchPriority="high"
-            decoding="async"
-          />
-        </picture>
+      <section className="christmas-opening" aria-label="Navidad en Cuore">
+        <img
+          src="/navidad-banner.webp"
+          alt="Banner de Navidad de Cuore"
+          fetchPriority="high"
+          decoding="async"
+        />
+      </section>
 
-        <div className="christmas-opening__copy">
-          <h1 id="christmas-title">Navidad en Cuore</h1>
-          <p>
-            Una selección de temporada para preparar la casa para las fiestas:
-            pesebres, árboles, Papá Noel y adornos. Todo está en el local, y podés
-            consultar por cada producto por WhatsApp.
-          </p>
-          <a
-            className="christmas-button christmas-button--light"
-            href={GENERAL_WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Consultar por WhatsApp
-          </a>
-        </div>
+      <section className="christmas-container christmas-intro">
+        <p>Todo está en el local. Consultá por cada producto por WhatsApp.</p>
+        <a
+          className="christmas-button"
+          href={GENERAL_WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Consultar por WhatsApp
+        </a>
       </section>
 
       <div className="christmas-picker" id="productos" ref={pickerRef}>

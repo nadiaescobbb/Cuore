@@ -88,51 +88,26 @@
 /* Apertura */
 
 .christmas-opening {
-  display: grid;
-  grid-template-columns: 58% 42%;
-  height: 540px;
+  width: 100%;
 }
 
-.christmas-opening__photo {
-  display: block;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.christmas-opening__photo img {
+.christmas-opening img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 26%;
+  height: auto;
 }
 
-.christmas-opening__copy {
+.christmas-intro {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
-  padding: 56px 56px 64px 48px;
-  background: var(--color-brand);
-  color: var(--color-white);
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 24px;
+  padding-top: 32px;
 }
 
-.christmas-opening h1 {
-  max-width: 420px;
-  font-size: 72px;
-  line-height: 0.96;
-}
-
-.christmas-opening p {
-  max-width: 410px;
-  margin-top: 28px;
-  color: rgb(255 255 255 / 90%);
-  font-size: 17px;
-  line-height: 1.6;
-}
-
-.christmas-opening .christmas-button {
-  margin-top: 36px;
+.christmas-intro p {
+  font-size: 16px;
+  line-height: 1.5;
 }
 
 /* Selector de categoría */
@@ -482,19 +457,6 @@
 /* Tablet */
 
 @media (max-width: 1024px) {
-  .christmas-opening {
-    grid-template-columns: 52% 48%;
-    height: 480px;
-  }
-
-  .christmas-opening__copy {
-    padding: 48px 40px 56px;
-  }
-
-  .christmas-opening h1 {
-    font-size: 60px;
-  }
-
   .christmas-products {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -509,15 +471,6 @@
 }
 
 @media (max-width: 900px) {
-  .christmas-opening {
-    grid-template-columns: minmax(0, 1fr);
-    height: auto;
-  }
-
-  .christmas-opening__photo {
-    height: 380px;
-  }
-
   .christmas-store {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -534,31 +487,11 @@
     --christmas-gutter: 16px;
   }
 
-  .christmas-opening__photo {
-    height: 268px;
-  }
-
-  .christmas-opening__photo img {
-    object-position: 50% 8%;
-  }
-
-  .christmas-opening__copy {
-    align-items: stretch;
-    padding: 28px 16px 32px;
-  }
-
-  .christmas-opening h1 {
-    font-size: 44px;
-    line-height: 0.98;
-  }
-
-  .christmas-opening p {
-    margin-top: 16px;
-    font-size: 15px;
-  }
-
-  .christmas-opening .christmas-button {
-    margin-top: 24px;
+  .christmas-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: 24px;
   }
 
   .christmas-picker {
