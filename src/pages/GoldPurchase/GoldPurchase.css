@@ -14,7 +14,7 @@
 
 .gold-container {
   width: 100%;
-  max-width: 1440px;
+  max-width: var(--container-editorial);
   margin-inline: auto;
   padding: 72px 48px 96px;
   display: grid;

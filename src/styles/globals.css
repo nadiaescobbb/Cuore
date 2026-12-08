@@ -9,6 +9,7 @@
   --color-text: #262626;
   --color-muted: #595959;
   --color-border: #d9d6d6;
+  --container-editorial: 1440px;
 
   /* Tipografías */
   --font-heading: "Crimson Pro", Georgia, serif;
