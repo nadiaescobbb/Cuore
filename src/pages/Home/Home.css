@@ -272,41 +272,146 @@
   padding-top: 88px;
 }
 
-.hm-christmas__grid {
-  display: grid;
-  grid-template-columns: 360px minmax(0, 1fr);
+.hm-christmas__heading {
+  display: flex;
   align-items: center;
-  gap: 72px;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
 }
 
-.hm-christmas__image {
-  height: 470px;
+.hm-christmas__heading h2 {
+  max-width: 760px;
+  font-size: clamp(22px, 2.1vw, 28px);
+  line-height: 1.2;
+}
+
+.hm-christmas__layout {
+  display: grid;
+  grid-template-columns: minmax(190px, 220px) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 20px;
+}
+
+.hm-christmas__promo {
+  display: block;
+  min-width: 0;
+  aspect-ratio: 0.586;
   overflow: hidden;
-  background: var(--surface);
+  background: #a60102;
 }
 
-.hm-christmas__image img {
+.hm-christmas__promo img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: 50% 42%;
+  object-fit: contain;
 }
 
-.hm-christmas__content {
-  max-width: 560px;
+.hm-christmas__carousel {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 24px minmax(0, 1fr) 24px;
+  align-items: stretch;
+  gap: 6px;
 }
 
-.hm-christmas__content h2 {
-  font-size: 48px;
-  font-weight: 400;
+.hm-christmas__arrow {
+  display: flex;
+  width: 24px;
+  align-self: center;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #91a1ac;
+  cursor: pointer;
 }
 
-.hm-christmas__content p {
-  margin-top: 18px;
+.hm-christmas__arrow:hover {
+  color: var(--brand);
 }
 
-.hm-christmas__content .hm-btn {
-  margin-top: 28px;
+.hm-christmas__products {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  gap: 8px;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.hm-christmas__products::-webkit-scrollbar {
+  display: none;
+}
+
+.hm-christmas-card {
+  display: flex;
+  min-width: 0;
+  flex: 0 0 clamp(150px, 16vw, 190px);
+  scroll-snap-align: start;
+  border: 1px solid #dfe3e8;
+  background: #fff;
+}
+
+.hm-christmas-card__link {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  color: inherit;
+}
+
+.hm-christmas-card__image {
+  display: block;
+  height: 150px;
+  padding: 8px;
+}
+
+.hm-christmas-card__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.hm-christmas-card__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+}
+
+.hm-christmas-card__code {
+  color: var(--color-muted);
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+.hm-christmas-card__name {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.hm-christmas-card__action {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  border: 1px solid var(--text);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 /* =========================================================
@@ -543,13 +648,9 @@
     height: 340px;
   }
 
-  .hm-christmas__grid {
-    grid-template-columns: 320px minmax(0, 1fr);
-    gap: 48px;
-  }
-
-  .hm-christmas__image {
-    height: 420px;
+  .hm-christmas__layout {
+    grid-template-columns: minmax(170px, 200px) minmax(0, 1fr);
+    gap: 16px;
   }
 
   .hm-jewelry-grid,
@@ -673,28 +774,31 @@
     padding-top: 64px;
   }
 
-  .hm-christmas__grid {
+  .hm-christmas__heading {
+    display: block;
+    margin-bottom: 18px;
+  }
+
+  .hm-christmas__heading h2 {
+    font-size: clamp(24px, 7vw, 32px);
+  }
+
+  .hm-christmas__heading .hm-link {
+    margin-top: 8px;
+  }
+
+  .hm-christmas__layout {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 18px;
   }
 
-  .hm-christmas__image {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
+  .hm-christmas__promo {
+    width: min(220px, 75%);
+    margin-inline: auto;
   }
 
-  .hm-christmas__content h2 {
-    font-size: 40px;
-  }
-
-  .hm-christmas__content p {
-    margin-top: 14px;
-    font-size: 15px;
-  }
-
-  .hm-christmas__content .hm-btn {
-    margin-top: 22px;
+  .hm-christmas-card {
+    flex-basis: min(72vw, 190px);
   }
 
   /* Products */
@@ -817,19 +921,6 @@
    MOBILE REFINEMENTS
 ========================================================= */
 
-.hm-christmas__image picture {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.hm-christmas__image picture img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 42%;
-}
-
 @media (max-width: 700px) {
   .hm {
     overflow-x: clip;
@@ -850,7 +941,6 @@
   }
 
   .hm-hero__content .hm-btn,
-  .hm-christmas__content .hm-btn,
   .hm-location__content > .hm-btn {
     width: fit-content;
     max-width: 100%;

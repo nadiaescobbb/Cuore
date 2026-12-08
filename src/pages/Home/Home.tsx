@@ -1,8 +1,26 @@
 
+import { useRef } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { productWhatsappLink } from "../Christmas/christmasContact";
+import { christmasInventory } from "../Christmas/christmasInventory";
 import "./Home.css";
 
 const WHATSAPP_NUMBER = "5492964557378";
+
+const christmasFeaturedProductCodes = [
+  "110-0100063",
+  "160-4503737B",
+  "170-2800185",
+  "110-0100021",
+  "200-6700153",
+  "065-292099",
+];
+
+const homeChristmasProducts = christmasFeaturedProductCodes.flatMap((code) => {
+  const product = christmasInventory.find((item) => item.code === code);
+  return product ? [product] : [];
+});
 
 const whatsappLink = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -75,6 +93,18 @@ const watchProducts = [
 ];
 
 function Home() {
+  const christmasProductsRef = useRef<HTMLUListElement>(null);
+
+  const scrollChristmasProducts = (direction: -1 | 1) => {
+    const products = christmasProductsRef.current;
+    if (!products) return;
+
+    products.scrollBy({
+      left: direction * products.clientWidth * 0.8,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <main className="hm">
       {/* HERO */}
@@ -173,29 +203,81 @@ function Home() {
 
       {/* NAVIDAD */}
       <section className="hm-christmas" aria-labelledby="hm-navidad">
-        <div className="hm-wrap hm-christmas__grid">
-        <figure className="hm-christmas__image">
-          <picture>
-            <img
-              src="/portada-navidad.webp"
-              alt="Papá Noel con cajas de regalo de Cuore"
-              loading="lazy"
-            />
-          </picture>
-        </figure>
-
-          <div className="hm-christmas__content">
+        <div className="hm-wrap">
+          <div className="hm-christmas__heading">
             <h2 className="hm-h2" id="hm-navidad">
-              Es hora de renovar el arbolito, pesebres y adornos.
+              Es hora de renovar el arbolito, luces y adornos
             </h2>
-            
+            <Link to="/navidad" className="hm-link">
+              Ver Navidad
+            </Link>
+          </div>
+
+          <div className="hm-christmas__layout">
             <Link
               to="/navidad"
-              className="hm-btn"
-              aria-label="Ver pesebres, árboles, Papá Noel y adornos de Navidad"
+              className="hm-christmas__promo"
+              aria-label="Ver el catálogo de Navidad de Cuore"
             >
-              Ver selección
+              <img
+                src="/portada-navidad.webp"
+                alt="Renová la Navidad. Cuore, la casa de Papá Noel."
+                loading="lazy"
+              />
             </Link>
+
+            <div className="hm-christmas__carousel">
+              <button
+                type="button"
+                className="hm-christmas__arrow"
+                aria-label="Ver productos navideños anteriores"
+                onClick={() => scrollChristmasProducts(-1)}
+              >
+                <ChevronLeft size={20} aria-hidden="true" />
+              </button>
+
+              <ul className="hm-christmas__products" ref={christmasProductsRef}>
+                {homeChristmasProducts.map((product) => (
+                  <li className="hm-christmas-card" key={product.id}>
+                    <a
+                      className="hm-christmas-card__link"
+                      href={productWhatsappLink(product)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Consultar por ${product.label} en WhatsApp`}
+                    >
+                      <span className="hm-christmas-card__image">
+                        <img
+                          src={product.image}
+                          alt={product.alt}
+                          loading="lazy"
+                        />
+                      </span>
+                      <span className="hm-christmas-card__info">
+                        <span className="hm-christmas-card__code">
+                          Cód. {product.code}
+                        </span>
+                        <span className="hm-christmas-card__name">
+                          {product.label}
+                        </span>
+                        <span className="hm-christmas-card__action">
+                          Consultar
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              <button
+                type="button"
+                className="hm-christmas__arrow"
+                aria-label="Ver más productos navideños"
+                onClick={() => scrollChristmasProducts(1)}
+              >
+                <ChevronRight size={20} aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
