@@ -188,11 +188,7 @@ function Home() {
             <h2 className="hm-h2" id="hm-navidad">
               Es hora de renovar el arbolito, pesebres y adornos.
             </h2>
-
-            <p className="hm-p">
-              Una selección especial para llenar de Navidad estas fiestas
-            </p>
-
+            
             <Link
               to="/navidad"
               className="hm-btn"
