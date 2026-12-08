@@ -70,7 +70,7 @@ function Christmas() {
       </section>
 
       <section className="christmas-container christmas-intro">
-        <p>Todo está en el local. Consultá por cada producto por WhatsApp.</p>
+        <p>Todo está en el local</p>
         <a
           className="christmas-button"
           href={GENERAL_WHATSAPP_URL}
