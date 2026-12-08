@@ -69,6 +69,10 @@ export default function Header() {
     setIsMenuOpen(false);
   }
 
+  function scrollToTop() {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }
+
   return (
     <header className="site-header">
       <div className="header-inner">
@@ -90,7 +94,12 @@ export default function Header() {
             ))}
           </div>
 
-          <Link to="/" className="header-logo" aria-label="Cuore - Inicio">
+          <Link
+            to="/"
+            className="header-logo"
+            aria-label="Cuore - Inicio"
+            onClick={scrollToTop}
+          >
             <img
               src="/cuore-logotipo.png"
               alt="Cuore Joyería y Relojería"
@@ -133,7 +142,10 @@ export default function Header() {
             to="/"
             className="mobile-header-logo"
             aria-label="Cuore - Inicio"
-            onClick={closeMenu}
+            onClick={() => {
+              closeMenu();
+              scrollToTop();
+            }}
           >
             <img
               src="/cuore-logotipo.png"
