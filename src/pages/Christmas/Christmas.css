@@ -487,11 +487,34 @@
     --christmas-gutter: 16px;
   }
 
+  .christmas-opening {
+    height: clamp(68px, 20vw, 88px);
+    overflow: hidden;
+  }
+
+  .christmas-opening img {
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
   .christmas-intro {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
     padding-top: 24px;
+  }
+
+  .christmas-intro p {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .christmas-intro .christmas-button {
+    flex: none;
+    padding-inline: 12px;
+    font-size: 12px;
+    white-space: nowrap;
   }
 
   .christmas-picker {
