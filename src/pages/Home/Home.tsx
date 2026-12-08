@@ -222,7 +222,10 @@ function Home() {
               <img
                 src="/portada-navidad.webp"
                 alt="Renová la Navidad. Cuore, la casa de Papá Noel."
+                width={1200}
+                height={2048}
                 loading="lazy"
+                decoding="async"
               />
             </Link>
 
@@ -250,7 +253,10 @@ function Home() {
                         <img
                           src={product.image}
                           alt={product.alt}
+                          width={320}
+                          height={320}
                           loading="lazy"
+                          decoding="async"
                         />
                       </span>
                       <span className="hm-christmas-card__info">
