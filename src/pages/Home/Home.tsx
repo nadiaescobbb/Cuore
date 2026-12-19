@@ -34,21 +34,21 @@ const jewelryProducts = [
   {
     name: "Anillo Alis",
     category: "Oro 18 kt",
-    image: "/anillo-oro18k.webp",
+    image: "/optimized/products/anillo-oro18k.webp",
     alt: "Anillo de oro 18 kt con circonios",
     message: "Hola Cuore, quiero consultar por el Anillo Alis.",
   },
   {
     name: "Cadena Serafina",
     category: "Plata 925",
-    image: "/optimized/products/joyeria-portada.webp",
+    image: "/optimized/products/joyeria-portada-480.webp",
     alt: "Cadena Serafina de plata 925",
     message: "Hola Cuore, quiero consultar por la Cadena Serafina.",
   },
   {
     name: "Aros argolla clásicos",
     category: "Plata 925",
-    image: "/optimized/products/aros-portada.webp",
+    image: "/optimized/products/aros-portada-480.webp",
     alt: "Aros argolla clásicos de plata 925",
     message: "Hola Cuore, quiero consultar por los aros argolla clásicos.",
   },
@@ -111,7 +111,7 @@ function Home() {
       <section className="hm-hero" aria-labelledby="hm-title">
         <div className="hm-wrap hm-hero__heading">
           <h1 id="hm-title">
-            Más de 40 años en Río Grande.
+            Más de 40 años en Río Grande.{" "}
             <span className="hm-hero__trade">Joyería y relojería.</span>
           </h1>
         </div>
@@ -119,8 +119,12 @@ function Home() {
         <div className="hm-wrap hm-hero__image">
           <figure>
             <img
-              src="/hero.webp"
+              src="/hero-1200.webp"
+              srcSet="/hero-640.webp 640w, /hero-1200.webp 1200w, /hero.webp 2400w"
+              sizes="(max-width: 700px) calc(100vw - 40px), min(100vw - 96px, 1280px)"
               alt="Frente del local de Cuore en Av. Manuel Belgrano 616, Río Grande"
+              width={1200}
+              height={480}
               fetchPriority="high"
             />
           </figure>
@@ -160,8 +164,13 @@ function Home() {
               <figure>
                 <img
                   src="/optimized/products/joyeria-portada.webp"
+                  srcSet="/optimized/products/joyeria-portada-480.webp 480w, /optimized/products/joyeria-portada.webp 800w"
+                  sizes="(max-width: 700px) calc(100vw - 40px), 52vw"
                   alt="Cadena Serafina de plata 925"
+                  width={800}
+                  height={1048}
                   loading="lazy"
+                  decoding="async"
                 />
               </figure>
               <h2 className="hm-h2">Joyería</h2>
@@ -183,7 +192,10 @@ function Home() {
                 <img
                   src="/optimized/products/relojes-portada.webp"
                   alt="Reloj Casio en muñeca"
+                  width={384}
+                  height={512}
                   loading="lazy"
+                  decoding="async"
                 />
               </figure>
               <h2 className="hm-h2">Relojería</h2>
@@ -293,7 +305,7 @@ function Home() {
         <div className="hm-wrap">
           <div className="hm-products__heading">
             <h2 className="hm-h2" id="hm-piezas">
-              Algunas de nuestras piezas
+              Joyería y relojería destacada
             </h2>
 
             <Link
@@ -372,7 +384,7 @@ function Home() {
         <div className="hm-wrap hm-location__grid">
           <div className="hm-location__content">
             <h2 className="hm-h2" id="hm-ubi">
-              Estamos en Río Grande.
+              Nuestra joyería en Río Grande
             </h2>
 
             <p className="hm-p">
@@ -439,7 +451,7 @@ function Home() {
         <div className="hm-wrap hm-workshop__grid">
           <div className="hm-workshop__content">
             <h2 className="hm-h2" id="hm-taller">
-              Nuestro taller
+              Taller de joyería y relojería
             </h2>
 
             <p className="hm-p">
@@ -450,9 +462,12 @@ function Home() {
 
           <figure className="hm-workshop__image">
             <img
-              src="/alianza-portada.webp"
+              src="/optimized/products/alianza-portada.webp"
               alt="Anillo de alianza en mano"
+              width={800}
+              height={1067}
               loading="lazy"
+              decoding="async"
             />
           </figure>
         </div>

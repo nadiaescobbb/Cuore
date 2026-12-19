@@ -9,6 +9,19 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
 
+    <link rel="canonical" href="https://www.cuorejoyeriayrelojeria.com/" />
+    <link rel="preconnect" href="https://maps.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://www.google.com" />
+
+    <link
+      rel="preload"
+      as="image"
+      href="/hero-1200.webp"
+      imagesrcset="/hero-640.webp 640w, /hero-1200.webp 1200w, /hero.webp 2400w"
+      imagesizes="(max-width: 700px) calc(100vw - 40px), min(100vw - 96px, 1280px)"
+      fetchpriority="high"
+    />
+
     <link
       rel="preload"
       href="/fonts/inter-latin-400-normal.woff2"
@@ -18,28 +31,7 @@
     />
     <link
       rel="preload"
-      href="/fonts/inter-latin-500-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
       href="/fonts/inter-latin-600-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/crimson-pro-latin-400-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/fonts/crimson-pro-latin-500-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -70,7 +62,7 @@
       property="og:description"
       content="Joyería y relojería en Río Grande, Tierra del Fuego, con más de 40 años de trayectoria. Taller propio, fabricación de alianzas y compra de oro 18 kt."
     />
-    <meta property="og:url" content="https://cuore-joyeria.vercel.app/" />
+    <meta property="og:url" content="https://www.cuorejoyeriayrelojeria.com/" />
     <meta
       property="og:image"
       content="https://res.cloudinary.com/dsdb4fibv/image/upload/v1782508797/ogimage_mi5cww.avif"
@@ -93,6 +85,59 @@
       name="twitter:image"
       content="https://res.cloudinary.com/dsdb4fibv/image/upload/v1782508797/ogimage_mi5cww.avif"
     />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "JewelryStore",
+        "name": "Cuore — Joyería y Relojería",
+        "description": "Joyería y relojería en Río Grande, Tierra del Fuego, con más de 40 años de trayectoria. Taller propio, fabricación de alianzas y compra de oro 18 kt.",
+        "url": "https://www.cuorejoyeriayrelojeria.com/",
+        "telephone": "+54 9 2964 55-7378",
+        "image": "https://www.cuorejoyeriayrelojeria.com/hero-1200.webp",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Av. Manuel Belgrano 616",
+          "addressLocality": "Río Grande",
+          "addressRegion": "Tierra del Fuego",
+          "addressCountry": "AR"
+        },
+        "sameAs": [
+          "https://www.instagram.com/joyeria.relojeria.cuore/"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Catálogo de Cuore",
+          "itemListElement": [
+            {
+              "@type": "OfferCatalog",
+              "name": "Joyería",
+              "url": "https://www.cuorejoyeriayrelojeria.com/joyeria"
+            },
+            {
+              "@type": "OfferCatalog",
+              "name": "Relojería",
+              "url": "https://www.cuorejoyeriayrelojeria.com/relojeria"
+            },
+            {
+              "@type": "OfferCatalog",
+              "name": "Taller propio de alianzas y reparaciones",
+              "url": "https://www.cuorejoyeriayrelojeria.com/taller"
+            },
+            {
+              "@type": "OfferCatalog",
+              "name": "Navidad",
+              "url": "https://www.cuorejoyeriayrelojeria.com/navidad"
+            },
+            {
+              "@type": "OfferCatalog",
+              "name": "Compra de oro 18 kt",
+              "url": "https://www.cuorejoyeriayrelojeria.com/compramos-oro"
+            }
+          ]
+        }
+      }
+    </script>
   </head>
 
   <body>
