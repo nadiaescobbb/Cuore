@@ -265,7 +265,12 @@ function Home() {
                     >
                       <span className="hm-christmas-card__image">
                         <img
-                          src={product.image}
+                          src={product.image.replace(
+                            "/navidad-cuore/",
+                            "/navidad-cuore/thumbs/",
+                          )}
+                          srcSet={`${product.image.replace("/navidad-cuore/", "/navidad-cuore/thumbs/")} 320w, ${product.image} 800w`}
+                          sizes="(max-width: 700px) 150px, 180px"
                           alt={product.alt}
                           width={320}
                           height={320}

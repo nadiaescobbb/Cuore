@@ -16,7 +16,7 @@ export default function Footer() {
         <div className="footer-brand">
           <Link to="/" aria-label="Cuore - Inicio" className="footer-logo">
             <img
-              src="/cuore-logotipo.png"
+              src="/cuore-logotipo.webp"
               alt="Cuore Joyería y Relojería"
               width={213}
               height={180}
