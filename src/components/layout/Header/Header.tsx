@@ -103,6 +103,8 @@ export default function Header() {
             <img
               src="/cuore-logotipo.png"
               alt="Cuore Joyería y Relojería"
+              width={213}
+              height={180}
             />
           </Link>
 
@@ -150,6 +152,8 @@ export default function Header() {
             <img
               src="/cuore-logotipo.png"
               alt="Cuore Joyería y Relojería"
+              width={213}
+              height={180}
             />
           </Link>
 
