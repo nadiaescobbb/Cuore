@@ -34,6 +34,8 @@ const metadata: Record<string, { title: string; description: string }> = {
   },
 };
 
+const SITE_URL = "https://www.cuorejoyeriayrelojeria.com";
+
 export default function RouteMetadata() {
   const { pathname } = useLocation();
 
@@ -42,6 +44,8 @@ export default function RouteMetadata() {
       title: "Página no encontrada — Cuore",
       description: "La página solicitada no existe.",
     };
+
+    const canonicalUrl = `${SITE_URL}${pathname === "/" ? "/" : pathname}`;
 
     document.title = pageMetadata.title;
 
@@ -56,6 +60,36 @@ export default function RouteMetadata() {
     }
 
     description.content = pageMetadata.description;
+
+    let canonical = document.querySelector<HTMLLinkElement>(
+      'link[rel="canonical"]',
+    );
+
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+
+    canonical.href = canonicalUrl;
+
+    const ogUpdates: Array<[string, string]> = [
+      ["og:title", pageMetadata.title],
+      ["og:description", pageMetadata.description],
+      ["og:url", canonicalUrl],
+    ];
+
+    for (const [property, content] of ogUpdates) {
+      let tag = document.querySelector<HTMLMetaElement>(
+        `meta[property="${property}"]`,
+      );
+      if (!tag) {
+        tag = document.createElement("meta");
+        tag.setAttribute("property", property);
+        document.head.appendChild(tag);
+      }
+      tag.content = content;
+    }
   }, [pathname]);
 
   return null;
