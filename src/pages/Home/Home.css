@@ -701,11 +701,14 @@
   }
 
   .hm-hero__image figure {
-    height: 240px;
+    height: auto;
+    aspect-ratio: 2 / 1;
   }
 
   .hm-hero__image img {
-    object-position: 50% 45%;
+    object-position: 85% 50%;
+    transform: scale(1.16);
+    transform-origin: 85% 92%;
   }
 
   .hm-hero__content {
@@ -960,7 +963,8 @@
   }
 
   .hm-hero__image figure {
-    height: clamp(210px, 62vw, 260px);
+    height: auto;
+    aspect-ratio: 2 / 1;
   }
 
   .hm-hero__content {
