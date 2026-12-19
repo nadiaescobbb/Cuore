@@ -101,7 +101,7 @@ export default function Header() {
             onClick={scrollToTop}
           >
             <img
-              src="/cuore-logotipo.png"
+              src="/cuore-logotipo.webp"
               alt="Cuore Joyería y Relojería"
               width={213}
               height={180}
@@ -150,7 +150,7 @@ export default function Header() {
             }}
           >
             <img
-              src="/cuore-logotipo.png"
+              src="/cuore-logotipo.webp"
               alt="Cuore Joyería y Relojería"
               width={213}
               height={180}
