@@ -232,10 +232,12 @@ function Home() {
               aria-label="Ver el catálogo de Navidad de Cuore"
             >
               <img
-                src="/portada-navidad.webp"
+                src="/portada-navidad-600.webp"
+                srcSet="/portada-navidad-320.webp 320w, /portada-navidad-600.webp 600w, /portada-navidad.webp 916w"
+                sizes="(max-width: 700px) 34vw, 220px"
                 alt="Renová la Navidad. Cuore, la casa de Papá Noel."
-                width={1200}
-                height={2048}
+                width={916}
+                height={1563}
                 loading="lazy"
                 decoding="async"
               />

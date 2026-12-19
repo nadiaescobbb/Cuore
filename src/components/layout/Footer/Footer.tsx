@@ -1,4 +1,4 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import "./Footer.css";
 
 const navigation = [
@@ -15,7 +15,13 @@ export default function Footer() {
       <div className="footer-main">
         <div className="footer-brand">
           <Link to="/" aria-label="Cuore - Inicio" className="footer-logo">
-            <img src="/cuore-logotipo.png" alt="Cuore Joyería y Relojería" />
+            <img
+              src="/cuore-logotipo.png"
+              alt="Cuore Joyería y Relojería"
+              width={213}
+              height={180}
+              loading="lazy"
+            />
           </Link>
 
           <p>
