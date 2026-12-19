@@ -1,6 +1,6 @@
 
-import { useRef } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
 import { productWhatsappLink } from "../Christmas/christmasContact";
 import { christmasInventory } from "../Christmas/christmasInventory";
@@ -35,6 +35,8 @@ const jewelryProducts = [
     name: "Anillo Alis",
     category: "Oro 18 kt",
     image: "/optimized/products/anillo-oro18k.webp",
+    width: 640,
+    height: 848,
     alt: "Anillo de oro 18 kt con circonios",
     message: "Hola Cuore, quiero consultar por el Anillo Alis.",
   },
@@ -42,6 +44,8 @@ const jewelryProducts = [
     name: "Cadena Serafina",
     category: "Plata 925",
     image: "/optimized/products/joyeria-portada-480.webp",
+    width: 480,
+    height: 629,
     alt: "Cadena Serafina de plata 925",
     message: "Hola Cuore, quiero consultar por la Cadena Serafina.",
   },
@@ -49,6 +53,8 @@ const jewelryProducts = [
     name: "Aros argolla clásicos",
     category: "Plata 925",
     image: "/optimized/products/aros-portada-480.webp",
+    width: 480,
+    height: 600,
     alt: "Aros argolla clásicos de plata 925",
     message: "Hola Cuore, quiero consultar por los aros argolla clásicos.",
   },
@@ -56,6 +62,8 @@ const jewelryProducts = [
     name: "Anillo Eterna",
     category: "Plata 925 con circonios",
     image: "/optimized/products/AnilloEterna-Plata925yCirconios.webp",
+    width: 800,
+    height: 1060,
     alt: "Anillo Eterna de plata 925 con circonios",
     message: "Hola Cuore, quiero consultar por el Anillo Eterna.",
   },
@@ -94,6 +102,7 @@ const watchProducts = [
 
 function Home() {
   const christmasProductsRef = useRef<HTMLUListElement>(null);
+  const [isMapLoaded, setIsMapLoaded] = useState(false);
 
   const scrollChristmasProducts = (direction: -1 | 1) => {
     const products = christmasProductsRef.current;
@@ -338,7 +347,10 @@ function Home() {
                   <img
                     src={product.image}
                     alt={product.alt}
+                    width={product.width}
+                    height={product.height}
                     loading="lazy"
+                    decoding="async"
                   />
                 </span>
 
@@ -369,7 +381,10 @@ function Home() {
                     <img
                       src={product.image}
                       alt={product.alt}
+                      width={704}
+                      height={880}
                       loading="lazy"
+                      decoding="async"
                     />
                   </span>
 
@@ -443,12 +458,26 @@ function Home() {
           </div>
 
           <div className="hm-location__map">
-            <iframe
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps?q=Av.%20Manuel%20Belgrano%20616%2C%20R%C3%ADo%20Grande%2C%20Tierra%20del%20Fuego&output=embed"
-              title="Ubicación de Cuore en Av. Manuel Belgrano 616, Río Grande"
-            />
+            {isMapLoaded ? (
+              <iframe
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Av.%20Manuel%20Belgrano%20616%2C%20R%C3%ADo%20Grande%2C%20Tierra%20del%20Fuego&output=embed"
+                title="Ubicación de Cuore en Av. Manuel Belgrano 616, Río Grande"
+              />
+            ) : (
+              <div className="hm-location__map-facade">
+                <MapPin size={28} aria-hidden="true" />
+                <p>Av. Manuel Belgrano 616, Río Grande</p>
+                <button
+                  type="button"
+                  className="hm-btn hm-btn--ghost"
+                  onClick={() => setIsMapLoaded(true)}
+                >
+                  Cargar mapa interactivo
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </section>
