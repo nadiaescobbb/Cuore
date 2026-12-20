@@ -28,7 +28,7 @@ const whatsappLink = (message: string) =>
 const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=Av.+Manuel+Belgrano+616%2C+R%C3%ADo+Grande%2C+Tierra+del+Fuego";
 
-const INSTAGRAM_URL = "https://www.instagram.com/joyeria.relojeria.cuore/";
+const INSTAGRAM_URL = "https://www.instagram.com/cuorejoyeria_";
 
 const jewelryProducts = [
   {
