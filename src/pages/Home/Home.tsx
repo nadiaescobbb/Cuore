@@ -442,7 +442,7 @@ function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  @joyeria.relojeria.cuore
+                  @cuorejoyeria_
                 </a>
               </div>
             </div>
