@@ -117,25 +117,26 @@
    APERTURA
 ========================================================= */
 
-.gold-intro {
-  display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  align-items: center;
+.gold-cover {
   padding-top: 8px;
 }
 
-.gold-intro img {
-  height: clamp(320px, 36vw, 560px);
-  padding-block: 28px;
-  object-fit: contain;
+/* Misma altura que la portada de Joyería y de Relojería. */
+.gold-cover img {
+  aspect-ratio: 3.5;
+  object-position: 50% 60%;
 }
 
-.gold-intro__copy {
-  padding-left: clamp(32px, 6vw, 88px);
+.gold-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(560px, 50%);
+  align-items: start;
+  gap: 20px 48px;
+  padding-top: 36px;
 }
 
-.gold-intro__copy p {
-  margin: 20px 0 32px;
+.gold-intro .gold-link {
+  margin-top: 24px;
 }
 
 /* =========================================================
@@ -265,34 +266,22 @@
     grid-template-columns: 1fr;
   }
 
-  /* Título, foto, texto y botón, en ese orden. */
+  .gold-cover {
+    padding: 4px 0 0;
+  }
+
+  .gold-cover img {
+    aspect-ratio: 1.5;
+    object-position: 50% 50%;
+  }
+
   .gold-intro {
+    gap: 18px;
     padding-top: 32px;
   }
 
-  .gold-intro__copy {
-    display: contents;
-  }
-
-  .gold-intro h1 {
-    order: 1;
-  }
-
-  .gold-intro img {
-    order: 2;
-    height: auto;
-    aspect-ratio: 1;
-    margin-top: 32px;
-    padding-block: 20px;
-  }
-
-  .gold-intro__copy p {
-    order: 3;
-    margin: 32px 0;
-  }
-
   .gold-intro .gold-link {
-    order: 4;
+    margin-top: 28px;
   }
 
   .gold h3 {
