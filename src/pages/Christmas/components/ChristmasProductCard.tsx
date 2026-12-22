@@ -4,17 +4,15 @@ import { productWhatsappLink } from "../christmasContact";
 
 interface ChristmasProductCardProps {
   product: ChristmasProduct;
-  isFeatured: boolean;
-  isPriority: boolean;
 }
 
-function ChristmasProductCard({ product, isFeatured, isPriority }: ChristmasProductCardProps) {
+function ChristmasProductCard({ product }: ChristmasProductCardProps) {
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
-    <li className={`christmas-product${isFeatured ? " christmas-product--featured" : ""}`}>
+    <li>
       <a
-        className="christmas-product__link"
+        className="christmas-product"
         href={productWhatsappLink(product)}
         target="_blank"
         rel="noopener noreferrer"
@@ -22,25 +20,31 @@ function ChristmasProductCard({ product, isFeatured, isPriority }: ChristmasProd
       >
         <span className="christmas-product__media">
           {imageFailed ? (
-            <span className="christmas-product__missing" role="img" aria-label={product.alt}>
-              Foto no disponible.
+            <span className="christmas-product__missing">
+              Foto no disponible
             </span>
           ) : (
             <img
               src={product.image}
               alt={product.alt}
-              loading={isPriority ? "eager" : "lazy"}
+              width={800}
+              height={800}
+              loading="lazy"
               decoding="async"
               onError={() => setImageFailed(true)}
             />
           )}
         </span>
 
-        <span className="christmas-product__info">
-          <span className="christmas-product__name">{product.label}</span>
+        <span className="christmas-product__name">{product.label}</span>
+        <span className="christmas-product__detail">
+          {product.brand}
+          {product.brand && (
+            <span className="christmas-product__dot"> · </span>
+          )}
           <span className="christmas-product__code">Cód. {product.code}</span>
-          <span className="christmas-product__cta">Consultar</span>
         </span>
+        <span className="christmas-product__action">Consultar</span>
       </a>
     </li>
   );
