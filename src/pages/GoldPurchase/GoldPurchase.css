@@ -220,16 +220,10 @@
   padding-bottom: var(--air);
 }
 
-.gold-store img {
-  height: auto;
-  aspect-ratio: 2.5;
-}
-
 .gold-store__data {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px clamp(32px, 5vw, 72px);
-  margin-top: 48px;
 }
 
 .gold-store__data p {
@@ -306,15 +300,6 @@
   .gold-piece__name {
     margin-top: 12px;
     font-size: 21px;
-  }
-
-  .gold-store img {
-    aspect-ratio: 1.6;
-    object-position: 94% 50%;
-  }
-
-  .gold-store__data {
-    margin-top: 40px;
   }
 
   .gold-store__data p {

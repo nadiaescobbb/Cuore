@@ -466,8 +466,8 @@ export default function Relojeria() {
         aria-labelledby="repair-title"
       >
         <img
-          src="/optimized/banners/taller-reloj-960.webp"
-          srcSet="/optimized/banners/taller-reloj-960.webp 960w, /optimized/banners/destacados-relojeria.webp 1920w"
+          src="/optimized/banners/reloj-manos-960.webp"
+          srcSet="/optimized/banners/reloj-manos-960.webp 960w, /optimized/banners/reloj-manos-1600.webp 1600w"
           sizes="(max-width: 760px) 150vw, 860px"
           alt="Manos trabajando sobre un reloj de acero con una pinza"
           width={1920}
