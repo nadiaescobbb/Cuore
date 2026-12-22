@@ -22,6 +22,8 @@
   display: block;
   width: 100%;
   object-fit: cover;
+  /* Se ve mientras la foto termina de cargar. */
+  background: var(--color-surface);
 }
 
 .hm p {
@@ -156,7 +158,11 @@
   flex-direction: column;
 }
 
-.hm-hero__heading {
+.hm-hero__content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  align-items: end;
+  gap: 24px 48px;
   padding-top: 28px;
 }
 
@@ -165,33 +171,28 @@
   line-height: 1.04;
 }
 
+.hm .hm-hero__copy p {
+  margin-bottom: 20px;
+}
+
 .hm-hero__media {
   width: 100%;
   max-width: var(--container-editorial);
   margin-inline: auto;
-  padding: 20px var(--edge) 0;
+  padding: 28px var(--edge) 56px;
 }
 
-/* En notebooks la foto baja un poco para que los botones entren sin desplazarse. */
+/* La foto se adapta al alto de la pantalla: entra completa sin desplazarse. */
 .hm-hero__frame {
-  height: clamp(280px, calc(100svh - 356px), 320px);
+  height: clamp(320px, calc(100svh - 284px), 400px);
+  max-height: calc((100vw - 2 * var(--edge)) * 0.4);
   overflow: hidden;
   background: var(--color-surface);
 }
 
 .hm .hm-hero__image {
   height: 100%;
-  object-position: 50% 26%;
-}
-
-.hm-hero__content {
-  display: grid;
-  /* Botones junto al texto: a la derecha los taparía el de WhatsApp. */
-  grid-template-columns: minmax(0, 480px) auto;
-  justify-content: start;
-  align-items: center;
-  gap: 24px 64px;
-  padding-block: 24px 64px;
+  object-position: 50% 32%;
 }
 
 /* =========================================================
@@ -287,6 +288,7 @@
 }
 
 .hm .hm-christmas__categories img {
+  background: none;
   height: clamp(130px, 13vw, 190px);
   object-fit: contain;
 }
@@ -346,16 +348,18 @@
   display: grid;
   grid-template-columns: 1.45fr 1fr;
   align-items: center;
+  max-width: var(--container-editorial);
+  margin-inline: auto;
+  padding-inline: var(--edge);
 }
 
 .hm .hm-rings img {
-  height: clamp(320px, 48vw, 680px);
+  height: clamp(320px, 42vw, 600px);
   object-position: 50% 62%;
 }
 
 .hm-rings__copy {
-  max-width: 560px;
-  padding: 0 var(--edge) 0 clamp(32px, 6vw, 88px);
+  padding-left: clamp(32px, 6vw, 88px);
 }
 
 .hm .hm-rings p {
@@ -480,10 +484,6 @@
     max-height: 460px;
   }
 
-  .hm-hero__heading {
-    padding-top: 52px;
-  }
-
   .hm .hm-hero h1 {
     font-size: 39px;
     line-height: 1.02;
@@ -499,9 +499,12 @@
   }
 
   .hm-hero__content {
-    justify-content: stretch;
-    gap: 36px;
-    padding-block: 24px 60px;
+    gap: 24px;
+    padding-block: 52px 60px;
+  }
+
+  .hm .hm-hero__copy p {
+    margin-bottom: 36px;
   }
 
   /* Información */
