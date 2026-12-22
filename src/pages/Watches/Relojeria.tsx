@@ -327,11 +327,11 @@ export default function Relojeria() {
         <picture>
           <source
             media="(max-width: 760px)"
-            srcSet="/optimized/banners/relojeria-portada-celular.webp"
+            srcSet="/optimized/banners/relojeria-tres-celular.webp"
           />
           <img
-            src="/optimized/banners/relojeria-portada.webp"
-            alt="Tres relojes: G-Shock, Casio Edifice y Tissot"
+            src="/optimized/banners/relojeria-tres.webp"
+            alt="Tres relojes Casio: un G-Shock, un Edifice y un clásico con malla de cuero"
             fetchPriority="high"
             decoding="async"
           />
