@@ -1,5 +1,6 @@
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import "./Joyeria.css";
 
 type JewelryCategory =
@@ -20,6 +21,8 @@ interface JewelryProduct {
   alt: string;
   /** Punto focal del recorte, para que cada pieza quede legible en la grilla. */
   position: string;
+  /** Punto focal cuando la pieza ocupa el lugar ancho de la fila destacada. */
+  featuredPosition?: string;
   message: string;
 }
 
@@ -47,16 +50,17 @@ const products: JewelryProduct[] = [
     name: "Cadena Serafina",
     category: "collares",
     categoryLabel: "Plata 925",
-    image: "/optimized/products/joyeria-portada.webp",
+    image: "/optimized/products/cadena-serafina-catalogo.webp",
     alt: "Cadena Serafina de plata 925",
     position: "50% 54%",
+    featuredPosition: "50% 84%",
     message: "Hola Cuore, quiero consultar por la Cadena Serafina.",
   },
   {
     name: "Pulsera de eslabones",
     category: "pulseras",
     categoryLabel: "",
-    image: "/pulceras-portada.webp",
+    image: "/optimized/products/pulsera-eslabones-catalogo.webp",
     alt: "Pulsera de eslabones de plata",
     position: "50% 55%",
     message: "Hola Cuore, quiero consultar por la pulsera de eslabones.",
@@ -65,7 +69,7 @@ const products: JewelryProduct[] = [
     name: "Aros argolla clásicos",
     category: "aros",
     categoryLabel: "",
-    image: "/optimized/products/aros-portada.webp",
+    image: "/optimized/products/aros-argolla-catalogo.webp",
     alt: "Aros argolla clásicos",
     position: "50% 50%",
     message: "Hola Cuore, quiero consultar por los aros argolla clásicos.",
@@ -74,7 +78,7 @@ const products: JewelryProduct[] = [
     name: "Medalla San Benito",
     category: "collares",
     categoryLabel: "Plata 925",
-    image: "/medalla-san-benito.jpg",
+    image: "/optimized/products/medalla-san-benito-catalogo.webp",
     alt: "Medalla San Benito de plata 925",
     position: "50% 45%",
     message: "Hola Cuore, quiero consultar por la Medalla San Benito.",
@@ -83,7 +87,7 @@ const products: JewelryProduct[] = [
     name: "Gargantilla",
     category: "collares",
     categoryLabel: "Plata 925",
-    image: "/optimized/products/gargantilla-plata925.webp",
+    image: "/optimized/products/gargantilla-catalogo.webp",
     alt: "Gargantilla de plata 925",
     position: "50% 42%",
     message: "Hola Cuore, quiero consultar por la gargantilla.",
@@ -92,7 +96,7 @@ const products: JewelryProduct[] = [
     name: "Anillo sello",
     category: "anillos",
     categoryLabel: "Plata con aplique en oro",
-    image: "/anillo-plataconoro.webp",
+    image: "/optimized/products/anillo-sello-catalogo.webp",
     alt: "Anillo sello de plata con aplique en oro",
     position: "50% 50%",
     message: "Hola Cuore, quiero consultar por el anillo sello.",
@@ -101,7 +105,7 @@ const products: JewelryProduct[] = [
     name: "Anillo Eterna",
     category: "anillos",
     categoryLabel: "Plata 925 con circonios",
-    image: "/optimized/products/AnilloEterna-Plata925yCirconios.webp",
+    image: "/optimized/products/anillo-eterna-portada.webp",
     alt: "Anillo Eterna de plata 925 con circonios",
     position: "50% 42%",
     message: "Hola Cuore, quiero consultar por el Anillo Eterna.",
@@ -110,7 +114,7 @@ const products: JewelryProduct[] = [
     name: "Anillo Alis",
     category: "anillos",
     categoryLabel: "Oro 18 kt",
-    image: "/anillo-oro18k.webp",
+    image: "/optimized/products/anillo-alis-catalogo.webp",
     alt: "Anillo Alis de oro 18 kt",
     position: "50% 50%",
     message: "Hola Cuore, quiero consultar por el Anillo Alis.",
@@ -119,76 +123,160 @@ const products: JewelryProduct[] = [
     name: "Anillo de promesa",
     category: "anillos",
     categoryLabel: "Plata 925",
-    image: "/anillodepromesa-plata925.webp",
+    image: "/optimized/products/anillo-promesa-portada.webp",
     alt: "Anillo de promesa de plata 925",
     position: "50% 50%",
     message: "Hola Cuore, quiero consultar por el anillo de promesa.",
   },
 ];
 
+const FEATURED_COUNT = 3;
+
+function ProductCard({
+  product,
+  featured = false,
+}: {
+  product: JewelryProduct;
+  featured?: boolean;
+}) {
+  return (
+    <a
+      href={whatsappLink(product.message)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="jewelry-product"
+      aria-label={`Consultar por ${product.name} en WhatsApp`}
+    >
+      <img
+        src={product.image}
+        alt={product.alt}
+        loading={featured ? "eager" : "lazy"}
+        decoding="async"
+        style={{
+          objectPosition:
+            (featured && product.featuredPosition) || product.position,
+        }}
+      />
+      <span className="jewelry-product__name">{product.name}</span>
+      {product.categoryLabel && (
+        <span className="jewelry-product__metal">{product.categoryLabel}</span>
+      )}
+      <span className="jewelry-product__action">Consultar</span>
+    </a>
+  );
+}
+
+/** Columnas según cuántas piezas tenga la categoría, para no dejar huecos. */
+function gridClass(count: number) {
+  if (count === 1) return "jewelry-grid jewelry-grid--single";
+  if (count === 4) return "jewelry-grid jewelry-grid--four";
+  return "jewelry-grid";
+}
+
 function Joyeria() {
-  const [activeFilter, setActiveFilter] =
-    useState<JewelryCategory>("todas");
+  const [activeFilter, setActiveFilter] = useState<JewelryCategory>("todas");
 
-  const alliancesRef = useRef<HTMLElement>(null);
-
-  const isAlliancesFilter = activeFilter === "alianzas";
-
-  // Al elegir Alianzas la grilla se retira y el bloque pasa a ser el
-  // contenido: lo llevamos a la vista en lugar de dejar el hueco.
-  useEffect(() => {
-    if (!isAlliancesFilter) return;
-
-    alliancesRef.current?.scrollIntoView({ block: "start" });
-  }, [isAlliancesFilter]);
-
-  const visibleProducts =
-    activeFilter === "todas" || isAlliancesFilter
-      ? products
-      : products.filter((product) => product.category === activeFilter);
+  const showsAll = activeFilter === "todas";
+  const showsOnlyAlliances = activeFilter === "alianzas";
+  const filteredProducts = products.filter(
+    (product) => product.category === activeFilter,
+  );
 
   return (
     <main className="jewelry-page">
-      <section className="jewelry-intro" aria-labelledby="jewelry-title">
-        <div className="jewelry-container">
-          <h1 id="jewelry-title">Joyería</h1>
+      {/* APERTURA */}
+      <section
+        className="jewelry-container jewelry-intro"
+        aria-labelledby="jewelry-title"
+      >
+        <h1 id="jewelry-title">Joyería</h1>
 
-          <p>
-            Anillos, collares, pulseras, aros y alianzas en oro 18 kt, plata
-            925 y plata con oro. Escribinos por WhatsApp para consultar
-            disponibilidad y medidas.
-          </p>
+        <p>
+          Anillos, collares, pulseras, aros y alianzas en oro 18&nbsp;kt, plata
+          925 y plata con oro. Tocá la pieza que te guste: por WhatsApp te
+          pasamos precio, cuotas y medidas.
+        </p>
+      </section>
+
+      {/* PIEZAS */}
+      <section className="jewelry-container" aria-label="Piezas de joyería">
+        <div
+          className="jewelry-filters"
+          role="group"
+          aria-label="Filtrar por categoría de joyería"
+        >
+          {filters.map((filter) => {
+            const isActive = activeFilter === filter.value;
+
+            return (
+              <button
+                key={filter.value}
+                type="button"
+                className={`jewelry-filter ${
+                  isActive ? "jewelry-filter--active" : ""
+                }`}
+                aria-pressed={isActive}
+                onClick={() => setActiveFilter(filter.value)}
+              >
+                {filter.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div aria-live="polite">
+          {showsAll && (
+            <>
+              <div className="jewelry-grid jewelry-grid--featured">
+                {products.slice(0, FEATURED_COUNT).map((product) => (
+                  <ProductCard key={product.name} product={product} featured />
+                ))}
+              </div>
+
+              <div className="jewelry-grid">
+                {products.slice(FEATURED_COUNT).map((product) => (
+                  <ProductCard key={product.name} product={product} />
+                ))}
+              </div>
+            </>
+          )}
+
+          {filteredProducts.length > 0 && (
+            <div className={gridClass(filteredProducts.length)}>
+              {filteredProducts.map((product) => (
+                <ProductCard key={product.name} product={product} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
-      <section
-        className="jewelry-alliances"
-        id="alianzas"
-        ref={alliancesRef}
-        aria-labelledby="alliances-title"
-      >
-        <div className="jewelry-container jewelry-alliances__grid">
-          <a
-            className="jewelry-alliances__media"
-            href={whatsappLink(ALLIANCE_MESSAGE)}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Consultar por alianzas"
-          >
-            <img
-              src="/optimized/products/alianzas-portada.webp"
-              alt="Alianza de oro"
-              fetchPriority="high"
-              decoding="async"
-            />
-          </a>
+      {/* ALIANZAS */}
+      {(showsAll || showsOnlyAlliances) && (
+        <section
+          className={`jewelry-container jewelry-alliances ${
+            showsOnlyAlliances ? "jewelry-alliances--only" : ""
+          }`}
+          id="alianzas"
+          aria-labelledby="alliances-title"
+        >
+          <img
+            src="/optimized/products/alianzas-portada-960.webp"
+            srcSet="/optimized/products/alianzas-portada-960.webp 960w, /optimized/products/alianzas-portada.webp 1536w"
+            sizes="(max-width: 760px) 150vw, 860px"
+            alt="Par de alianzas en un estuche de Cuore"
+            width={1536}
+            height={1024}
+            loading="lazy"
+            decoding="async"
+          />
 
-          <div className="jewelry-alliances__content">
-            <h2 id="alliances-title">Alianzas</h2>
+          <div className="jewelry-alliances__copy">
+            <h2 id="alliances-title">Alianzas hechas en nuestro taller</h2>
 
             <p>
-              Las fabricamos en nuestro taller de Río Grande, en plata 925,
-              plata con oro y oro 18 kt.
+              Las fabricamos en Río Grande, en plata 925, plata con oro u oro
+              18&nbsp;kt, con más de 40 años en el oficio.
             </p>
 
             <a
@@ -200,109 +288,35 @@ function Joyeria() {
               Consultar por alianzas
             </a>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="jewelry-catalog" aria-label="Piezas de joyería">
-        <div className="jewelry-container">
-          <div
-            className="jewelry-filters"
-            role="group"
-            aria-label="Filtrar por categoría de joyería"
-          >
-            {filters.map((filter) => {
-              const isActive = activeFilter === filter.value;
+      {/* CIERRE */}
+      <section
+        className="jewelry-container jewelry-close"
+        aria-labelledby="close-title"
+      >
+        <h2 id="close-title">¿Buscás otra pieza?</h2>
 
-              return (
-                <button
-                  key={filter.value}
-                  type="button"
-                  className={`jewelry-filter ${
-                    isActive ? "jewelry-filter--active" : ""
-                  }`}
-                  aria-pressed={isActive}
-                  onClick={() => setActiveFilter(filter.value)}
-                >
-                  {filter.label}
-                </button>
-              );
-            })}
-          </div>
+        <div>
+          <p>
+            Contanos qué tenés en mente y te ayudamos a elegir. Hacemos envíos
+            en Tierra del Fuego y tenés 3 y 6 cuotas sin interés.
+          </p>
 
-          {!isAlliancesFilter &&
-            (visibleProducts.length > 0 ? (
-              <div className="jewelry-grid" aria-live="polite">
-                {visibleProducts.map((product) => (
-                  <a
-                    key={product.name}
-                    href={whatsappLink(product.message)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="jewelry-product"
-                    aria-label={`Consultar por ${product.name} en WhatsApp`}
-                  >
-                    <span className="jewelry-product__image">
-                      <img
-                        src={product.image}
-                        alt={product.alt}
-                        loading="lazy"
-                        decoding="async"
-                        style={{ objectPosition: product.position }}
-                      />
-                    </span>
-
-                    <span className="jewelry-product__info">
-                      <span className="jewelry-product__name">
-                        {product.name}
-                      </span>
-                      {product.categoryLabel && (
-                        <span className="jewelry-product__metal">
-                          {product.categoryLabel}
-                        </span>
-                      )}
-                    </span>
-                  </a>
-                ))}
-              </div>
-            ) : (
-              <div className="jewelry-empty">
-                <p>No hay piezas en esta categoría.</p>
-
-                <button
-                  type="button"
-                  className="jewelry-empty__reset"
-                  aria-label="Ver todas las piezas"
-                  onClick={() => setActiveFilter("todas")}
-                >
-                  Ver todas
-                </button>
-              </div>
-            ))}
-        </div>
-      </section>
-
-      <section className="jewelry-close" aria-labelledby="workshop-title">
-        <div className="jewelry-container jewelry-close__grid">
-          <div className="jewelry-close__text">
-            <h2 id="workshop-title">Nuestro taller</h2>
-
-            <p>
-              Fabricamos alianzas y reparamos joyas y relojes.
-            </p>
-          </div>
-
-          <div className="jewelry-close__aside">
-            <p className="jewelry-fact">Envíos en Tierra del Fuego</p>
-            <p className="jewelry-fact">3 y 6 cuotas sin interés</p>
-
+          <div className="jewelry-close__actions">
             <a
-              className="jewelry-button"
+              className="jewelry-button jewelry-button--ghost"
               href={whatsappLink(GENERAL_MESSAGE)}
               target="_blank"
               rel="noopener noreferrer"
             >
               Consultar por WhatsApp
             </a>
+
+            <Link className="jewelry-link" to="/taller">
+              Reparar una joya
+            </Link>
           </div>
         </div>
       </section>
