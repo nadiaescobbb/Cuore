@@ -42,9 +42,9 @@ const jewelryProducts = [
   {
     name: "Anillo de promesa",
     detail: "Plata 925",
-    image: "/anillodepromesa-plata925.webp",
-    width: 1344,
-    height: 1728,
+    image: "/optimized/products/anillo-promesa-portada.webp",
+    width: 672,
+    height: 864,
     position: "62% 54%",
     alt: "Anillo de promesa de plata 925",
     message: "Hola Cuore, quiero consultar por el Anillo de promesa de plata 925.",
@@ -52,9 +52,9 @@ const jewelryProducts = [
   {
     name: "Anillo Eterna",
     detail: "Plata 925 con circonios",
-    image: "/optimized/products/AnilloEterna-Plata925yCirconios.webp",
-    width: 800,
-    height: 1060,
+    image: "/optimized/products/anillo-eterna-portada.webp",
+    width: 640,
+    height: 848,
     position: "50% 42%",
     alt: "Anillo Eterna de plata 925 con circonios",
     message: "Hola Cuore, quiero consultar por el Anillo Eterna.",
@@ -91,12 +91,28 @@ function Home() {
     <main className="hm">
       {/* HERO */}
       <section className="hm-hero" aria-labelledby="hm-title">
-        <div className="hm-wrap hm-hero__heading">
+        <div className="hm-wrap hm-hero__content">
           <h1 id="hm-title">
             Más de 40 años en Río&nbsp;Grande.
             <br />
             Joyería y relojería.
           </h1>
+
+          <div className="hm-hero__copy">
+            <p>
+              Joyas, relojes y taller propio, donde fabricamos alianzas y hacemos
+              reparaciones.
+            </p>
+
+            <div className="hm-actions hm-actions--pair">
+              <Link to="/joyeria" className="hm-btn">
+                Ver joyería
+              </Link>
+              <Link to="/relojeria" className="hm-btn hm-btn--ghost">
+                Ver relojería
+              </Link>
+            </div>
+          </div>
         </div>
 
         <div className="hm-hero__media">
@@ -111,22 +127,6 @@ function Home() {
               height={960}
               fetchPriority="high"
             />
-          </div>
-        </div>
-
-        <div className="hm-wrap hm-hero__content">
-          <p>
-            Joyas, relojes y taller propio, donde fabricamos alianzas y hacemos
-            reparaciones.
-          </p>
-
-          <div className="hm-actions hm-actions--pair">
-            <Link to="/joyeria" className="hm-btn">
-              Ver joyería
-            </Link>
-            <Link to="/relojeria" className="hm-btn hm-btn--ghost">
-              Ver relojería
-            </Link>
           </div>
         </div>
       </section>
@@ -187,7 +187,7 @@ function Home() {
 
             <img
               className="hm-christmas__image"
-              src="/portada-navidad.webp"
+              src="/portada-navidad-liviana.webp"
               alt="Papá Noel saludando frente a la vidriera de Cuore, con arbolitos y luces"
               width={916}
               height={1563}
@@ -204,6 +204,8 @@ function Home() {
               >
                 <img
                   src={category.thumbnail}
+                  srcSet={`${category.thumbnail.replace("/navidad-cuore/", "/navidad-cuore/thumbs/")} 320w, ${category.thumbnail} 800w`}
+                  sizes="190px"
                   alt=""
                   width={800}
                   height={800}
@@ -295,7 +297,9 @@ function Home() {
       {/* ALIANZAS */}
       <section className="hm-rings" aria-labelledby="hm-alianzas">
         <img
-          src="/optimized/products/alianzas-portada.webp"
+          src="/optimized/products/alianzas-portada-960.webp"
+          srcSet="/optimized/products/alianzas-portada-960.webp 960w, /optimized/products/alianzas-portada.webp 1536w"
+          sizes="(max-width: 760px) 150vw, 860px"
           alt="Par de alianzas en un estuche de Cuore"
           width={1536}
           height={1024}
@@ -377,11 +381,10 @@ function Home() {
 
           <Link to="/taller">
             <img
-              src="/optimized/banners/destacados-relojeria.webp"
+              src="/optimized/products/reparacion-portada.webp"
               alt="Manos reparando un reloj"
-              width={1920}
-              height={1280}
-              style={{ objectPosition: "64% 50%" }}
+              width={660}
+              height={880}
               loading="lazy"
               decoding="async"
             />
