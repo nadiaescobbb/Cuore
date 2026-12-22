@@ -460,7 +460,7 @@ export default function Relojeria() {
         </section>
       )}
 
-      {/* REPARACIÓN */}
+      {/* PILAS, MALLAS Y CRISTALES */}
       <section
         className="rj-container rj-repair"
         aria-labelledby="repair-title"
@@ -469,7 +469,7 @@ export default function Relojeria() {
           src="/optimized/banners/taller-reloj-960.webp"
           srcSet="/optimized/banners/taller-reloj-960.webp 960w, /optimized/banners/destacados-relojeria.webp 1920w"
           sizes="(max-width: 760px) 150vw, 860px"
-          alt="Reparación de un reloj de acero con una pinza de precisión"
+          alt="Manos trabajando sobre un reloj de acero con una pinza"
           width={1920}
           height={1280}
           loading="lazy"
@@ -477,22 +477,22 @@ export default function Relojeria() {
         />
 
         <div className="rj-repair__copy">
-          <h2 id="repair-title">Reparamos relojes en nuestro taller</h2>
+          <h2 id="repair-title">Cambiamos pilas, mallas y cristales</h2>
 
           <p>
-            Contanos por WhatsApp qué le pasa al tuyo, o traelo al local en Río
-            Grande.
+            Lo hacemos en el local, en Río&nbsp;Grande. No reparamos la maquinaria
+            del reloj.
           </p>
 
           <a
             className="rj-btn"
             href={createWhatsAppUrl(
-              "Hola Cuore, quiero consultar por una reparación de reloj.",
+              "Hola Cuore, quiero consultar por un cambio de pila, malla o cristal para mi reloj.",
             )}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Consultar por una reparación
+            Consultar por WhatsApp
           </a>
         </div>
       </section>

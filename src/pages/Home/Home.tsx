@@ -126,8 +126,8 @@ function Home() {
 
           <div className="hm-hero__copy">
             <p>
-              Joyas, relojes y taller propio, donde fabricamos alianzas y hacemos
-              reparaciones.
+              Joyas, relojes y taller propio, donde fabricamos alianzas y
+              arreglamos joyas.
             </p>
 
             <div className="hm-actions hm-actions--pair" ref={heroActions}>
@@ -407,15 +407,15 @@ function Home() {
 
           <Link to="/taller">
             <img
-              src="/optimized/products/reparacion-portada.webp"
-              alt="Manos reparando un reloj"
-              width={660}
-              height={880}
+              src="/optimized/products/cadena-serafina-catalogo.webp"
+              alt="Cadena con dije, puesta en el cuello"
+              width={800}
+              height={1048}
               loading="lazy"
               decoding="async"
             />
-            <span className="hm-name">Reparar una pieza</span>
-            <span className="hm-detail">Joyas y relojes</span>
+            <span className="hm-name">Arreglar una joya</span>
+            <span className="hm-detail">Taller y orfebre propios</span>
           </Link>
         </div>
       </section>
