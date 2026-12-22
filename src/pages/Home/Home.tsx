@@ -323,12 +323,12 @@ function Home() {
       {/* ALIANZAS */}
       <section className="hm-rings" aria-labelledby="hm-alianzas">
         <img
-          src="/optimized/products/alianzas-portada-960.webp"
-          srcSet="/optimized/products/alianzas-portada-960.webp 960w, /optimized/products/alianzas-portada.webp 1536w"
+          src="/optimized/products/alianzas-estuche-960.webp"
+          srcSet="/optimized/products/alianzas-estuche-960.webp 960w, /optimized/products/alianzas-estuche.webp 1920w"
           sizes="(max-width: 760px) 150vw, 860px"
           alt="Par de alianzas en un estuche de Cuore"
-          width={1536}
-          height={1024}
+          width={1920}
+          height={1280}
           loading="lazy"
           decoding="async"
         />
