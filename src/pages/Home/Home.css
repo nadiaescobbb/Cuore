@@ -352,7 +352,7 @@
 
 .hm .hm-rings img {
   height: clamp(320px, 42vw, 600px);
-  object-position: 50% 62%;
+  object-position: 50% 50%;
 }
 
 .hm-rings__copy {
@@ -619,7 +619,7 @@
     height: auto;
     aspect-ratio: 1;
     margin-top: 40px;
-    object-position: 50% 70%;
+    object-position: 50% 50%;
   }
 
   .hm .hm-rings p {
