@@ -120,7 +120,7 @@
 /* Baja a propósito: el título y los filtros entran en la primera pantalla. */
 .rj-cover img {
   aspect-ratio: 3.5;
-  object-position: 50% 78%;
+  object-position: 50% 60%;
 }
 
 .rj-intro {
