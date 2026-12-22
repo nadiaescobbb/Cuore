@@ -1,176 +1,350 @@
-/* Compramos oro — Cuore
-   Mismo sistema editorial que el resto del sitio: blanco, gris de
-   superficie y carbón. El rojo queda para la acción principal.
-   Sin flechas y sin líneas: todo se separa con espacio. */
+/* =========================================================
+   COMPRAMOS ORO — CUORE
+   Mismo sistema que las otras páginas: un margen
+   lateral (--edge) y un espacio entre secciones (--air). El
+   rojo queda para las acciones.
+========================================================= */
 
 .gold {
+  --edge: clamp(24px, 3.75vw, 48px);
+  --air: clamp(112px, 10.6vw, 152px);
+
   width: 100%;
-  min-height: 65vh;
   overflow: clip;
   background: var(--color-white);
   color: var(--color-text);
-  font-family: var(--font-body);
+}
+
+.gold * {
+  min-width: 0;
+}
+
+.gold img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  /* Se ve mientras la foto termina de cargar. */
+  background: var(--color-surface);
+}
+
+.gold p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.gold h1,
+.gold h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.gold h1 {
+  font-size: clamp(38px, 4.4vw, 60px);
+  line-height: 1.04;
+}
+
+.gold h2 {
+  font-size: clamp(32px, 3.1vw, 42px);
+  line-height: 1.1;
+}
+
+.gold h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
 .gold-container {
   width: 100%;
   max-width: var(--container-editorial);
   margin-inline: auto;
-  padding: 72px 48px 96px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  column-gap: 80px;
-  align-items: start;
+  padding-inline: var(--edge);
 }
 
-/* Apertura */
+/* =========================================================
+   ACCIONES
+========================================================= */
 
-.gold-intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 20px;
-  max-width: 680px;
-}
-
-.gold-title {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: clamp(44px, 4.6vw, 64px);
-  font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-}
-
-.gold-description {
-  max-width: 560px;
-  margin: 0;
-  color: var(--color-muted);
-  font-size: 16px;
-  line-height: 1.62;
-}
-
-.gold-link {
+.gold .gold-link {
   display: inline-flex;
-  margin-top: 8px;
+  min-height: 51px;
+  padding: 0 26px;
   background: var(--color-brand);
   color: var(--color-white);
-  text-align: center;
-  transition: background 180ms ease;
+  font-size: 15px;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
 }
 
-.gold-link:hover {
+.gold .gold-link:hover {
   background: var(--color-brand-hover);
 }
 
-/* Contacto */
-
-.gold-contact {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding-top: 10px;
-}
-
-.gold-contact__item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.gold-contact__label {
-  color: var(--color-muted);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.gold-contact__item p,
-.gold-contact__item a {
-  margin: 0;
+.gold .gold-link--ghost {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-text);
   color: var(--color-text);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.55;
-  text-decoration: none;
 }
 
-.gold-contact__item a:hover {
+.gold .gold-link--ghost:hover {
+  background: var(--color-text);
+  color: var(--color-white);
+}
+
+.gold-text-link {
+  padding: 12px 0;
+  font-size: 15px;
+  font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
 }
 
-/* Foco */
-
-.gold-link:focus-visible,
-.gold-contact__item a:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 4px;
+.gold-text-link:hover {
+  color: var(--color-brand);
 }
 
-/* Tableta */
+/* =========================================================
+   APERTURA
+========================================================= */
 
-@media (max-width: 1024px) {
-  .gold-container {
-    padding-inline: 40px;
-    grid-template-columns: minmax(0, 1fr) 280px;
-    column-gap: 56px;
-  }
+.gold-intro {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  align-items: center;
+  padding-top: 8px;
 }
 
-@media (max-width: 900px) {
-  .gold-container {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 48px;
-    padding: 56px 40px 72px;
-  }
-
-  .gold-contact {
-    padding-top: 0;
-    gap: 20px;
-  }
+.gold-intro img {
+  height: clamp(320px, 36vw, 560px);
+  padding-block: 28px;
+  object-fit: contain;
 }
 
-/* Celular */
+.gold-intro__copy {
+  padding-left: clamp(32px, 6vw, 88px);
+}
 
-@media (max-width: 767px) {
-  .gold-container {
-    padding: 40px 20px 64px;
+.gold-intro__copy p {
+  margin: 20px 0 32px;
+}
+
+/* =========================================================
+   PIEZAS
+========================================================= */
+
+.gold-section {
+  margin-top: var(--air);
+}
+
+.gold-pieces__head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 16px clamp(32px, 5vw, 72px);
+}
+
+.gold-pieces {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 40px 20px;
+  margin-top: 40px;
+}
+
+.gold-piece img {
+  aspect-ratio: 4 / 5;
+}
+
+.gold-piece__name {
+  display: block;
+  margin-top: 16px;
+  font-family: var(--font-heading);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.gold-piece:hover .gold-piece__name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+/* =========================================================
+   CÓMO ES LA VENTA Y PREGUNTAS
+========================================================= */
+
+.gold-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 24px;
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gold-questions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px clamp(32px, 5vw, 72px);
+}
+
+.gold-questions__list {
+  display: grid;
+  gap: 36px;
+}
+
+.gold-steps p,
+.gold-questions__list p {
+  max-width: 520px;
+  margin-top: 8px;
+  color: var(--color-muted);
+}
+
+/* =========================================================
+   LOCAL
+========================================================= */
+
+.gold-store {
+  padding-bottom: var(--air);
+}
+
+.gold-store img {
+  height: auto;
+  aspect-ratio: 2.5;
+}
+
+.gold-store__data {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px clamp(32px, 5vw, 72px);
+  margin-top: 48px;
+}
+
+.gold-store__data p {
+  margin-bottom: 28px;
+}
+
+.gold .gold-store__address {
+  margin-bottom: 6px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.gold-store__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+/* =========================================================
+   CELULAR
+========================================================= */
+
+@media (max-width: 760px) {
+  .gold p {
+    line-height: 1.65;
   }
 
+  .gold-intro,
+  .gold-pieces__head,
+  .gold-steps,
+  .gold-questions,
+  .gold-store__data {
+    grid-template-columns: 1fr;
+  }
+
+  /* Título, foto, texto y botón, en ese orden. */
   .gold-intro {
-    gap: 16px;
+    padding-top: 32px;
   }
 
-  .gold-title {
-    font-size: clamp(38px, 10vw, 44px);
-    line-height: 1.05;
+  .gold-intro__copy {
+    display: contents;
   }
 
-  .gold-description {
-    max-width: 340px;
-    font-size: 15px;
-    line-height: 1.6;
+  .gold-intro h1 {
+    order: 1;
   }
 
-  .gold-link {
-    display: flex;
-    width: 100%;
-    margin-top: 4px;
+  .gold-intro img {
+    order: 2;
+    height: auto;
+    aspect-ratio: 1;
+    margin-top: 32px;
+    padding-block: 20px;
   }
 
-  .gold-contact {
-    gap: 20px;
+  .gold-intro__copy p {
+    order: 3;
+    margin: 32px 0;
   }
 
-  .gold-contact__item p,
-  .gold-contact__item a {
-    font-size: 15px;
+  .gold-intro .gold-link {
+    order: 4;
+  }
+
+  .gold h3 {
+    font-size: 24px;
+  }
+
+  .gold-pieces {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 16px;
+    margin-top: 32px;
+  }
+
+  /* Son cinco: la primera va a lo ancho y las otras, de a dos. */
+  .gold-piece:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .gold-piece:first-child img {
+    aspect-ratio: 1.2;
+  }
+
+  .gold-piece__name {
+    margin-top: 12px;
+    font-size: 21px;
+  }
+
+  .gold-store img {
+    aspect-ratio: 1.6;
+    object-position: 94% 50%;
+  }
+
+  .gold-store__data {
+    margin-top: 40px;
+  }
+
+  .gold-store__data p {
+    margin-bottom: 32px;
+  }
+
+  .gold .gold-store__address {
+    margin-bottom: 12px;
+  }
+
+  .gold-store__actions {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gold-link {
+  .gold .gold-link {
     transition: none;
   }
 }
