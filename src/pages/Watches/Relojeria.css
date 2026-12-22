@@ -1,561 +1,481 @@
-/* Relojería — Cuore
-   Mismo sistema editorial que Home, Navidad y Joyería: blanco, gris de
-   superficie y carbón. El rojo queda reservado a la acción principal. */
+/* =========================================================
+   RELOJERÍA — CUORE
+   Mismo sistema que la home y Joyería: un margen lateral
+   (--edge) y un espacio entre secciones (--air). El rojo
+   queda para las acciones.
+========================================================= */
 
 .watch-page {
+  --edge: clamp(24px, 3.75vw, 48px);
+  --air: clamp(112px, 10.6vw, 152px);
+
   width: 100%;
   overflow: clip;
   background: var(--color-white);
   color: var(--color-text);
 }
 
+.watch-page * {
+  min-width: 0;
+}
+
+.watch-page img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  /* Se ve mientras la foto termina de cargar. */
+  background: var(--color-surface);
+}
+
+.watch-page p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
 .rj-container {
   width: 100%;
   max-width: var(--container-editorial);
   margin-inline: auto;
-  padding-inline: 48px;
+  padding-inline: var(--edge);
 }
 
-/* Tipografía */
+/* =========================================================
+   TIPOGRAFÍA
+========================================================= */
 
-.rj-h1 {
+.watch-page h1,
+.watch-page h2 {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(40px, 3.9vw, 56px);
   font-weight: 600;
-  line-height: 1.04;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
-.rj-h2 {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: clamp(28px, 2.6vw, 36px);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+.watch-page h1 {
+  font-size: clamp(39px, 4.4vw, 56px);
+  line-height: 1.04;
 }
 
-.rj-p {
-  margin: 0;
-  color: var(--color-muted);
-  font-size: 16px;
-  line-height: 1.62;
+.watch-page h2 {
+  font-size: clamp(32px, 3.1vw, 42px);
+  line-height: 1.1;
 }
 
-/* Acción principal */
+.watch-page .rj-repair h2 {
+  font-size: clamp(38px, 4.4vw, 60px);
+  line-height: 1.04;
+}
 
-.rj-btn {
+.watch-page .rj-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* =========================================================
+   BOTONES
+========================================================= */
+
+.watch-page .rj-btn {
   display: inline-flex;
+  padding: 15px 26px;
   background: var(--color-brand);
   color: var(--color-white);
+  font-size: 15px;
+  line-height: 1.4;
   text-align: center;
-  transition: background 180ms ease;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
 }
 
-.rj-btn:hover {
+.watch-page .rj-btn:hover {
   background: var(--color-brand-hover);
 }
 
-/* Apertura */
-
-.rj-intro {
-  padding-top: 40px;
-  padding-bottom: 24px;
-}
-
-.rj-intro__text {
-  max-width: 660px;
-  margin-top: 18px;
-}
-
-/* Franja de uso: sólo escritorio */
-
-.rj-band figure {
-  margin: 0;
-  height: 280px;
-  overflow: hidden;
-  background: var(--color-surface);
-}
-
-.rj-band img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 58% 72%;
-}
-
-/* Selector de marca */
-
-.rj-brandbar {
-  padding-top: 24px;
-}
-
-.rj-select-wrap {
-  position: relative;
-  display: inline-block;
-}
-
-.rj-select {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 48px;
-  padding: 0 16px;
-  border: 1px solid var(--color-border);
-  background: var(--color-white);
-  color: var(--color-text);
-  font-family: var(--font-body);
-  font-size: 14px;
-  cursor: pointer;
-  transition: border-color 150ms ease;
-}
-
-.rj-select:hover {
-  border-color: var(--color-text);
-}
-
-.rj-select__group {
-  display: flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.rj-select__label {
-  color: var(--color-muted);
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.rj-select__value {
-  font-weight: 600;
-}
-
-.rj-select__icon {
-  color: var(--color-muted);
-  font-size: 16px;
-  line-height: 1;
-}
-
-.rj-select:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 4px;
-}
-
-.rj-panel {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  z-index: 30;
-  width: 320px;
-  max-height: 320px;
-  margin: 0;
-  padding: 0;
-  overflow-y: auto;
-  list-style: none;
-  border: 1px solid var(--color-border);
-  background: var(--color-white);
-}
-
-.rj-panel__option {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 0;
+.watch-page .rj-btn--ghost {
   background: transparent;
   color: var(--color-text);
+  box-shadow: inset 0 0 0 1px var(--color-text);
+}
+
+.watch-page .rj-btn--ghost:hover {
+  background: var(--color-text);
+  color: var(--color-white);
+}
+
+/* =========================================================
+   PORTADA, APERTURA Y FILTROS
+========================================================= */
+
+.rj-cover {
+  padding-top: 8px;
+}
+
+/* Baja a propósito: el título y los filtros entran en la primera pantalla. */
+.rj-cover img {
+  aspect-ratio: 3.5;
+  object-position: 50% 78%;
+}
+
+.rj-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  align-items: end;
+  gap: 20px 48px;
+  padding-top: 36px;
+}
+
+.rj-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 36px;
+  margin-top: 28px;
+  /* Alto del encabezado fijo más un respiro. */
+  scroll-margin-top: 112px;
+}
+
+.rj-filter {
+  min-height: 44px;
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-muted);
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
-  text-align: left;
+  line-height: 1.4;
   cursor: pointer;
-  transition: background 150ms ease;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease;
 }
 
-.rj-panel__option:hover {
-  background: var(--color-surface);
+.rj-filter:hover {
+  color: var(--color-text);
 }
 
-.rj-panel__option.is-selected {
-  background: var(--color-surface);
+.rj-filter--active {
+  border-bottom-color: var(--color-text);
+  color: var(--color-text);
   font-weight: 600;
 }
 
-.rj-panel__option:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: -2px;
+/* =========================================================
+   RELOJES
+========================================================= */
+
+.rj-line {
+  margin-top: clamp(72px, 7vw, 104px);
 }
 
-/* Grupos por línea */
-
-.rj-group {
-  padding-top: 56px;
+.rj-filters + .rj-line {
+  margin-top: 48px;
 }
 
-.rj-group__head {
+.rj-line__head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 24px;
-  padding-bottom: 16px;
-  margin-bottom: 24px;
 }
 
-.rj-group__count {
-  display: none;
+.rj-line__more,
+.rj-link {
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
 }
 
-.rj-group__more {
-  display: inline-flex;
-  align-items: center;
+.rj-line__more {
   min-height: 44px;
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--color-text);
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
 }
 
-.rj-group__more:hover {
+.rj-link {
+  padding-block: 12px;
+}
+
+.rj-line__more:hover,
+.rj-link:hover {
+  color: var(--color-brand);
+}
+
+.rj-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 56px 24px;
+  margin-top: 24px;
+}
+
+.rj-grid img {
+  height: auto;
+  aspect-ratio: 4 / 5;
+}
+
+.rj-card__model {
+  display: block;
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.rj-card__detail {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.rj-card__action {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--color-brand);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.rj-card:hover .rj-card__action {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
-.rj-group__more:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 4px;
-}
+/* =========================================================
+   OTRAS MARCAS
+========================================================= */
 
-.rj-group__more--mobile {
-  display: none;
-}
-
-/* Grilla de relojes */
-
-.rj-grid {
+.rj-brands {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 32px 28px;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px clamp(32px, 5vw, 72px);
+  margin-top: var(--air);
 }
 
-.rj-card {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 12px;
-  color: var(--color-text);
-  text-decoration: none;
+/* Con el filtro Otras marcas ocupa el lugar de la grilla. */
+.rj-brands--only {
+  margin-top: 48px;
 }
 
-.rj-card__media {
-  display: block;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  background: var(--color-white);
+.watch-page .rj-brands p {
+  max-width: 400px;
+  margin-top: 20px;
 }
 
-.rj-card__media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
+.rj-brands ul {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.rj-card__info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.rj-card__code {
-  font-size: 15px;
+.rj-brands li a {
+  display: inline-block;
+  padding-block: 9px;
+  font-family: var(--font-heading);
+  font-size: 22px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.2;
 }
 
-.rj-card:hover .rj-card__code {
+.rj-brands li a:hover {
+  color: var(--color-brand);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
 }
 
-.rj-card__detail {
-  color: var(--color-muted);
-  font-size: 13px;
-  line-height: 1.5;
+/* =========================================================
+   REPARACIÓN
+========================================================= */
+
+.rj-repair {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  align-items: center;
+  margin-top: var(--air);
 }
 
-.rj-card:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 4px;
+.rj-repair img {
+  height: clamp(320px, 42vw, 600px);
+  object-position: 50% 62%;
 }
 
-/* Marca sin piezas cargadas */
-
-.rj-brand {
-  padding-block: 56px 8px;
+.rj-repair__copy {
+  padding-left: clamp(32px, 6vw, 88px);
 }
 
-.rj-brand__text {
-  max-width: 460px;
-  margin-top: 16px;
+.watch-page .rj-repair p {
+  margin: 20px 0 32px;
 }
 
-.rj-brand .rj-btn {
-  margin-top: 28px;
-}
-
-/* Cierre */
+/* =========================================================
+   CIERRE
+========================================================= */
 
 .rj-close {
-  margin-top: 72px;
-  background: var(--color-surface);
-}
-
-.rj-close__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 80px;
-  padding-block: 64px;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px clamp(32px, 5vw, 72px);
+  padding-block: var(--air);
 }
 
-.rj-close__text .rj-p {
-  max-width: 420px;
-  margin-top: 16px;
+.watch-page .rj-close p {
+  max-width: 520px;
+  margin-bottom: 28px;
 }
 
-.rj-close__facts {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 40px;
+.rj-close__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
 }
 
-.rj-fact {
-  margin: 0;
-  color: var(--color-text);
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.45;
+.watch-page button:focus-visible,
+.watch-page a:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 4px;
 }
 
-.rj-close__aside .rj-btn {
-  margin-top: 28px;
-}
+/* =========================================================
+   CELULAR
+========================================================= */
 
-/* Tableta */
-
-@media (max-width: 1024px) {
-  .rj-container {
-    padding-inline: 40px;
+@media (max-width: 760px) {
+  .watch-page p {
+    line-height: 1.65;
   }
 
-  .rj-grid {
-    gap: 32px 24px;
+  /* Portada: recorte propio de los tres relojes, de borde a borde. */
+  .rj-cover {
+    padding: 4px 0 0;
   }
 
-  .rj-close__grid {
-    gap: 48px;
-  }
-}
-
-@media (max-width: 900px) {
-  .rj-group {
-    padding-top: 48px;
+  .rj-cover img {
+    aspect-ratio: 1.5;
+    object-position: 50% 50%;
   }
 
-  .rj-group__head {
-    gap: 16px;
-  }
-
-  .rj-close__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    padding-block: 48px;
-  }
-}
-
-/* Celular */
-
-@media (max-width: 767px) {
-  .rj-container {
-    padding-inline: 20px;
+  .rj-intro,
+  .rj-brands,
+  .rj-repair,
+  .rj-close {
+    grid-template-columns: 1fr;
   }
 
   .rj-intro {
+    gap: 18px;
     padding-top: 32px;
-    padding-bottom: 0;
   }
 
-  .rj-h1 {
-    font-size: clamp(38px, 10vw, 44px);
-    line-height: 1.06;
+  .rj-filters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px 12px;
+    margin-top: 32px;
+    scroll-margin-top: 80px;
   }
 
-  .rj-h2 {
-    font-size: 26px;
+  .rj-filter {
+    justify-self: start;
   }
 
-  .rj-intro__text {
-    max-width: 330px;
-    margin-top: 14px;
-    font-size: 15px;
-    line-height: 1.6;
+  .rj-line {
+    margin-top: 80px;
   }
 
-  /* Sin franja de imagen en celular */
-  .rj-band {
-    display: none;
+  .rj-filters + .rj-line {
+    margin-top: 44px;
   }
 
-  .rj-brandbar {
-    padding-top: 24px;
-  }
-
-  .rj-select-wrap {
-    display: block;
-  }
-
-  .rj-select {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    min-height: 48px;
-    padding: 0;
-    border: 0;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .rj-select:hover {
-    border-color: var(--color-border);
-  }
-
-  .rj-select__group {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-  }
-
-  .rj-panel {
-    width: 100%;
-    max-height: 300px;
-  }
-
-  .rj-panel__option {
-    min-height: 44px;
-    padding-inline: 12px;
-  }
-
-  .rj-group {
-    padding-top: 40px;
-  }
-
-  .rj-group__head {
-    padding-bottom: 14px;
-    margin-bottom: 16px;
-  }
-
-  .rj-group__count {
-    display: block;
-    margin: 0;
-    color: var(--color-muted);
-    font-size: 12px;
-    line-height: 1.4;
-  }
-
-  .rj-group__more {
-    display: none;
-  }
-
-  .rj-group__more--mobile {
-    display: inline-flex;
-    min-height: 48px;
+  .rj-line__head {
+    align-items: end;
   }
 
   .rj-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 14px;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 16px;
   }
 
-  .rj-card {
-    gap: 10px;
+  .rj-grid--preview .rj-card:nth-child(n + 3) {
+    display: none;
   }
 
-  .rj-card__media {
-    aspect-ratio: 4 / 3;
-  }
-
-  .rj-card__code {
-    font-size: 14px;
-    line-height: 1.35;
+  .rj-card__model {
+    font-size: 15px;
   }
 
   .rj-card__detail {
-    font-size: 12px;
-    line-height: 1.45;
+    margin-top: 6px;
+    font-size: 13.5px;
   }
 
-  .rj-brand {
-    padding-block: 40px 8px;
+  .rj-brands ul {
+    grid-template-columns: 1fr 1fr;
+    justify-content: stretch;
+    gap: 2px 16px;
   }
 
-  .rj-brand__text {
-    max-width: 320px;
-    margin-top: 12px;
-    font-size: 15px;
-    line-height: 1.6;
+  /* Reparación: título, foto, texto y botón, como en la home. */
+  .rj-repair__copy {
+    display: contents;
   }
 
-  .rj-brand .rj-btn {
-    display: flex;
-    width: 100%;
-    margin-top: 20px;
+  .rj-repair h2 {
+    order: 1;
   }
 
-  .rj-close {
-    margin-top: 48px;
+  .rj-repair img {
+    order: 2;
+    height: auto;
+    aspect-ratio: 1;
+    margin-top: 40px;
+    object-position: 50% 70%;
   }
 
-  .rj-close__grid {
-    gap: 24px;
-    padding-block: 40px;
+  .watch-page .rj-repair p {
+    order: 3;
+    margin: 32px 0 36px;
   }
 
-  .rj-close__text .rj-p {
-    margin-top: 12px;
-    font-size: 15px;
-    line-height: 1.6;
+  .rj-repair .rj-btn {
+    order: 4;
   }
 
-  .rj-close__facts {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
+  .watch-page .rj-close p {
+    margin-bottom: 36px;
   }
 
-  .rj-fact {
-    font-size: 14px;
-  }
-
-  .rj-close__aside .rj-btn {
-    display: flex;
-    width: 100%;
-    margin-top: 20px;
+  .rj-close__actions {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rj-btn,
-  .rj-select,
-  .rj-panel__option {
+  .watch-page .rj-btn,
+  .rj-filter {
     transition: none;
   }
 }
