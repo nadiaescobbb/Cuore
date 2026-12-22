@@ -78,6 +78,33 @@ const products: JewelryProduct[] = [
     message: "Hola Cuore, quiero consultar por los aros argolla clásicos.",
   },
   {
+    name: "Anillo con piedra rosa",
+    category: "anillos",
+    categoryLabel: "",
+    image: "/optimized/products/anillo-gota-rosa-estuche.webp",
+    alt: "Anillo dorado con una piedra rosa en forma de gota, en su estuche",
+    position: "50% 42%",
+    message: "Hola Cuore, quiero consultar por el anillo con piedra rosa.",
+  },
+  {
+    name: "Pulsera corazón",
+    category: "pulseras",
+    categoryLabel: "",
+    image: "/optimized/products/pulsera-corazon-reloj.webp",
+    alt: "Pulsera dorada con un corazón, junto a un reloj Casio",
+    position: "50% 40%",
+    message: "Hola Cuore, quiero consultar por la pulsera corazón.",
+  },
+  {
+    name: "Dijes con piedra de color",
+    category: "collares",
+    categoryLabel: "",
+    image: "/optimized/products/dijes-de-color.webp",
+    alt: "Cuatro dijes dorados con piedra azul, roja, rosa y transparente",
+    position: "50% 55%",
+    message: "Hola Cuore, quiero consultar por los dijes con piedra de color.",
+  },
+  {
     name: "Medalla San Benito",
     category: "collares",
     categoryLabel: "Plata 925",
@@ -85,6 +112,15 @@ const products: JewelryProduct[] = [
     alt: "Medalla San Benito de plata 925",
     position: "50% 45%",
     message: "Hola Cuore, quiero consultar por la Medalla San Benito.",
+  },
+  {
+    name: "Aros estrella de mar",
+    category: "aros",
+    categoryLabel: "",
+    image: "/optimized/products/aros-estrella-de-mar.webp",
+    alt: "Aro plateado con una estrella de mar, puesto en la oreja",
+    position: "50% 48%",
+    message: "Hola Cuore, quiero consultar por los aros estrella de mar.",
   },
   {
     name: "Gargantilla",
@@ -105,6 +141,24 @@ const products: JewelryProduct[] = [
     message: "Hola Cuore, quiero consultar por el anillo sello.",
   },
   {
+    name: "Cadena con dije azul",
+    category: "collares",
+    categoryLabel: "",
+    image: "/optimized/products/cadena-dije-azul.webp",
+    alt: "Cadena dorada con un dije de piedra azul, puesta en el cuello",
+    position: "50% 50%",
+    message: "Hola Cuore, quiero consultar por la cadena con dije azul.",
+  },
+  {
+    name: "Cadena con dije de cuatro piedras",
+    category: "collares",
+    categoryLabel: "",
+    image: "/optimized/products/cadena-dije-cuatro-piedras.webp",
+    alt: "Cadena con un dije de cuatro piedras de colores, puesta en el cuello",
+    position: "50% 88%",
+    message: "Hola Cuore, quiero consultar por la cadena con dije de cuatro piedras.",
+  },
+  {
     name: "Anillo Eterna",
     category: "anillos",
     categoryLabel: "Plata 925 con circonios",
@@ -121,6 +175,24 @@ const products: JewelryProduct[] = [
     alt: "Anillo Alis de oro 18 kt",
     position: "50% 50%",
     message: "Hola Cuore, quiero consultar por el Anillo Alis.",
+  },
+  {
+    name: "Cadena con una piedra",
+    category: "collares",
+    categoryLabel: "",
+    image: "/optimized/products/cadena-punto-de-luz.webp",
+    alt: "Cadena dorada fina con una piedra pequeña, puesta en el cuello",
+    position: "50% 50%",
+    message: "Hola Cuore, quiero consultar por la cadena con una piedra.",
+  },
+  {
+    name: "Pulseras doradas",
+    category: "pulseras",
+    categoryLabel: "",
+    image: "/optimized/products/pulseras-doradas-reloj.webp",
+    alt: "Pulsera dorada lisa y pulsera dorada con piedras, junto a un reloj Casio",
+    position: "50% 40%",
+    message: "Hola Cuore, quiero consultar por las pulseras doradas.",
   },
   {
     name: "Anillo de promesa",
@@ -173,6 +245,9 @@ function ProductCard({
 function gridClass(count: number) {
   if (count === 1) return "jewelry-grid jewelry-grid--single";
   if (count === 4) return "jewelry-grid jewelry-grid--four";
+  // Las últimas piezas van de a dos cuando no alcanzan para una fila de tres.
+  if (count % 3 === 2) return "jewelry-grid jewelry-grid--last-two";
+  if (count % 3 === 1) return "jewelry-grid jewelry-grid--last-four";
   return "jewelry-grid";
 }
 
@@ -259,7 +334,7 @@ function JewelryCatalog() {
                 ))}
               </div>
 
-              <div className="jewelry-grid">
+              <div className={gridClass(products.length - FEATURED_COUNT)}>
                 {products.slice(FEATURED_COUNT).map((product) => (
                   <ProductCard key={product.name} product={product} />
                 ))}

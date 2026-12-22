@@ -191,6 +191,27 @@
   grid-template-columns: repeat(4, 1fr);
 }
 
+/* Dos piezas por fila al final, con la misma altura que las filas de tres. */
+.jewelry-grid--last-two,
+.jewelry-grid--last-four {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.jewelry-grid--last-two .jewelry-product,
+.jewelry-grid--last-four .jewelry-product {
+  grid-column: span 2;
+}
+
+.jewelry-grid--last-two .jewelry-product:nth-last-child(-n + 2),
+.jewelry-grid--last-four .jewelry-product:nth-last-child(-n + 4) {
+  grid-column: span 3;
+}
+
+.jewelry-grid--last-two .jewelry-product:nth-last-child(-n + 2) img,
+.jewelry-grid--last-four .jewelry-product:nth-last-child(-n + 4) img {
+  aspect-ratio: 1.22;
+}
+
 .jewelry-product__name {
   display: block;
   margin-top: 16px;
@@ -380,6 +401,33 @@
   }
 
   .jewelry-grid--featured .jewelry-product:first-child img {
+    aspect-ratio: 1.1;
+  }
+
+  .jewelry-grid--last-two,
+  .jewelry-grid--last-four {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .jewelry-grid--last-two .jewelry-product:nth-child(n),
+  .jewelry-grid--last-four .jewelry-product:nth-child(n) {
+    grid-column: auto;
+  }
+
+  .jewelry-grid--last-two .jewelry-product:nth-child(n) img,
+  .jewelry-grid--last-four .jewelry-product:nth-child(n) img {
+    aspect-ratio: 4 / 5;
+  }
+
+  /* Cantidad impar: la última ocupa todo el ancho. */
+  .jewelry-grid:not(.jewelry-grid--featured):not(.jewelry-grid--single)
+    .jewelry-product:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .jewelry-grid:not(.jewelry-grid--featured):not(.jewelry-grid--single)
+    .jewelry-product:last-child:nth-child(odd)
+    img {
     aspect-ratio: 1.1;
   }
 
