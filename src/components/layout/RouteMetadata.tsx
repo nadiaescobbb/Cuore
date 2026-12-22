@@ -15,12 +15,12 @@ const metadata: Record<string, { title: string; description: string }> = {
   "/relojeria": {
     title: "Relojería — Cuore",
     description:
-      "Relojes Casio y de otras marcas, con dos años de garantía. Reparación de relojes en taller propio en Río Grande.",
+      "Relojes Casio y de otras marcas, con dos años de garantía. Cambio de pilas, mallas y cristales en el local, en Río Grande.",
   },
   "/taller": {
-    title: "Taller propio — Cuore",
+    title: "Taller de joyería propio — Cuore",
     description:
-      "Fabricación de alianzas y reparación de joyas y relojes en el taller propio de Cuore, en Río Grande.",
+      "Taller y orfebre propios en Río Grande: soldaduras, ajustes de medida, restauración, pulido y fabricación de joyas en plata 925 y oro 18 kt.",
   },
   "/navidad": {
     title: "Navidad — Cuore",
