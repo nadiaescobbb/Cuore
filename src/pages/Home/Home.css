@@ -191,7 +191,7 @@
   justify-content: start;
   align-items: center;
   gap: 24px 64px;
-  padding-block: 20px 44px;
+  padding-block: 24px 64px;
 }
 
 /* =========================================================
@@ -221,20 +221,20 @@
    NAVIDAD
 ========================================================= */
 
+/* Mismo ancho que la foto del hero, con aire respecto de la franja gris. */
 .hm-christmas {
   display: grid;
   grid-template-columns: 1fr 1.25fr;
+  width: calc(100% - 2 * var(--edge));
+  max-width: calc(var(--container-editorial) - 2 * var(--edge));
+  margin: clamp(64px, 7vw, 104px) auto 0;
   background: var(--color-brand);
   color: var(--color-white);
 }
 
 .hm-christmas__copy {
   align-self: center;
-  padding: 48px var(--edge);
-  padding-left: max(
-    var(--edge),
-    calc((100vw - var(--container-editorial)) / 2 + var(--edge))
-  );
+  padding: 40px clamp(28px, 4.4vw, 64px);
 }
 
 .hm .hm-christmas__date {
@@ -273,7 +273,7 @@
 }
 
 .hm .hm-christmas__image {
-  height: clamp(360px, 36vw, 540px);
+  height: clamp(360px, 34vw, 480px);
   min-height: 100%;
   object-position: 50% 38%;
 }
@@ -527,6 +527,11 @@
   }
 
   /* Navidad */
+
+  .hm-christmas {
+    width: 100%;
+    margin-top: 56px;
+  }
 
   .hm-christmas__copy {
     padding: 56px var(--edge) 60px;
