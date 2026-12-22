@@ -1,1080 +1,630 @@
 /* =========================================================
    HOME — CUORE
+   Un solo margen lateral (--edge) y un solo espacio entre
+   secciones (--air). El rojo pleno se reserva para Navidad.
 ========================================================= */
 
 .hm {
-  --brand: #cc0102;
-  --brand-hover: #a60102;
-  --text: #262626;
-  --surface: #f5f3f3;
-  --line: #d9d6d6;
-  --wa: #15803d;
+  --edge: clamp(24px, 3.75vw, 48px);
+  --air: clamp(112px, 10.6vw, 152px);
 
   width: 100%;
   overflow: clip;
-  background: #ffffff;
-  color: var(--text);
-  font-family: "Inter", Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  background: var(--color-white);
+  color: var(--color-text);
 }
 
-.hm *,
-.hm *::before,
-.hm *::after {
-  box-sizing: border-box;
+.hm * {
+  min-width: 0;
 }
 
 .hm img {
   display: block;
-  max-width: 100%;
+  width: 100%;
+  object-fit: cover;
 }
 
-.hm a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.hm figure {
+.hm p {
   margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.hm ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .hm-wrap {
   width: 100%;
   max-width: var(--container-editorial);
   margin-inline: auto;
-  padding-inline: 48px;
+  padding-inline: var(--edge);
+}
+
+.hm-section {
+  padding-block: var(--air);
 }
 
 /* =========================================================
-   TYPOGRAPHY
+   TIPOGRAFÍA
 ========================================================= */
 
+.hm h1,
 .hm-h2 {
   margin: 0;
-  font-family: "Crimson Pro", Georgia, serif;
-  font-size: 44px;
+  font-family: var(--font-heading);
   font-weight: 600;
-  line-height: 1.1;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
-.hm-p {
-  margin: 0;
-  color: var(--color-muted);
-  font-size: 16px;
-  line-height: 1.62;
+.hm h1 {
+  font-size: clamp(39px, 5.2vw, 72px);
+  line-height: 1.02;
 }
 
-.hm-meta {
+.hm-h2 {
+  font-size: clamp(32px, 3.1vw, 42px);
+  line-height: 1.1;
+}
+
+.hm-h2--large {
+  font-size: clamp(38px, 4.4vw, 60px);
+  line-height: 1.04;
+}
+
+.hm-name {
   display: block;
+  margin-top: 16px;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: color 180ms ease;
+}
+
+.hm a:hover .hm-name {
+  color: var(--color-brand);
+}
+
+.hm-detail {
+  display: block;
+  margin-top: 4px;
   color: var(--color-muted);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
 /* =========================================================
-   BUTTONS AND LINKS
+   BOTONES
 ========================================================= */
 
-.hm-btn {
+.hm .hm-btn {
   display: inline-flex;
-  background: var(--brand);
-  color: #ffffff !important;
-  white-space: nowrap;
-  transition: background 180ms ease;
+  padding: 15px 26px;
+  background: var(--color-brand);
+  color: var(--color-white);
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: center;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
 }
 
-.hm-btn:hover {
-  background: var(--brand-hover);
+.hm .hm-btn:hover {
+  background: var(--color-brand-hover);
 }
 
-.hm-btn--ghost {
+.hm .hm-btn--ghost {
   background: transparent;
-  color: var(--text) !important;
-  box-shadow: inset 0 0 0 1px var(--text);
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 1px var(--color-text);
 }
 
-.hm-btn--ghost:hover {
-  background: var(--text);
-  color: #ffffff !important;
+.hm .hm-btn--ghost:hover {
+  background: var(--color-text);
+  color: var(--color-white);
 }
 
-.hm-link {
-  display: inline-flex;
-  min-height: 44px;
+.hm .hm-btn--light {
+  background: var(--color-white);
+  color: var(--color-text);
+}
+
+.hm .hm-btn--light:hover {
+  background: var(--color-text);
+  color: var(--color-white);
+}
+
+.hm-actions {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  color: var(--brand) !important;
-  font-size: 14px;
-  font-weight: 600;
-  transition: color 180ms ease;
-}
-
-.hm-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  gap: 12px;
 }
 
 /* =========================================================
    HERO
 ========================================================= */
 
-.hm-hero__heading {
-  padding-top: 44px;
-}
-
-.hm-hero h1 {
-  max-width: 950px;
-  margin: 0;
-  font-family: "Crimson Pro", Georgia, serif;
-  font-size: 56px;
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-.hm-hero__trade {
-  display: block;
-}
-
-.hm-hero__image {
-  padding-top: 24px;
-}
-
-.hm-hero__image figure {
-  height: 320px;
-  overflow: hidden;
-  background: var(--surface);
-}
-
-.hm-hero__image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 44%;
+.hm .hm-hero__image {
+  height: auto;
+  max-height: 640px;
+  aspect-ratio: 5 / 2;
+  object-position: 50% 100%;
 }
 
 .hm-hero__content {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 64px;
-  padding-top: 24px;
-  padding-bottom: 44px;
+  grid-template-columns: 1.6fr 1fr;
+  align-items: end;
+  gap: 24px clamp(32px, 5vw, 72px);
+  padding-block: clamp(28px, 4vw, 56px) clamp(28px, 4.4vw, 64px);
 }
 
-.hm-hero__content p {
-  max-width: 620px;
+.hm .hm-hero__copy p {
+  margin-bottom: 24px;
 }
 
 /* =========================================================
-   INFORMATION BANNER
+   INFORMACIÓN
 ========================================================= */
 
 .hm-info {
-  background: var(--surface);
+  background: var(--color-surface);
 }
 
-.hm-info .hm-wrap {
-  display: flex;
-  min-height: 56px;
-  align-items: center;
-  justify-content: center;
-}
-
-.hm-info p {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 40px;
-  margin: 0;
-  font-size: 14px;
+.hm .hm-info__wide {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px 24px;
+  margin-inline: auto;
+  padding: 20px var(--edge);
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.4;
-  text-align: center;
 }
 
-/* =========================================================
-   CATEGORIES
-========================================================= */
-
-.hm-categories {
-  padding-top: 80px;
-}
-
-.hm-categories__grid {
-  display: grid;
-  grid-template-columns: 1.32fr 1fr;
-  align-items: start;
-  gap: 40px;
-}
-
-.hm-category--watches {
-  margin-top: 120px;
-}
-
-.hm-category__main {
-  display: block;
-}
-
-.hm-category__main figure {
-  height: 520px;
-  margin-bottom: 24px;
-  overflow: hidden;
-  background: var(--surface);
-}
-
-.hm-category--watches .hm-category__main figure {
-  height: 400px;
-}
-
-.hm-category__main img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 400ms ease;
-}
-
-.hm-category__main:hover img {
-  transform: scale(1.025);
-}
-
-.hm-category:first-child .hm-category__main img {
-  object-position: 50% 45%;
-}
-
-.hm-category--watches .hm-category__main img {
-  object-position: 50% 52%;
-}
-
-.hm-category__main h2 {
-  transition: color 180ms ease;
-}
-
-.hm-category__main:hover h2 {
-  color: var(--brand);
-}
-
-.hm-category > p {
-  max-width: 520px;
-  margin-top: 16px;
-}
-
-.hm-category--watches > p {
-  max-width: 460px;
-}
-
-/* =========================================================
-   CHRISTMAS
-========================================================= */
-
-.hm-christmas {
-  padding-top: 88px;
-}
-
-.hm-christmas__heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 20px;
-}
-
-.hm-christmas__heading h2 {
-  max-width: 760px;
-  font-size: clamp(22px, 2.1vw, 28px);
-  line-height: 1.2;
-}
-
-.hm-christmas__layout {
-  display: grid;
-  grid-template-columns: minmax(190px, 220px) minmax(0, 1fr);
-  align-items: stretch;
-  gap: 20px;
-}
-
-.hm-christmas__promo {
-  display: block;
-  min-width: 0;
-  aspect-ratio: 0.586;
-  overflow: hidden;
-  background: #a60102;
-}
-
-.hm-christmas__promo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.hm-christmas__carousel {
-  display: grid;
-  min-width: 0;
-  grid-template-columns: 24px minmax(0, 1fr) 24px;
-  align-items: stretch;
-  gap: 6px;
-}
-
-.hm-christmas__arrow {
-  display: flex;
-  width: 24px;
-  align-self: center;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #91a1ac;
-  cursor: pointer;
-}
-
-.hm-christmas__arrow:hover {
-  color: var(--brand);
-}
-
-.hm-christmas__products {
-  display: flex;
-  min-width: 0;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  gap: 8px;
-  overflow-x: auto;
-  list-style: none;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.hm-christmas__products::-webkit-scrollbar {
+.hm .hm-info__compact {
   display: none;
 }
 
-.hm-christmas-card {
-  display: flex;
-  min-width: 0;
-  flex: 0 0 clamp(150px, 16vw, 190px);
-  scroll-snap-align: start;
-  border: 1px solid #dfe3e8;
-  background: #fff;
-}
-
-.hm-christmas-card__link {
-  display: flex;
-  width: 100%;
-  flex-direction: column;
-  color: inherit;
-}
-
-.hm-christmas-card__image {
-  display: block;
-  height: 150px;
-  padding: 8px;
-}
-
-.hm-christmas-card__image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.hm-christmas-card__info {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 6px;
-  padding: 8px;
-}
-
-.hm-christmas-card__code {
-  color: var(--color-muted);
-  font-size: 11px;
-  line-height: 1.3;
-}
-
-.hm-christmas-card__name {
-  display: -webkit-box;
-  overflow: hidden;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.4;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-}
-
-.hm-christmas-card__action {
-  display: flex;
-  min-height: 34px;
-  align-items: center;
-  justify-content: center;
-  margin-top: auto;
-  border: 1px solid var(--text);
-  font-size: 12px;
-  font-weight: 600;
-}
-
 /* =========================================================
-   FEATURED PRODUCTS
+   NAVIDAD
 ========================================================= */
 
-.hm-products {
-  padding-top: 88px;
-  padding-bottom: 88px;
-}
-
-.hm-products__heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 36px;
-}
-
-.hm-jewelry-grid {
+.hm-christmas {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px;
+  grid-template-columns: 1fr 1.25fr;
+  background: var(--color-brand);
+  color: var(--color-white);
 }
 
-.hm-jewelry-card {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 12px;
+.hm-christmas__copy {
+  align-self: center;
+  padding: 48px var(--edge);
+  padding-left: max(
+    var(--edge),
+    calc((100vw - var(--container-editorial)) / 2 + var(--edge))
+  );
 }
 
-.hm-jewelry-card__image {
-  display: block;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: var(--surface);
-}
-
-.hm-jewelry-card__image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 350ms ease;
-}
-
-.hm-jewelry-card:hover .hm-jewelry-card__image img {
-  transform: scale(1.035);
-}
-
-.hm-jewelry-card:nth-child(2) .hm-jewelry-card__image img {
-  object-position: 50% 38%;
-}
-
-.hm-jewelry-card:nth-child(4) .hm-jewelry-card__image img {
-  object-position: 50% 42%;
-}
-
-.hm-jewelry-card__info {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.hm-jewelry-card__name {
-  display: block;
-  font-family: "Crimson Pro", Georgia, serif;
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-/* =========================================================
-   WATCHES PANEL
-========================================================= */
-
-.hm-watches-panel {
-  margin-top: 40px;
-  padding: 32px;
-  background: var(--surface);
-}
-
-.hm-watches-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.hm-watch-card {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.hm-watch-card__image {
-  display: block;
-  height: 190px;
-  overflow: hidden;
-}
-
-.hm-watch-card__image img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  transition: transform 350ms ease;
-}
-
-.hm-watch-card:hover .hm-watch-card__image img {
-  transform: scale(1.04);
-}
-
-.hm-watch-card__name {
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-/* =========================================================
-   LOCATION
-========================================================= */
-
-.hm-location {
-  background: var(--surface);
-}
-
-.hm-location__grid {
-  display: grid;
-  grid-template-columns: 5fr 7fr;
-  align-items: center;
-  gap: 56px;
-  padding-top: 72px;
-  padding-bottom: 72px;
-}
-
-.hm-location__content > p {
-  max-width: 460px;
+.hm .hm-christmas__date {
   margin-top: 16px;
-}
-
-.hm-contact {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  margin-top: 28px;
-}
-
-.hm-contact > div {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.hm-contact__value {
-  display: block;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-}
-
-.hm-location__content > .hm-btn {
-  margin-top: 28px;
-}
-
-.hm-location__map {
-  min-width: 0;
-}
-
-.hm-location__map iframe {
-  display: block;
-  width: 100%;
-  height: 420px;
-  border: 0;
-  background: #e5e5e5;
-}
-
-.hm-location__map-facade {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  width: 100%;
-  height: 420px;
-  padding: 24px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--text);
-  text-align: center;
-}
-
-.hm-location__map-facade p {
-  margin: 0;
-  color: var(--color-muted);
-  font-size: 15px;
+  font-size: 20px;
+  font-weight: 600;
   line-height: 1.5;
 }
 
-/* =========================================================
-   WORKSHOP
-========================================================= */
+.hm .hm-christmas__text {
+  max-width: 430px;
+  margin: 12px 0 28px;
+  font-size: 18px;
+  line-height: 1.5;
+}
 
-.hm-workshop__grid {
+.hm-christmas .hm-actions {
+  gap: 16px 28px;
+}
+
+.hm-christmas__link {
+  padding: 12px 0;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.hm-christmas__link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.hm-christmas a:focus-visible {
+  outline-color: var(--color-white);
+}
+
+.hm .hm-christmas__image {
+  height: clamp(360px, 36vw, 540px);
+  min-height: 100%;
+  object-position: 50% 38%;
+}
+
+.hm-christmas__categories {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 480px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 2.6vw, 40px);
+  padding-top: clamp(36px, 4vw, 56px);
+  text-align: center;
+}
+
+.hm .hm-christmas__categories img {
+  height: clamp(130px, 13vw, 190px);
+  object-fit: contain;
+}
+
+/* =========================================================
+   JOYAS Y RELOJES
+========================================================= */
+
+.hm-products__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 48px;
+}
+
+.hm-products__heading p {
+  color: var(--color-muted);
+}
+
+.hm-jewelry {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px 24px;
+  margin-top: 40px;
+}
+
+.hm .hm-jewelry img {
+  height: clamp(240px, 34vw, 500px);
+}
+
+.hm-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px 24px;
+  margin-top: 40px;
+}
+
+.hm-watches {
+  margin-top: 56px;
+}
+
+.hm .hm-watches img {
+  height: auto;
+  aspect-ratio: 4 / 5;
+}
+
+.hm-products__more {
+  margin-top: 56px;
+}
+
+/* =========================================================
+   ALIANZAS
+========================================================= */
+
+.hm-rings {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
   align-items: center;
-  gap: 72px;
-  padding-top: 80px;
-  padding-bottom: 80px;
 }
 
-.hm-workshop__content {
-  max-width: 600px;
+.hm .hm-rings img {
+  height: clamp(320px, 48vw, 680px);
+  object-position: 50% 62%;
 }
 
-.hm-workshop__content p {
-  margin-top: 18px;
+.hm-rings__copy {
+  max-width: 560px;
+  padding: 0 var(--edge) 0 clamp(32px, 6vw, 88px);
 }
 
-.hm-workshop__image {
-  height: 520px;
-  overflow: hidden;
-  background: var(--surface);
+.hm .hm-rings p {
+  margin: 20px 0 32px;
 }
 
-.hm-workshop__image img {
+/* =========================================================
+   OCASIONES
+========================================================= */
+
+.hm .hm-occasions img {
+  height: auto;
+  aspect-ratio: 3 / 4;
+}
+
+/* =========================================================
+   COMPRA DE ORO
+========================================================= */
+
+.hm-gold {
+  background: var(--color-surface);
+}
+
+.hm-gold__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px clamp(32px, 5vw, 72px);
+  padding-block: clamp(56px, 6.5vw, 96px);
+}
+
+.hm .hm-gold p {
+  max-width: 520px;
+  margin-bottom: 28px;
+}
+
+/* =========================================================
+   UBICACIÓN
+========================================================= */
+
+.hm-location {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  align-items: center;
+  gap: 36px clamp(32px, 5vw, 72px);
+}
+
+.hm-location .hm-h2,
+.hm .hm-location p {
+  margin-bottom: 28px;
+}
+
+.hm .hm-location .hm-location__address {
+  margin-bottom: 6px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.hm-location p a:hover {
+  color: var(--color-brand);
+}
+
+.hm-location__map {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 45%;
+  height: clamp(340px, 38vw, 520px);
+  border: 0;
+  background: var(--color-surface);
 }
 
 /* =========================================================
-   RESPONSIVE — TABLET
+   CELULAR
 ========================================================= */
 
-@media (max-width: 1024px) {
-  .hm-wrap {
-    padding-inline: 32px;
+@media (max-width: 760px) {
+  .hm p {
+    line-height: 1.65;
   }
 
-  .hm-hero h1 {
-    font-size: 48px;
-  }
-
-  .hm-categories__grid {
-    gap: 28px;
-  }
-
-  .hm-category__main figure {
-    height: 420px;
-  }
-
-  .hm-category--watches .hm-category__main figure {
-    height: 340px;
-  }
-
-  .hm-christmas__layout {
-    grid-template-columns: minmax(170px, 200px) minmax(0, 1fr);
-    gap: 16px;
-  }
-
-  .hm-jewelry-grid,
-  .hm-watches-grid {
-    gap: 18px;
-  }
-
-  .hm-location__grid {
-    gap: 32px;
-  }
-
-  .hm-workshop__grid {
-    grid-template-columns: minmax(0, 1fr) 40%;
-    gap: 48px;
-  }
-
-  .hm-workshop__image {
-    height: 460px;
-  }
-}
-
-/* =========================================================
-   RESPONSIVE — MOBILE
-========================================================= */
-
-@media (max-width: 700px) {
-  .hm-wrap {
-    padding-inline: 20px;
-  }
-
-  .hm-h2 {
-    font-size: 36px;
-  }
-
-  /* Hero */
-
-  .hm-hero__heading {
-    padding-top: 32px;
-  }
-
-  .hm-hero h1 {
-    font-size: clamp(38px, 10vw, 48px);
-    line-height: 1.04;
-  }
-
-  .hm-hero__image {
-    padding-top: 20px;
-  }
-
-  .hm-hero__image figure {
-    height: auto;
-    aspect-ratio: 2 / 1;
-  }
-
-  .hm-hero__image img {
-    object-position: 85% 50%;
-    transform: scale(1.16);
-    transform-origin: 85% 92%;
-  }
-
-  .hm-hero__content {
+  .hm-hero__content,
+  .hm-christmas,
+  .hm-rings,
+  .hm-gold__grid,
+  .hm-location {
     grid-template-columns: 1fr;
-    gap: 20px;
-    align-items: start;
-    padding-top: 20px;
-    padding-bottom: 32px;
   }
 
-  .hm-hero__content p {
-    font-size: 15px;
-  }
-
-  .hm-hero__content .hm-btn {
-    justify-self: start;
-  }
-
-  /* Information */
-
-  .hm-info .hm-wrap {
-    min-height: 64px;
-  }
-
-  .hm-info p {
-    max-width: 320px;
-    font-size: 13px;
-  }
-
-  /* Categories */
-
-  .hm-categories {
-    padding-top: 48px;
-  }
-
-  .hm-categories__grid {
-    grid-template-columns: 1fr;
-    gap: 48px;
-  }
-
-  .hm-category--watches {
-    margin-top: 0;
-  }
-
-  .hm-category__main figure {
-    height: auto;
-    aspect-ratio: 0.88;
-    margin-bottom: 18px;
-  }
-
-  .hm-category--watches .hm-category__main figure {
-    height: auto;
-    aspect-ratio: 1.1;
-  }
-
-  .hm-category > p,
-  .hm-category--watches > p {
-    max-width: 100%;
-    margin-top: 12px;
-    font-size: 15px;
-  }
-
-  /* Christmas */
-
-  .hm-christmas {
-    padding-top: 64px;
-  }
-
-  .hm-christmas__heading {
-    display: block;
-    margin-bottom: 18px;
-  }
-
-  .hm-christmas__heading h2 {
-    font-size: clamp(24px, 7vw, 32px);
-  }
-
-  .hm-christmas__heading .hm-link {
-    margin-top: 8px;
-  }
-
-  .hm-christmas__layout {
-    grid-template-columns: minmax(100px, 0.34fr) minmax(0, 0.66fr);
-    gap: 12px;
-  }
-
-  .hm-christmas__promo {
-    width: auto;
-    align-self: center;
-  }
-
-  .hm-christmas__carousel {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .hm-christmas__arrow {
-    display: none;
-  }
-
-  .hm-christmas-card {
-    flex-basis: clamp(130px, 40vw, 155px);
-  }
-
-  .hm-christmas-card__image {
-    height: clamp(78px, 23vw, 150px);
-    padding: 6px;
-  }
-
-  .hm-christmas-card__info {
-    gap: 4px;
-    padding: 8px;
-  }
-
-  .hm-christmas-card__name {
-    -webkit-line-clamp: 2;
-  }
-
-  .hm-christmas-card__action {
-    min-height: 30px;
-    font-size: 11px;
-  }
-
-  /* Products */
-
-  .hm-products {
-    padding-top: 64px;
-    padding-bottom: 64px;
-  }
-
-  .hm-products__heading {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    margin-bottom: 24px;
-  }
-
-  .hm-products__heading h2 {
-    max-width: 340px;
-  }
-
-  .hm-jewelry-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 14px;
-  }
-
-  .hm-jewelry-card__name {
+  .hm-name {
+    margin-top: 18px;
     font-size: 20px;
   }
 
-  .hm-meta {
-    font-size: 12px;
+  .hm-detail {
+    margin-top: 6px;
+    font-size: 13.5px;
   }
 
-  .hm-watches-panel {
-    margin-top: 28px;
-    padding: 20px 14px;
+  .hm-wide-only {
+    display: none;
   }
 
-  .hm-watches-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 28px 16px;
+  /* Dos botones iguales, uno al lado del otro */
+
+  .hm-actions--pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
   }
 
-  .hm-watch-card__image {
-    height: 150px;
+  .hm .hm-actions--pair .hm-btn {
+    padding: 16px 8px;
   }
 
-  .hm-watch-card__name {
-    font-size: 14px;
+  /* Hero: primer plano del cartel */
+
+  .hm-hero__frame {
+    height: 88vw;
+    max-height: 460px;
+    overflow: hidden;
   }
 
-  /* Location */
-
-  .hm-location__grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-    padding-top: 56px;
-    padding-bottom: 56px;
-  }
-
-  .hm-location__content > p {
-    font-size: 15px;
-  }
-
-  .hm-location__map iframe {
-    height: 320px;
-  }
-
-  /* Workshop */
-
-  .hm-workshop__grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-    padding-top: 64px;
-    padding-bottom: 64px;
-  }
-
-  .hm-workshop__content p {
-    margin-top: 14px;
-    font-size: 15px;
-  }
-
-  .hm-workshop__image {
-    height: auto;
-    aspect-ratio: 4 / 5;
-  }
-}
-
-/* =========================================================
-   SMALL MOBILE
-========================================================= */
-
-@media (max-width: 380px) {
-  .hm-wrap {
-    padding-inline: 16px;
-  }
-
-  .hm-hero h1 {
-    font-size: 36px;
-  }
-
-  .hm-h2 {
-    font-size: 32px;
-  }
-
-  .hm-jewelry-grid {
-    column-gap: 10px;
-  }
-
-  .hm-watches-panel {
-    padding-inline: 10px;
-  }
-
-  .hm-watch-card__image {
-    height: 130px;
-  }
-}
-
-/* =========================================================
-   MOBILE REFINEMENTS
-========================================================= */
-
-@media (max-width: 700px) {
-  .hm {
-    overflow-x: clip;
-  }
-
-  .hm-hero h1 {
-    max-width: 560px;
-    font-size: clamp(38px, 9.5vw, 44px);
-    line-height: 1.02;
-  }
-
-  .hm-hero__image figure {
-    height: auto;
-    aspect-ratio: 2 / 1;
+  .hm .hm-hero__image {
+    width: 316%;
+    max-width: none;
+    max-height: none;
+    margin-top: -25vw;
   }
 
   .hm-hero__content {
+    gap: 24px;
+    padding-block: 52px 60px;
+  }
+
+  .hm .hm-hero__copy p {
+    margin-bottom: 36px;
+  }
+
+  /* Información */
+
+  .hm .hm-info__wide {
+    display: none;
+  }
+
+  .hm .hm-info__compact {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 18px clamp(16px, 5.8vw, 24px);
+    color: var(--color-muted);
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+
+  .hm-info__compact strong {
+    display: block;
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  /* Navidad */
+
+  .hm-christmas__copy {
+    padding: 56px var(--edge) 60px;
+  }
+
+  .hm .hm-christmas__date {
+    margin-top: 20px;
+  }
+
+  .hm .hm-christmas__text {
+    margin-bottom: 36px;
+  }
+
+  .hm-christmas .hm-actions {
+    gap: 22px 28px;
+  }
+
+  .hm .hm-christmas__image {
+    order: -1;
+    height: clamp(260px, 68vw, 520px);
+    min-height: 0;
+    object-position: 50% 44%;
+  }
+
+  .hm-christmas__categories {
+    grid-template-columns: 1fr 1fr;
+    gap: 52px 32px;
+    padding-top: 68px;
+  }
+
+  .hm-christmas__categories .hm-name {
+    margin-top: 16px;
+  }
+
+  /* Joyas, relojes y ocasiones */
+
+  .hm-products__heading {
     gap: 18px;
   }
 
-  .hm-hero__content .hm-btn,
-  .hm-location__content > .hm-btn {
-    width: fit-content;
-    max-width: 100%;
-    white-space: normal;
-    text-align: center;
+  .hm-grid,
+  .hm-jewelry {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px 16px;
+    margin-top: 44px;
   }
 
-  .hm-category__main figure {
-    aspect-ratio: 0.95;
+  .hm-watches {
+    margin-top: 48px;
   }
 
-  .hm-category--watches .hm-category__main figure {
+  .hm-jewelry a:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .hm .hm-jewelry img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .hm .hm-jewelry a:first-child img {
     aspect-ratio: 1.1;
   }
 
-  .hm-category__main h2 {
-    font-size: 38px;
+  .hm-products__more {
+    margin-top: 60px;
   }
 
-  .hm-products__heading h2 {
-    max-width: 100%;
+  /* Alianzas: título, foto, texto y botón */
+
+  .hm-rings {
+    padding-inline: var(--edge);
   }
 
-  .hm-jewelry-card,
-  .hm-watch-card {
-    min-width: 0;
+  .hm-rings__copy {
+    display: contents;
   }
 
-  .hm-jewelry-card__name,
-  .hm-watch-card__name {
-    overflow-wrap: anywhere;
+  .hm-rings .hm-h2 {
+    order: 1;
   }
 
-  .hm-watch-card__image {
-    height: clamp(125px, 38vw, 160px);
+  .hm .hm-rings img {
+    order: 2;
+    height: auto;
+    aspect-ratio: 1;
+    margin-top: 40px;
+    object-position: 50% 70%;
   }
 
-  .hm-contact__value {
-    font-size: 15px;
+  .hm .hm-rings p {
+    order: 3;
+    margin: 32px 0 36px;
   }
 
-  .hm-location__map iframe,
-  .hm-location__map-facade {
-    height: 300px;
-  }
-}
-
-@media (max-width: 380px) {
-  .hm-hero h1 {
-    font-size: 35px;
+  .hm-rings .hm-btn {
+    order: 4;
   }
 
-  .hm-category__main h2 {
-    font-size: 34px;
+  /* Oro y local */
+
+  .hm-gold__grid {
+    gap: 28px;
+    padding-block: 88px 92px;
   }
 
-  .hm-jewelry-card__name {
-    font-size: 18px;
+  .hm .hm-gold p {
+    margin-bottom: 36px;
   }
 
-  .hm-watch-card__image {
-    height: 125px;
+  .hm-location {
+    gap: 56px;
   }
 
-  .hm-location__map iframe,
-  .hm-location__map-facade {
-    height: 270px;
+  .hm-location .hm-h2,
+  .hm .hm-location p {
+    margin-bottom: 32px;
+  }
+
+  .hm .hm-location .hm-location__address {
+    margin-bottom: 12px;
+  }
+
+  .hm-location__map {
+    height: 380px;
   }
 }
 
 /* =========================================================
-   ACCESSIBILITY
+   ACCESIBILIDAD
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .hm *,
-  .hm *::before,
-  .hm *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  .hm * {
+    transition: none;
   }
 }

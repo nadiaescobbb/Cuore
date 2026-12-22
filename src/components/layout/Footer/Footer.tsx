@@ -51,7 +51,7 @@ export default function Footer() {
           </address>
 
           <a
-            href="https://www.instagram.com/joyeria.relojeria.cuore/"
+            href="https://www.instagram.com/cuorejoyeria_/"
             target="_blank"
             rel="noopener noreferrer"
           >
