@@ -70,11 +70,11 @@ function GoldPurchase() {
         <picture>
           <source
             media="(max-width: 760px)"
-            srcSet="/optimized/banners/oro-portada-celular.webp"
+            srcSet="/optimized/banners/oro-rojo-celular.webp"
           />
           <img
-            src="/optimized/banners/oro-portada.webp"
-            alt="Dos anillos y un par de aros dorados"
+            src="/optimized/banners/oro-rojo.webp"
+            alt="Anillo dorado con una piedra, sobre fondo rojo"
             fetchPriority="high"
             decoding="async"
           />
