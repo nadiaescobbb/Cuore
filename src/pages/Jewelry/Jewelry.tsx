@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useSearchParams } from "react-router-dom";
 import "./Joyeria.css";
 
 type JewelryCategory =
@@ -35,6 +35,9 @@ const ALLIANCE_MESSAGE = "Hola Cuore, quiero consultar por alianzas.";
 
 const GENERAL_MESSAGE =
   "Hola Cuore, quiero consultar por una pieza de joyería.";
+
+const ENGAGEMENT_MESSAGE =
+  "Hola Cuore, quiero consultar por anillos de compromiso.";
 
 const filters: { label: string; value: JewelryCategory }[] = [
   { label: "Todas", value: "todas" },
@@ -173,10 +176,17 @@ function gridClass(count: number) {
   return "jewelry-grid";
 }
 
-function Joyeria() {
-  const [activeFilter, setActiveFilter] = useState<JewelryCategory>("todas");
+function JewelryCatalog() {
+  // La portada enlaza a una categoría puntual: /joyeria?categoria=anillos
+  const [searchParams] = useSearchParams();
+  const [activeFilter, setActiveFilter] = useState<JewelryCategory>(
+    () =>
+      filters.find((filter) => filter.value === searchParams.get("categoria"))
+        ?.value ?? "todas",
+  );
 
   const showsAll = activeFilter === "todas";
+  const showsRings = activeFilter === "anillos";
   const showsOnlyAlliances = activeFilter === "alianzas";
   const filteredProducts = products.filter(
     (product) => product.category === activeFilter,
@@ -296,7 +306,11 @@ function Joyeria() {
         className="jewelry-container jewelry-close"
         aria-labelledby="close-title"
       >
-        <h2 id="close-title">¿Buscás otra pieza?</h2>
+        <h2 id="close-title">
+          {showsRings
+            ? "¿Buscás un anillo de compromiso?"
+            : "¿Buscás otra pieza?"}
+        </h2>
 
         <div>
           <p>
@@ -307,7 +321,9 @@ function Joyeria() {
           <div className="jewelry-close__actions">
             <a
               className="jewelry-button jewelry-button--ghost"
-              href={whatsappLink(GENERAL_MESSAGE)}
+              href={whatsappLink(
+                showsRings ? ENGAGEMENT_MESSAGE : GENERAL_MESSAGE,
+              )}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -324,4 +340,9 @@ function Joyeria() {
   );
 }
 
-export default Joyeria;
+/** Cada visita arranca de cero: tocar "Joyería" en el menú muestra todo. */
+export default function Joyeria() {
+  const { key } = useLocation();
+
+  return <JewelryCatalog key={key} />;
+}
