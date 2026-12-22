@@ -129,8 +129,17 @@
     margin-bottom: 4px;
   }
 
+  /* Renglones altos, para tocarlos cómodo con el dedo. */
   .footer-column nav {
-    gap: 10px;
+    gap: 0;
+  }
+
+  .footer-column a,
+  .footer-bottom a {
+    display: flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .footer-bottom {

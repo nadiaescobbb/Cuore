@@ -50,6 +50,12 @@ export default function Footer() {
             <p>Río Grande, Tierra del Fuego</p>
           </address>
 
+          <p>
+            Lunes a sábados
+            <br />
+            10:00 a 13:00 y 16:00 a 20:30&nbsp;hs
+          </p>
+
           <a
             href="https://www.instagram.com/cuorejoyeria_/"
             target="_blank"

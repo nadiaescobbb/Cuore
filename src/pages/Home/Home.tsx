@@ -359,13 +359,7 @@ function Home() {
         </h2>
 
         <div className="hm-grid hm-occasions">
-          <a
-            href={whatsappLink(
-              "Hola Cuore, quiero consultar por anillos de compromiso.",
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <Link to="/joyeria?categoria=anillos">
             <img
               src="/optimized/products/anillo-compromiso-portada.webp"
               alt="Anillo de compromiso dorado con piedra central, puesto en la mano"
@@ -376,7 +370,7 @@ function Home() {
             />
             <span className="hm-name">Pedir la mano</span>
             <span className="hm-detail">Anillos de compromiso</span>
-          </a>
+          </Link>
 
           <Link to="/joyeria">
             <img
