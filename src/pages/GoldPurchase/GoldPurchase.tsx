@@ -65,19 +65,27 @@ const questions = [
 function GoldPurchase() {
   return (
     <main className="gold">
+      {/* PORTADA */}
+      <div className="gold-container gold-cover">
+        <picture>
+          <source
+            media="(max-width: 760px)"
+            srcSet="/optimized/banners/oro-portada-celular.webp"
+          />
+          <img
+            src="/optimized/banners/oro-portada.webp"
+            alt="Dos anillos y un par de aros dorados"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
+      </div>
+
       {/* APERTURA */}
       <section className="gold-container gold-intro" aria-labelledby="gold-title">
-        <img
-          src="/optimized/gold/portada.webp"
-          alt="Anillo dorado con una piedra transparente"
-          width={1107}
-          height={1200}
-          fetchPriority="high"
-        />
+        <h1 id="gold-title">Compramos tu oro de 18&nbsp;kt</h1>
 
-        <div className="gold-intro__copy">
-          <h1 id="gold-title">Compramos tu oro de 18&nbsp;kt</h1>
-
+        <div>
           <p>
             Lo tasamos en el local, con vos presente, y te pagamos en el
             momento, en efectivo.
