@@ -172,17 +172,6 @@ function GoldPurchase() {
         className="gold-container gold-section gold-store"
         aria-labelledby="gold-store-title"
       >
-        <img
-          src="/hero-1200.webp"
-          srcSet="/hero-640.webp 640w, /hero-1200.webp 1200w, /hero.webp 2400w"
-          sizes="(max-width: 760px) 150vw, min(100vw - 96px, 1344px)"
-          alt="Frente del local de Cuore en Av. Manuel Belgrano 616, Río Grande"
-          width={2400}
-          height={960}
-          loading="lazy"
-          decoding="async"
-        />
-
         <div className="gold-store__data">
           <h2 id="gold-store-title">Traé tu oro al local</h2>
 
