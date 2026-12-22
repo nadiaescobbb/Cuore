@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import "./Christmas.css";
 import {
   christmasCategoryDefinitions,
@@ -22,8 +23,15 @@ const PAGE_SIZE = {
 } as const;
 
 function Christmas() {
+  // La portada enlaza a una categoría puntual: /navidad?categoria=arboles
+  const [searchParams] = useSearchParams();
   const [activeCategory, setActiveCategory] = useState<ChristmasCategory>(
-    christmasCategoryDefinitions[0].id,
+    () =>
+      (
+        christmasCategoryDefinitions.find(
+          (category) => category.id === searchParams.get("categoria"),
+        ) ?? christmasCategoryDefinitions[0]
+      ).id,
   );
   const [extraPages, setExtraPages] = useState(0);
   const isMobile = useMediaQuery("(max-width: 700px)");

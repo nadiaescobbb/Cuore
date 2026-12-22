@@ -1,69 +1,61 @@
-
-import { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { Link } from "react-router-dom";
-import { productWhatsappLink } from "../Christmas/christmasContact";
-import { christmasInventory } from "../Christmas/christmasInventory";
+import {
+  christmasCategoryDefinitions,
+  type ChristmasCategory,
+} from "../Christmas/christmasInventory";
+import {
+  GENERAL_WHATSAPP_URL,
+  MAPS_URL,
+  STORE_ADDRESS,
+  whatsappLink,
+} from "../Christmas/christmasContact";
 import "./Home.css";
 
-const WHATSAPP_NUMBER = "5492964557378";
+const INSTAGRAM_URL = "https://www.instagram.com/cuorejoyeria_/";
 
-const christmasFeaturedProductCodes = [
-  "110-0100063",
-  "160-4503737B",
-  "170-2800185",
-  "110-0100021",
-  "200-6700153",
-  "065-292099",
+// Navidad se muestra hasta el 31 de diciembre inclusive, hora argentina.
+// Para la próxima temporada alcanza con cambiar esta fecha.
+const CHRISTMAS_END = new Date("2027-01-01T00:00:00-03:00");
+
+const homeChristmasCategories: ChristmasCategory[] = [
+  "pesebres",
+  "arboles",
+  "papa-noel",
+  "adornos",
 ];
 
-const homeChristmasProducts = christmasFeaturedProductCodes.flatMap((code) => {
-  const product = christmasInventory.find((item) => item.code === code);
-  return product ? [product] : [];
-});
-
-const whatsappLink = (message: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-const MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=Av.+Manuel+Belgrano+616%2C+R%C3%ADo+Grande%2C+Tierra+del+Fuego";
-
-const INSTAGRAM_URL = "https://www.instagram.com/cuorejoyeria_/";
+const christmasCategories = christmasCategoryDefinitions.filter((category) =>
+  homeChristmasCategories.includes(category.id),
+);
 
 const jewelryProducts = [
   {
     name: "Anillo Alis",
-    category: "Oro 18 kt",
+    detail: "Oro 18 kt",
     image: "/optimized/products/anillo-oro18k.webp",
     width: 640,
     height: 848,
-    alt: "Anillo de oro 18 kt con circonios",
+    position: "50% 58%",
+    alt: "Anillo Alis de oro 18 kt con circonios",
     message: "Hola Cuore, quiero consultar por el Anillo Alis.",
   },
   {
-    name: "Cadena Serafina",
-    category: "Plata 925",
-    image: "/optimized/products/joyeria-portada-480.webp",
-    width: 480,
-    height: 629,
-    alt: "Cadena Serafina de plata 925",
-    message: "Hola Cuore, quiero consultar por la Cadena Serafina.",
-  },
-  {
-    name: "Aros argolla clásicos",
-    category: "Plata 925",
-    image: "/optimized/products/aros-portada-480.webp",
-    width: 480,
-    height: 600,
-    alt: "Aros argolla clásicos de plata 925",
-    message: "Hola Cuore, quiero consultar por los aros argolla clásicos.",
+    name: "Anillo de promesa",
+    detail: "Plata 925",
+    image: "/anillodepromesa-plata925.webp",
+    width: 1344,
+    height: 1728,
+    position: "62% 54%",
+    alt: "Anillo de promesa de plata 925",
+    message: "Hola Cuore, quiero consultar por el Anillo de promesa de plata 925.",
   },
   {
     name: "Anillo Eterna",
-    category: "Plata 925 con circonios",
+    detail: "Plata 925 con circonios",
     image: "/optimized/products/AnilloEterna-Plata925yCirconios.webp",
     width: 800,
     height: 1060,
+    position: "50% 42%",
     alt: "Anillo Eterna de plata 925 con circonios",
     message: "Hola Cuore, quiero consultar por el Anillo Eterna.",
   },
@@ -71,442 +63,407 @@ const jewelryProducts = [
 
 const watchProducts = [
   {
-    name: "Casio Edifice EFR-552D-1AV",
-    category: "Edifice",
+    name: "Casio Edifice",
+    model: "EFR-552D-1AV",
     image: "/optimized/watches/casioedifice/casio-EFR-552D-1AV.webp",
-    alt: "Reloj Casio Edifice EFR-552D-1AV",
-    message: "Hola Cuore, quiero consultar por el reloj Casio Edifice EFR-552D-1AV.",
   },
   {
-    name: "Casio G-Shock GA-200RG-1A",
-    category: "G-Shock",
+    name: "Casio G-Shock",
+    model: "GA-200RG-1A",
     image: "/optimized/watches/gshock/GA-200RG-1A.webp",
-    alt: "Reloj Casio G-Shock GA-200RG-1A",
-    message: "Hola Cuore, quiero consultar por el reloj Casio G-Shock GA-200RG-1A.",
   },
   {
-    name: "Casio MTP-V002SG-9A",
-    category: "Clásicos",
+    name: "Casio Clásico",
+    model: "MTP-V002SG-9A",
     image: "/optimized/watches/casioclasico/MTP-V002SG-9A.webp",
-    alt: "Reloj Casio MTP-V002SG-9A",
-    message: "Hola Cuore, quiero consultar por el reloj Casio MTP-V002SG-9A.",
   },
   {
-    name: "Casio Edifice EF-328D-1A",
-    category: "Edifice",
+    name: "Casio Edifice",
+    model: "EF-328D-1A",
     image: "/optimized/watches/casioedifice/casio-EF-328D-1A.webp",
-    alt: "Reloj Casio Edifice EF-328D-1A",
-    message: "Hola Cuore, quiero consultar por el reloj Casio Edifice EF-328D-1A.",
   },
 ];
 
 function Home() {
-  const christmasProductsRef = useRef<HTMLUListElement>(null);
-  const [isMapLoaded, setIsMapLoaded] = useState(false);
-
-  const scrollChristmasProducts = (direction: -1 | 1) => {
-    const products = christmasProductsRef.current;
-    if (!products) return;
-
-    products.scrollBy({
-      left: direction * products.clientWidth * 0.8,
-      behavior: "smooth",
-    });
-  };
+  const isChristmasSeason = new Date() < CHRISTMAS_END;
 
   return (
     <main className="hm">
       {/* HERO */}
-      <section className="hm-hero" aria-labelledby="hm-title">
-        <div className="hm-wrap hm-hero__heading">
-          <h1 id="hm-title">
-            Más de 40 años en Río Grande.{" "}
-            <span className="hm-hero__trade">Joyería y relojería.</span>
-          </h1>
-        </div>
-
-        <div className="hm-wrap hm-hero__image">
-          <figure>
-            <img
-              src="/hero-1200.webp"
-              srcSet="/hero-640.webp 640w, /hero-1200.webp 1200w, /hero.webp 2400w"
-              sizes="(max-width: 700px) calc(100vw - 40px), min(100vw - 96px, 1280px)"
-              alt="Frente del local de Cuore en Av. Manuel Belgrano 616, Río Grande"
-              width={1200}
-              height={480}
-              fetchPriority="high"
-            />
-          </figure>
+      <section aria-labelledby="hm-title">
+        <div className="hm-hero__frame">
+          <img
+            className="hm-hero__image"
+            src="/hero-1200.webp"
+            srcSet="/hero-640.webp 640w, /hero-1200.webp 1200w, /hero.webp 2400w"
+            sizes="(max-width: 760px) 316vw, 100vw"
+            alt="Frente del local de Cuore, Joyería y Relojería, en Av. Manuel Belgrano 616, Río Grande"
+            width={2400}
+            height={960}
+            fetchPriority="high"
+          />
         </div>
 
         <div className="hm-wrap hm-hero__content">
-          <p>
-            Llevamos más de cuatro décadas en el oficio. Vendemos joyas y
-            relojes, y en nuestro taller propio fabricamos alianzas y reparamos
-            joyas y relojes.
-          </p>
+          <h1 id="hm-title">
+            Más de 40 años en Río&nbsp;Grande.
+            <br />
+            Joyería y relojería.
+          </h1>
 
-          <Link to="/joyeria" className="hm-btn">
-            Ver joyería
-          </Link>
+          <div className="hm-hero__copy">
+            <p>
+              Joyas, relojes y taller propio, donde fabricamos alianzas y
+              hacemos reparaciones.
+            </p>
+
+            <div className="hm-actions hm-actions--pair">
+              <Link to="/joyeria" className="hm-btn">
+                Ver joyería
+              </Link>
+              <Link to="/relojeria" className="hm-btn hm-btn--ghost">
+                Ver relojería
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* INFORMACIÓN */}
-      <section className="hm-info" aria-label="Información de Cuore">
-        <div className="hm-wrap">
-          <p>
-            <span>Envíos en Tierra del Fuego</span>
-            <span>3 y 6 cuotas sin interés</span>
-          </p>
-        </div>
+      <section className="hm-info" aria-label="Por qué comprar en Cuore">
+        <ul className="hm-wrap hm-info__wide">
+          <li>Taller propio en el local</li>
+          <li>3 y 6 cuotas sin interés</li>
+          <li>Envíos en Tierra del Fuego</li>
+          <li>Relojes con 2 años de garantía</li>
+        </ul>
+
+        <ul className="hm-info__compact">
+          <li>
+            <strong>Taller</strong> propio
+          </li>
+          <li>
+            <strong>3 y 6 cuotas</strong> sin interés
+          </li>
+          <li>
+            <strong>Envíos en</strong> la provincia
+          </li>
+          <li>
+            <strong>2 años garantía</strong> en relojes
+          </li>
+        </ul>
       </section>
 
-      {/* CATEGORÍAS */}
-      <section
-        className="hm-categories"
-        aria-label="Explorá nuestras categorías"
-      >
-        <div className="hm-wrap hm-categories__grid">
-          <article className="hm-category">
-            <Link to="/joyeria" className="hm-category__main">
-              <figure>
-                <img
-                  src="/optimized/products/joyeria-portada.webp"
-                  srcSet="/optimized/products/joyeria-portada-480.webp 480w, /optimized/products/joyeria-portada.webp 800w"
-                  sizes="(max-width: 700px) calc(100vw - 40px), 52vw"
-                  alt="Cadena Serafina de plata 925"
-                  width={800}
-                  height={1048}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
-              <h2 className="hm-h2">Joyería</h2>
-            </Link>
+      {/* NAVIDAD: se oculta sola al terminar la temporada */}
+      {isChristmasSeason && (
+        <section aria-labelledby="hm-navidad">
+          <div className="hm-christmas">
+            <div className="hm-christmas__copy">
+              <h2 id="hm-navidad" className="hm-h2 hm-h2--large">
+                Renová la Navidad
+              </h2>
+              <p className="hm-christmas__date">Hasta el 31 de diciembre</p>
+              <p className="hm-christmas__text">
+                Cuore es la casa de Papá Noel. Más de 140 adornos, pesebres y
+                árboles te esperan en el local.
+              </p>
 
-            <p className="hm-p">
-              Anillos, collares, pulseras y aros. Las alianzas las fabricamos en
-              nuestro taller, en plata 925, plata con oro y oro 18 kt.
-            </p>
+              <div className="hm-actions">
+                <Link to="/navidad" className="hm-btn hm-btn--light">
+                  Ver todo Navidad
+                </Link>
+                <a
+                  className="hm-christmas__link"
+                  href={GENERAL_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Consultar por WhatsApp
+                </a>
+              </div>
+            </div>
 
-            <Link to="/joyeria" className="hm-link">
-              Ver joyería
-            </Link>
-          </article>
-
-          <article className="hm-category hm-category--watches">
-            <Link to="/relojeria" className="hm-category__main">
-              <figure>
-                <img
-                  src="/optimized/products/relojes-portada.webp"
-                  alt="Reloj Casio en muñeca"
-                  width={384}
-                  height={512}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
-              <h2 className="hm-h2">Relojería</h2>
-            </Link>
-
-            <p className="hm-p">
-              Trabajamos con 32 marcas de relojes. Todos nuestros relojes
-              cuentan con dos años de garantía.
-            </p>
-
-            <Link to="/relojeria" className="hm-link">
-              Ver relojería
-            </Link>
-          </article>
-        </div>
-      </section>
-
-      {/* NAVIDAD */}
-      <section className="hm-christmas" aria-labelledby="hm-navidad">
-        <div className="hm-wrap">
-          <div className="hm-christmas__heading">
-            <h2 className="hm-h2" id="hm-navidad">
-              Es hora de renovar el arbolito, luces y adornos
-            </h2>
-            <Link to="/navidad" className="hm-link">
-              Ver Navidad
-            </Link>
+            <img
+              className="hm-christmas__image"
+              src="/portada-navidad.webp"
+              alt="Papá Noel saludando frente a la vidriera de Cuore, con arbolitos y luces"
+              width={916}
+              height={1563}
+              loading="lazy"
+              decoding="async"
+            />
           </div>
 
-          <div className="hm-christmas__layout">
-            <Link
-              to="/navidad"
-              className="hm-christmas__promo"
-              aria-label="Ver el catálogo de Navidad de Cuore"
+          <div className="hm-wrap hm-christmas__categories">
+            {christmasCategories.map((category) => (
+              <Link
+                key={category.id}
+                to={`/navidad?categoria=${category.id}#productos`}
+              >
+                <img
+                  src={category.thumbnail}
+                  alt=""
+                  width={800}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="hm-name">{category.label}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* JOYAS Y RELOJES */}
+      <section
+        className="hm-wrap hm-section"
+        aria-labelledby="hm-piezas"
+      >
+        <div className="hm-products__heading">
+          <h2 id="hm-piezas" className="hm-h2">
+            Joyas y relojes para regalar
+          </h2>
+          <p>Tocá la que te guste: por WhatsApp te pasamos precio y cuotas.</p>
+        </div>
+
+        <div className="hm-jewelry">
+          {jewelryProducts.map((product) => (
+            <a
+              key={product.name}
+              href={whatsappLink(product.message)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Consultar por ${product.name} en WhatsApp`}
             >
               <img
-                src="/portada-navidad-600.webp"
-                srcSet="/portada-navidad-320.webp 320w, /portada-navidad-600.webp 600w, /portada-navidad.webp 916w"
-                sizes="(max-width: 700px) 34vw, 220px"
-                alt="Renová la Navidad. Cuore, la casa de Papá Noel."
-                width={916}
-                height={1563}
+                src={product.image}
+                alt={product.alt}
+                width={product.width}
+                height={product.height}
+                style={{ objectPosition: product.position }}
                 loading="lazy"
                 decoding="async"
               />
-            </Link>
+              <span className="hm-name">{product.name}</span>
+              <span className="hm-detail">{product.detail}</span>
+            </a>
+          ))}
+        </div>
 
-            <div className="hm-christmas__carousel">
-              <button
-                type="button"
-                className="hm-christmas__arrow"
-                aria-label="Ver productos navideños anteriores"
-                onClick={() => scrollChristmasProducts(-1)}
-              >
-                <ChevronLeft size={20} aria-hidden="true" />
-              </button>
+        <div className="hm-grid hm-watches">
+          {watchProducts.map((product) => (
+            <a
+              key={product.model}
+              href={whatsappLink(
+                `Hola Cuore, quiero consultar por el reloj ${product.name} ${product.model}.`,
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Consultar por ${product.name} ${product.model} en WhatsApp`}
+            >
+              <img
+                src={product.image}
+                alt={`Reloj ${product.name} ${product.model}`}
+                width={704}
+                height={880}
+                loading="lazy"
+                decoding="async"
+              />
+              <span className="hm-name">{product.name}</span>
+              <span className="hm-detail">{product.model}</span>
+            </a>
+          ))}
+        </div>
 
-              <ul className="hm-christmas__products" ref={christmasProductsRef}>
-                {homeChristmasProducts.map((product) => (
-                  <li className="hm-christmas-card" key={product.id}>
-                    <a
-                      className="hm-christmas-card__link"
-                      href={productWhatsappLink(product)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Consultar por ${product.label} en WhatsApp`}
-                    >
-                      <span className="hm-christmas-card__image">
-                        <img
-                          src={product.image.replace(
-                            "/navidad-cuore/",
-                            "/navidad-cuore/thumbs/",
-                          )}
-                          srcSet={`${product.image.replace("/navidad-cuore/", "/navidad-cuore/thumbs/")} 320w, ${product.image} 800w`}
-                          sizes="(max-width: 700px) 150px, 180px"
-                          alt={product.alt}
-                          width={320}
-                          height={320}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </span>
-                      <span className="hm-christmas-card__info">
-                        <span className="hm-christmas-card__code">
-                          Cód. {product.code}
-                        </span>
-                        <span className="hm-christmas-card__name">
-                          {product.label}
-                        </span>
-                        <span className="hm-christmas-card__action">
-                          Consultar
-                        </span>
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-
-              <button
-                type="button"
-                className="hm-christmas__arrow"
-                aria-label="Ver más productos navideños"
-                onClick={() => scrollChristmasProducts(1)}
-              >
-                <ChevronRight size={20} aria-hidden="true" />
-              </button>
-            </div>
-          </div>
+        <div className="hm-actions hm-actions--pair hm-products__more">
+          <Link to="/joyeria" className="hm-btn hm-btn--ghost">
+            <span>
+              Ver <span className="hm-wide-only">toda la </span>joyería
+            </span>
+          </Link>
+          <Link to="/relojeria" className="hm-btn hm-btn--ghost">
+            <span>
+              Ver <span className="hm-wide-only">toda la </span>relojería
+            </span>
+          </Link>
         </div>
       </section>
 
-      {/* PRODUCTOS */}
-      <section className="hm-products" aria-labelledby="hm-piezas">
-        <div className="hm-wrap">
-          <div className="hm-products__heading">
-            <h2 className="hm-h2" id="hm-piezas">
-              Joyería y relojería destacada
-            </h2>
+      {/* ALIANZAS */}
+      <section className="hm-rings" aria-labelledby="hm-alianzas">
+        <img
+          src="/optimized/products/alianzas-portada.webp"
+          alt="Par de alianzas en un estuche de Cuore"
+          width={1536}
+          height={1024}
+          loading="lazy"
+          decoding="async"
+        />
 
-            <Link
-              to="/joyeria"
-              className="hm-link"
-              aria-label="Ver el catálogo de joyería"
+        <div className="hm-rings__copy">
+          <h2 id="hm-alianzas" className="hm-h2 hm-h2--large">
+            Tu alianza, hecha en nuestro taller
+          </h2>
+          <p>
+            En plata 925, plata con oro u oro 18 kt. La fabricamos en Río
+            Grande, con más de 40 años en el oficio.
+          </p>
+          <a
+            className="hm-btn"
+            href={whatsappLink("Hola Cuore, quiero consultar por alianzas.")}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Consultar por alianzas
+          </a>
+        </div>
+      </section>
+
+      {/* OCASIONES */}
+      <section className="hm-wrap hm-section" aria-labelledby="hm-ocasion">
+        <h2 id="hm-ocasion" className="hm-h2">
+          ¿Qué estás buscando?
+        </h2>
+
+        <div className="hm-grid hm-occasions">
+          <a
+            href={whatsappLink(
+              "Hola Cuore, quiero consultar por anillos de compromiso.",
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="/optimized/products/anillo-compromiso-portada.webp"
+              alt="Anillo de compromiso dorado con piedra central, puesto en la mano"
+              width={540}
+              height={720}
+              loading="lazy"
+              decoding="async"
+            />
+            <span className="hm-name">Pedir la mano</span>
+            <span className="hm-detail">Anillos de compromiso</span>
+          </a>
+
+          <Link to="/joyeria">
+            <img
+              src="/optimized/products/pulsera-flor-portada.webp"
+              alt="Pulsera con una flor de piedras rosas, sobre la mano"
+              width={522}
+              height={696}
+              loading="lazy"
+              decoding="async"
+            />
+            <span className="hm-name">Hacer un regalo</span>
+            <span className="hm-detail">Collares, pulseras y aros</span>
+          </Link>
+
+          <Link to="/relojeria">
+            <img
+              src="/optimized/products/relojes-portada.webp"
+              alt="Reloj Casio en la muñeca"
+              width={384}
+              height={512}
+              style={{ objectPosition: "70% 50%" }}
+              loading="lazy"
+              decoding="async"
+            />
+            <span className="hm-name">Elegir un reloj</span>
+            <span className="hm-detail">Casio y otras marcas</span>
+          </Link>
+
+          <Link to="/taller">
+            <img
+              src="/optimized/banners/destacados-relojeria.webp"
+              alt="Manos reparando un reloj"
+              width={1920}
+              height={1280}
+              style={{ objectPosition: "64% 50%" }}
+              loading="lazy"
+              decoding="async"
+            />
+            <span className="hm-name">Reparar una pieza</span>
+            <span className="hm-detail">Joyas y relojes</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* COMPRA DE ORO */}
+      <section className="hm-gold" aria-labelledby="hm-oro">
+        <div className="hm-wrap hm-gold__grid">
+          <h2 id="hm-oro" className="hm-h2">
+            Compramos tu oro
+          </h2>
+          <div>
+            <p>
+              Traé tu oro usado de 18 kt. Lo tasamos en el local, con vos
+              presente, y te pagamos en el momento, en efectivo.
+            </p>
+            <a
+              className="hm-btn"
+              href={whatsappLink(
+                "Hola Cuore, quiero consultar por la compra de oro.",
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              Ver joyería
-            </Link>
-          </div>
-
-          <div className="hm-jewelry-grid">
-            {jewelryProducts.map((product) => (
-              <a
-                className="hm-jewelry-card"
-                href={whatsappLink(product.message)}
-                target="_blank"
-                rel="noopener noreferrer"
-                key={product.name}
-                aria-label={`Consultar por ${product.name} en WhatsApp`}
-              >
-                <span className="hm-jewelry-card__image">
-                  <img
-                    src={product.image}
-                    alt={product.alt}
-                    width={product.width}
-                    height={product.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
-
-                <span className="hm-jewelry-card__info">
-                  {product.category && (
-                    <span className="hm-meta">{product.category}</span>
-                  )}
-                  <span className="hm-jewelry-card__name">
-                    {product.name}
-                  </span>
-                </span>
-              </a>
-            ))}
-          </div>
-
-          <div className="hm-watches-panel">
-            <div className="hm-watches-grid">
-              {watchProducts.map((product) => (
-                <a
-                  className="hm-watch-card"
-                  href={whatsappLink(product.message)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  key={product.name}
-                  aria-label={`Consultar por ${product.name} en WhatsApp`}
-                >
-                  <span className="hm-watch-card__image">
-                    <img
-                      src={product.image}
-                      alt={product.alt}
-                      width={704}
-                      height={880}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </span>
-
-                  {product.category && (
-                    <span className="hm-meta">{product.category}</span>
-                  )}
-                  <span className="hm-watch-card__name">
-                    {product.name}
-                  </span>
-                </a>
-              ))}
-            </div>
+              Consultar por mi oro
+            </a>
           </div>
         </div>
       </section>
 
       {/* UBICACIÓN */}
-      <section className="hm-location" id="ubicacion" aria-labelledby="hm-ubi">
-        <div className="hm-wrap hm-location__grid">
-          <div className="hm-location__content">
-            <h2 className="hm-h2" id="hm-ubi">
-              Nuestra joyería en Río Grande
-            </h2>
-
-            <p className="hm-p">
-              Te esperamos en el local. Las consultas sobre productos y
-              disponibilidad también las atendemos por WhatsApp.
-            </p>
-
-            <div className="hm-contact">
-              <div>
-                <span className="hm-meta">Dirección</span>
-                <span className="hm-contact__value">
-                  Av. Manuel Belgrano 616, Río Grande, Tierra del Fuego
-                </span>
-              </div>
-
-              <div>
-                <span className="hm-meta">WhatsApp</span>
-                <a
-                  className="hm-contact__value"
-                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  +54 9 2964 55-7378
-                </a>
-              </div>
-
-              <div>
-                <span className="hm-meta">Instagram</span>
-                <a
-                  className="hm-contact__value"
-                  href={INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  @cuorejoyeria_
-                </a>
-              </div>
-            </div>
-
+      <section
+        id="ubicacion"
+        className="hm-wrap hm-section hm-location"
+        aria-labelledby="hm-ubi"
+      >
+        <div>
+          <h2 id="hm-ubi" className="hm-h2">
+            Vení a vernos al local
+          </h2>
+          <p className="hm-location__address">
+            Av.&nbsp;Manuel&nbsp;Belgrano&nbsp;616, Río&nbsp;Grande
+          </p>
+          <p>
+            Lunes a sábados
+            <br />
+            10:00 a 13:00 y 16:00 a 20:30&nbsp;hs
+          </p>
+          <p>
+            WhatsApp{" "}
             <a
-              className="hm-btn hm-btn--ghost"
-              href={MAPS_URL}
+              href="https://wa.me/5492964557378"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Cómo llegar
+              +54 9 2964 55-7378
             </a>
-          </div>
-
-          <div className="hm-location__map">
-            {isMapLoaded ? (
-              <iframe
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                src="https://www.google.com/maps?q=Av.%20Manuel%20Belgrano%20616%2C%20R%C3%ADo%20Grande%2C%20Tierra%20del%20Fuego&output=embed"
-                title="Ubicación de Cuore en Av. Manuel Belgrano 616, Río Grande"
-              />
-            ) : (
-              <div className="hm-location__map-facade">
-                <MapPin size={28} aria-hidden="true" />
-                <p>Av. Manuel Belgrano 616, Río Grande</p>
-                <button
-                  type="button"
-                  className="hm-btn hm-btn--ghost"
-                  onClick={() => setIsMapLoaded(true)}
-                >
-                  Cargar mapa interactivo
-                </button>
-              </div>
-            )}
-          </div>
+            <br />
+            Instagram{" "}
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+              @cuorejoyeria_
+            </a>
+          </p>
+          <a
+            className="hm-btn hm-btn--ghost"
+            href={MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Cómo llegar
+          </a>
         </div>
-      </section>
 
-      {/* TALLER */}
-      <section className="hm-workshop" aria-labelledby="hm-taller">
-        <div className="hm-wrap hm-workshop__grid">
-          <div className="hm-workshop__content">
-            <h2 className="hm-h2" id="hm-taller">
-              Taller de joyería y relojería
-            </h2>
-
-            <p className="hm-p">
-              Alianzas en plata 925, plata con oro y oro 18 kt, y reparación de
-              joyas y relojes. Todo el trabajo se hace en el taller del local.
-            </p>
-          </div>
-
-          <figure className="hm-workshop__image">
-            <img
-              src="/optimized/products/alianza-portada.webp"
-              alt="Anillo de alianza en mano"
-              width={800}
-              height={1067}
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-        </div>
+        <iframe
+          className="hm-location__map"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Av.%20Manuel%20Belgrano%20616%2C%20R%C3%ADo%20Grande%2C%20Tierra%20del%20Fuego&output=embed"
+          title={`Mapa interactivo: Cuore en ${STORE_ADDRESS}, Río Grande`}
+        />
       </section>
     </main>
   );
