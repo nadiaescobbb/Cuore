@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   christmasCategoryDefinitions,
@@ -85,6 +86,31 @@ const watchProducts = [
 ];
 
 function Home() {
+  const heroActions = useRef<HTMLDivElement>(null);
+
+  // En celular, el botón flotante de WhatsApp aparece recién después de pasar
+  // los botones de la portada, para no taparlos (ver WhatsAppButton.css).
+  useLayoutEffect(() => {
+    const actions = heroActions.current;
+    if (!actions) return;
+
+    const root = document.documentElement;
+    const update = (bottom: number) =>
+      root.classList.toggle("whatsapp-en-espera", bottom > 0);
+
+    update(actions.getBoundingClientRect().bottom);
+
+    const observer = new IntersectionObserver(([entry]) =>
+      update(entry.boundingClientRect.bottom),
+    );
+    observer.observe(actions);
+
+    return () => {
+      observer.disconnect();
+      root.classList.remove("whatsapp-en-espera");
+    };
+  }, []);
+
   const isChristmasSeason = new Date() < CHRISTMAS_END;
 
   return (
@@ -104,7 +130,7 @@ function Home() {
               reparaciones.
             </p>
 
-            <div className="hm-actions hm-actions--pair">
+            <div className="hm-actions hm-actions--pair" ref={heroActions}>
               <Link to="/joyeria" className="hm-btn">
                 Ver joyería
               </Link>

@@ -35,6 +35,13 @@
   }
 }
 
+/* En la portada del celular espera a que pasen los botones principales. */
+@media (max-width: 760px) {
+  .whatsapp-en-espera .floating-whatsapp {
+    visibility: hidden;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .floating-whatsapp {
     transition: none;

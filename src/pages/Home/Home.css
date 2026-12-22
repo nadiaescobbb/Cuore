@@ -298,11 +298,8 @@
 ========================================================= */
 
 .hm-products__heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px 48px;
+  display: grid;
+  gap: 16px;
 }
 
 .hm-products__heading p {
