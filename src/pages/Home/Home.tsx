@@ -90,41 +90,43 @@ function Home() {
   return (
     <main className="hm">
       {/* HERO */}
-      <section aria-labelledby="hm-title">
-        <div className="hm-hero__frame">
-          <img
-            className="hm-hero__image"
-            src="/hero-1200.webp"
-            srcSet="/hero-640.webp 640w, /hero-1200.webp 1200w, /hero.webp 2400w"
-            sizes="(max-width: 760px) 316vw, 100vw"
-            alt="Frente del local de Cuore, Joyería y Relojería, en Av. Manuel Belgrano 616, Río Grande"
-            width={2400}
-            height={960}
-            fetchPriority="high"
-          />
-        </div>
-
-        <div className="hm-wrap hm-hero__content">
+      <section className="hm-hero" aria-labelledby="hm-title">
+        <div className="hm-wrap hm-hero__heading">
           <h1 id="hm-title">
             Más de 40 años en Río&nbsp;Grande.
             <br />
             Joyería y relojería.
           </h1>
+        </div>
 
-          <div className="hm-hero__copy">
-            <p>
-              Joyas, relojes y taller propio, donde fabricamos alianzas y
-              hacemos reparaciones.
-            </p>
+        <div className="hm-hero__media">
+          <div className="hm-hero__frame">
+            <img
+              className="hm-hero__image"
+              src="/hero-1200.webp"
+              srcSet="/hero-640.webp 640w, /hero-1200.webp 1200w, /hero.webp 2400w"
+              sizes="(max-width: 760px) 316vw, min(100vw - 48px, 1344px)"
+              alt="Frente del local de Cuore, Joyería y Relojería, en Av. Manuel Belgrano 616, Río Grande"
+              width={2400}
+              height={960}
+              fetchPriority="high"
+            />
+          </div>
+        </div>
 
-            <div className="hm-actions hm-actions--pair">
-              <Link to="/joyeria" className="hm-btn">
-                Ver joyería
-              </Link>
-              <Link to="/relojeria" className="hm-btn hm-btn--ghost">
-                Ver relojería
-              </Link>
-            </div>
+        <div className="hm-wrap hm-hero__content">
+          <p>
+            Joyas, relojes y taller propio, donde fabricamos alianzas y hacemos
+            reparaciones.
+          </p>
+
+          <div className="hm-actions hm-actions--pair">
+            <Link to="/joyeria" className="hm-btn">
+              Ver joyería
+            </Link>
+            <Link to="/relojeria" className="hm-btn hm-btn--ghost">
+              Ver relojería
+            </Link>
           </div>
         </div>
       </section>
