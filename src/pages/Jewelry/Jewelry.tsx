@@ -194,6 +194,22 @@ function JewelryCatalog() {
 
   return (
     <main className="jewelry-page">
+      {/* PORTADA */}
+      <div className="jewelry-container jewelry-cover">
+        <picture>
+          <source
+            media="(max-width: 760px)"
+            srcSet="/optimized/banners/joyeria-portada-celular.webp"
+          />
+          <img
+            src="/optimized/banners/joyeria-portada.webp"
+            alt="Cuatro anillos plateados con piedras, sobre una cinta blanca"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
+      </div>
+
       {/* APERTURA */}
       <section
         className="jewelry-container jewelry-intro"
