@@ -202,7 +202,7 @@ function JewelryCatalog() {
             srcSet="/optimized/banners/joyeria-portada-celular.webp"
           />
           <img
-            src="/optimized/banners/joyeria-portada.webp"
+            src="/optimized/banners/joyeria-anillos.webp"
             alt="Cuatro anillos plateados con piedras, sobre una cinta blanca"
             fetchPriority="high"
             decoding="async"
