@@ -105,19 +105,30 @@
    APERTURA Y FILTROS
 ========================================================= */
 
+.jewelry-cover {
+  padding-top: 8px;
+}
+
+/* Misma altura que la portada de Relojería: el título y los filtros entran
+   en la primera pantalla. */
+.jewelry-cover img {
+  aspect-ratio: 3.5;
+  object-position: 50% 60%;
+}
+
 .jewelry-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
   align-items: end;
   gap: 20px 48px;
-  padding-top: 28px;
+  padding-top: 36px;
 }
 
 .jewelry-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 36px;
-  margin-top: 36px;
+  margin-top: 28px;
 }
 
 .jewelry-filter {
@@ -316,6 +327,15 @@
 @media (max-width: 760px) {
   .jewelry-page p {
     line-height: 1.65;
+  }
+
+  .jewelry-cover {
+    padding: 4px 0 0;
+  }
+
+  .jewelry-cover img {
+    aspect-ratio: 1.5;
+    object-position: 50% 50%;
   }
 
   .jewelry-intro,
