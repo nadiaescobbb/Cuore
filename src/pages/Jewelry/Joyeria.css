@@ -1,133 +1,123 @@
-/* Joyería — Cuore
-   Mismo sistema editorial que Home y Navidad: blanco, gris de superficie
-   y carbón. El rojo queda reservado a la acción principal. */
+/* =========================================================
+   JOYERÍA — CUORE
+   Mismo sistema que la home: un margen lateral (--edge) y un
+   espacio entre secciones (--air). El rojo queda para las
+   acciones.
+========================================================= */
 
 .jewelry-page {
+  --edge: clamp(24px, 3.75vw, 48px);
+  --air: clamp(112px, 10.6vw, 152px);
+
   width: 100%;
   overflow: clip;
   background: var(--color-white);
   color: var(--color-text);
 }
 
-.jewelry-container {
+.jewelry-page * {
+  min-width: 0;
+}
+
+.jewelry-page img {
+  display: block;
   width: 100%;
-  max-width: var(--container-editorial);
-  margin-inline: auto;
-  padding-inline: 48px;
-}
-
-/* Tipografía */
-
-.jewelry-page h1 {
-  max-width: 900px;
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: clamp(40px, 3.9vw, 56px);
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-}
-
-.jewelry-page h2 {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: clamp(32px, 3.1vw, 44px);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  object-fit: cover;
+  /* Se ve mientras la foto termina de cargar. */
+  background: var(--color-surface);
 }
 
 .jewelry-page p {
   margin: 0;
-  color: var(--color-muted);
-  font-size: 16px;
-  line-height: 1.62;
+  font-size: 17px;
+  line-height: 1.6;
+  text-wrap: pretty;
 }
 
-/* Acción principal */
+.jewelry-container {
+  width: 100%;
+  max-width: var(--container-editorial);
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
 
-.jewelry-button {
+/* =========================================================
+   TIPOGRAFÍA
+========================================================= */
+
+.jewelry-page h1,
+.jewelry-page h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.jewelry-page h1 {
+  font-size: clamp(39px, 4.4vw, 56px);
+  line-height: 1.04;
+}
+
+.jewelry-page h2 {
+  font-size: clamp(32px, 3.1vw, 42px);
+  line-height: 1.1;
+}
+
+.jewelry-page .jewelry-alliances h2 {
+  font-size: clamp(38px, 4.4vw, 60px);
+  line-height: 1.04;
+}
+
+/* =========================================================
+   BOTONES
+========================================================= */
+
+.jewelry-page .jewelry-button {
   display: inline-flex;
+  padding: 15px 26px;
   background: var(--color-brand);
   color: var(--color-white);
+  font-size: 15px;
+  line-height: 1.4;
   text-align: center;
-  transition: background 180ms ease;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
 }
 
-.jewelry-button:hover {
+.jewelry-page .jewelry-button:hover {
   background: var(--color-brand-hover);
 }
 
-/* Apertura */
+.jewelry-page .jewelry-button--ghost {
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 1px var(--color-text);
+}
+
+.jewelry-page .jewelry-button--ghost:hover {
+  background: var(--color-text);
+  color: var(--color-white);
+}
+
+/* =========================================================
+   APERTURA Y FILTROS
+========================================================= */
 
 .jewelry-intro {
-  padding-top: 48px;
-  padding-bottom: 24px;
-}
-
-.jewelry-intro p {
-  max-width: 660px;
-  margin-top: 20px;
-}
-
-/* Alianzas */
-
-.jewelry-alliances__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px;
-  align-items: center;
-}
-
-.jewelry-alliances__media {
-  display: block;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  background: var(--color-surface);
-}
-
-.jewelry-alliances__media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 58%;
-  transition: transform 400ms ease;
-}
-
-.jewelry-alliances__media:hover img {
-  transform: scale(1.02);
-}
-
-.jewelry-alliances__media:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 4px;
-}
-
-.jewelry-alliances__content {
-  max-width: 440px;
-}
-
-.jewelry-alliances__content h2 {
-  margin-bottom: 16px;
-}
-
-.jewelry-alliances__content p {
-  margin-bottom: 28px;
-}
-
-/* Filtros y catálogo */
-
-.jewelry-catalog {
-  padding-top: 64px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+  align-items: end;
+  gap: 20px 48px;
+  padding-top: 28px;
 }
 
 .jewelry-filters {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 28px;
-  margin-bottom: 24px;
+  gap: 4px 36px;
+  margin-top: 36px;
 }
 
 .jewelry-filter {
@@ -138,7 +128,7 @@
   background: transparent;
   color: var(--color-muted);
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.4;
   cursor: pointer;
@@ -152,337 +142,292 @@
 }
 
 .jewelry-filter--active {
+  border-bottom-color: var(--color-text);
   color: var(--color-text);
   font-weight: 600;
-  border-bottom-color: var(--color-text);
 }
 
-.jewelry-filter:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 4px;
-}
+/* =========================================================
+   PIEZAS
+========================================================= */
 
 .jewelry-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 40px 28px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 64px 24px;
+  margin-top: 24px;
 }
 
-.jewelry-product {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 12px;
-  color: var(--color-text);
-  text-decoration: none;
-}
-
-.jewelry-product__image {
-  display: block;
+.jewelry-grid img {
   aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: var(--color-surface);
 }
 
-.jewelry-product__image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 400ms ease;
+/* Fila destacada: la primera pieza ocupa el doble. */
+.jewelry-grid--featured {
+  grid-template-columns: 2fr 1fr 1fr;
 }
 
-.jewelry-product:hover .jewelry-product__image img {
-  transform: scale(1.03);
+.jewelry-grid--featured img {
+  height: clamp(240px, 34vw, 500px);
+  aspect-ratio: auto;
 }
 
-.jewelry-product__info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.jewelry-grid--featured + .jewelry-grid {
+  margin-top: 64px;
+}
+
+.jewelry-grid--four {
+  grid-template-columns: repeat(4, 1fr);
 }
 
 .jewelry-product__name {
-  font-size: 15px;
+  display: block;
+  margin-top: 16px;
+  font-family: var(--font-heading);
+  font-size: 22px;
   font-weight: 600;
-  line-height: 1.4;
-}
-
-.jewelry-product:hover .jewelry-product__name {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  line-height: 1.2;
 }
 
 .jewelry-product__metal {
+  display: block;
+  margin-top: 4px;
   color: var(--color-muted);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
-.jewelry-product:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 4px;
-}
-
-.jewelry-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-}
-
-.jewelry-empty p {
-  max-width: 440px;
-}
-
-.jewelry-empty__reset {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-text);
-  font-family: var(--font-body);
+.jewelry-product__action {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--color-brand);
   font-size: 14px;
   font-weight: 600;
+  line-height: 1.5;
+}
+
+.jewelry-product:hover .jewelry-product__action {
   text-decoration: underline;
   text-underline-offset: 4px;
-  cursor: pointer;
 }
 
-.jewelry-empty__reset:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 4px;
+/* Categoría con una sola pieza: foto grande y datos al costado. */
+.jewelry-grid--single {
+  grid-template-columns: 1fr;
 }
 
-/* Cierre */
+.jewelry-grid--single .jewelry-product {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  grid-template-rows: 1fr auto auto auto 1fr;
+  column-gap: clamp(32px, 6vw, 88px);
+}
+
+.jewelry-grid--single img {
+  grid-row: 1 / -1;
+  height: clamp(320px, 42vw, 600px);
+  aspect-ratio: auto;
+}
+
+.jewelry-grid--single .jewelry-product__name {
+  grid-area: 2 / 2;
+  margin-top: 0;
+  font-size: clamp(32px, 3.1vw, 42px);
+  line-height: 1.1;
+}
+
+.jewelry-grid--single .jewelry-product__metal {
+  grid-area: 3 / 2;
+}
+
+.jewelry-grid--single .jewelry-product__action {
+  grid-area: 4 / 2;
+}
+
+/* =========================================================
+   ALIANZAS
+========================================================= */
+
+.jewelry-alliances {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  align-items: center;
+  margin-top: var(--air);
+}
+
+/* Con el filtro Alianzas ocupa el lugar de la grilla. */
+.jewelry-alliances--only {
+  margin-top: 24px;
+}
+
+.jewelry-alliances img {
+  height: clamp(320px, 42vw, 600px);
+  object-position: 50% 62%;
+}
+
+.jewelry-alliances__copy {
+  padding-left: clamp(32px, 6vw, 88px);
+}
+
+.jewelry-page .jewelry-alliances p {
+  margin: 20px 0 32px;
+}
+
+/* =========================================================
+   CIERRE
+========================================================= */
 
 .jewelry-close {
-  margin-top: 80px;
-  background: var(--color-surface);
-}
-
-.jewelry-close__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 360px;
-  align-items: start;
-  gap: 80px;
-  padding-block: 64px;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px clamp(32px, 5vw, 72px);
+  padding-block: var(--air);
 }
 
-.jewelry-close h2 {
-  max-width: 460px;
-  font-size: clamp(30px, 2.8vw, 40px);
+.jewelry-page .jewelry-close p {
+  max-width: 520px;
+  margin-bottom: 28px;
 }
 
-.jewelry-close__text p {
-  max-width: 460px;
-  margin-top: 16px;
+.jewelry-close__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
 }
 
-.jewelry-close__aside .jewelry-fact {
-  padding-block: 14px;
-  color: var(--color-text);
+.jewelry-link {
+  padding-block: 12px;
   font-size: 15px;
-  font-weight: 500;
-  line-height: 1.45;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
 }
 
-.jewelry-close__aside .jewelry-button {
-  width: 100%;
-  margin-top: 28px;
+.jewelry-link:hover {
+  color: var(--color-brand);
 }
 
-/* Tableta */
+/* =========================================================
+   CELULAR
+========================================================= */
 
-@media (max-width: 1200px) {
-  .jewelry-grid {
-    gap: 40px 24px;
+@media (max-width: 760px) {
+  .jewelry-page p {
+    line-height: 1.65;
   }
 
-  .jewelry-close__grid {
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 64px;
-  }
-}
-
-@media (max-width: 1024px) {
-  .jewelry-container {
-    padding-inline: 40px;
-  }
-
-  .jewelry-alliances__grid {
-    gap: 40px;
-  }
-
-  .jewelry-catalog {
-    padding-top: 56px;
-  }
-
-  .jewelry-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .jewelry-close__grid {
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 48px;
-  }
-}
-
-@media (max-width: 900px) {
-  .jewelry-alliances__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-  }
-
-  .jewelry-alliances__content {
-    max-width: 540px;
-  }
-
-  .jewelry-close__grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    padding-block: 48px;
-  }
-
-  .jewelry-close__aside .jewelry-button {
-    margin-top: 24px;
-  }
-}
-
-/* Celular */
-
-@media (max-width: 767px) {
-  .jewelry-container {
-    padding-inline: 20px;
+  .jewelry-intro,
+  .jewelry-alliances,
+  .jewelry-close {
+    grid-template-columns: 1fr;
   }
 
   .jewelry-intro {
+    gap: 18px;
     padding-top: 32px;
-    padding-bottom: 20px;
   }
 
-  .jewelry-page h1 {
-    font-size: clamp(38px, 10vw, 44px);
-    line-height: 1.06;
-  }
-
-  .jewelry-page h2 {
-    font-size: 32px;
-  }
-
-  .jewelry-intro p {
-    max-width: 340px;
-    margin-top: 14px;
-    font-size: 15px;
-    line-height: 1.6;
-  }
-
-  .jewelry-alliances__grid {
-    gap: 20px;
-  }
-
-  .jewelry-alliances__content h2 {
-    margin-bottom: 10px;
-    font-size: 30px;
-  }
-
-  .jewelry-alliances__content p {
-    max-width: 320px;
-    margin-bottom: 18px;
-    font-size: 15px;
-    line-height: 1.6;
-  }
-
-  .jewelry-alliances__content .jewelry-button {
-    display: flex;
-    width: 100%;
-  }
-
-  .jewelry-catalog {
-    padding-top: 40px;
-  }
-
-  .jewelry-filters {
-    gap: 4px 24px;
-    margin-bottom: 20px;
-  }
-
-  .jewelry-filter {
-    font-size: 13px;
-  }
-
-  .jewelry-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 16px;
-  }
-
-  .jewelry-product {
-    gap: 10px;
-  }
-
-  .jewelry-product__name {
-    font-size: 14px;
-    line-height: 1.42;
-  }
-
-  .jewelry-product__metal {
-    font-size: 12px;
-  }
-
-  .jewelry-close {
-    margin-top: 48px;
-  }
-
-  .jewelry-close__grid {
-    gap: 24px;
-    padding-block: 40px;
-  }
-
-  .jewelry-close h2 {
-    font-size: 30px;
-  }
-
-  .jewelry-close__text p {
-    margin-top: 12px;
-    font-size: 15px;
-    line-height: 1.6;
-  }
-
-  .jewelry-close__aside .jewelry-fact {
-    padding-block: 12px;
-    font-size: 14px;
-  }
-
-  .jewelry-close__aside .jewelry-fact:first-child {
-    padding-top: 0;
-  }
-
-  .jewelry-close__aside .jewelry-button {
-    display: flex;
-    margin-top: 20px;
-  }
-}
-
-/* Celular chico: los filtros pasan a dos filas de tres */
-
-@media (max-width: 480px) {
   .jewelry-filters {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 12px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px 12px;
+    margin-top: 32px;
   }
 
   .jewelry-filter {
     justify-self: start;
   }
+
+  .jewelry-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px 16px;
+    margin-top: 28px;
+  }
+
+  .jewelry-grid--featured + .jewelry-grid {
+    margin-top: 48px;
+  }
+
+  .jewelry-grid--featured img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .jewelry-grid--featured .jewelry-product:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .jewelry-grid--featured .jewelry-product:first-child img {
+    aspect-ratio: 1.1;
+  }
+
+  .jewelry-grid--single {
+    grid-template-columns: 1fr;
+  }
+
+  .jewelry-grid--single .jewelry-product {
+    display: block;
+  }
+
+  .jewelry-grid--single img {
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .jewelry-product__name,
+  .jewelry-grid--single .jewelry-product__name {
+    margin-top: 18px;
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .jewelry-product__metal {
+    margin-top: 6px;
+    font-size: 13.5px;
+  }
+
+  /* Alianzas: título, foto, texto y botón, como en la home. */
+  .jewelry-alliances__copy {
+    display: contents;
+  }
+
+  .jewelry-alliances h2 {
+    order: 1;
+  }
+
+  .jewelry-alliances img {
+    order: 2;
+    height: auto;
+    aspect-ratio: 1;
+    margin-top: 40px;
+    object-position: 50% 70%;
+  }
+
+  .jewelry-page .jewelry-alliances p {
+    order: 3;
+    margin: 32px 0 36px;
+  }
+
+  .jewelry-alliances .jewelry-button {
+    order: 4;
+  }
+
+  .jewelry-page .jewelry-close p {
+    margin-bottom: 36px;
+  }
+
+  .jewelry-close__actions {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .jewelry-button,
-  .jewelry-filter,
-  .jewelry-alliances__media img,
-  .jewelry-product__image img,
-  .jewelry-product__name {
+  .jewelry-page .jewelry-button,
+  .jewelry-filter {
     transition: none;
   }
 }
