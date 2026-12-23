@@ -252,7 +252,11 @@
   display: grid;
   grid-template-columns: 1.45fr 1fr;
   grid-template-rows: 1fr auto auto auto 1fr;
-  column-gap: clamp(32px, 6vw, 88px);
+}
+
+/* Mismo ancho de foto que el bloque de alianzas, que va debajo. */
+.jewelry-grid--single .jewelry-product > span {
+  margin-left: clamp(32px, 6vw, 88px);
 }
 
 .jewelry-grid--single img {
@@ -285,11 +289,6 @@
   grid-template-columns: 1.45fr 1fr;
   align-items: center;
   margin-top: var(--air);
-}
-
-/* Con el filtro Alianzas ocupa el lugar de la grilla. */
-.jewelry-alliances--only {
-  margin-top: 24px;
 }
 
 .jewelry-alliances img {
@@ -437,6 +436,10 @@
 
   .jewelry-grid--single .jewelry-product {
     display: block;
+  }
+
+  .jewelry-grid--single .jewelry-product > span {
+    margin-left: 0;
   }
 
   .jewelry-grid--single img {

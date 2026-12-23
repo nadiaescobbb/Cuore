@@ -11,7 +11,7 @@ type JewelryCategory =
   | "pulseras"
   | "aros";
 
-type ProductCategory = Exclude<JewelryCategory, "todas" | "alianzas">;
+type ProductCategory = Exclude<JewelryCategory, "todas">;
 
 interface JewelryProduct {
   name: string;
@@ -48,6 +48,10 @@ const filters: { label: string; value: JewelryCategory }[] = [
   { label: "Aros", value: "aros" },
 ];
 
+/**
+ * Orden de la página: de dorado a plateado, con las piezas que combinan los dos
+ * en el medio, y sin dos estuches seguidos.
+ */
 const products: JewelryProduct[] = [
   {
     name: "Anillo con piedra rosa",
@@ -69,31 +73,22 @@ const products: JewelryProduct[] = [
     message: "Hola Cuore, quiero consultar por la pulsera corazón.",
   },
   {
-    name: "Aros estrella de mar",
-    category: "aros",
-    categoryLabel: "",
-    image: "/optimized/products/aros-estrella-de-mar.webp",
-    alt: "Aro plateado con una estrella de mar, puesto en la oreja",
-    position: "50% 48%",
-    message: "Hola Cuore, quiero consultar por los aros estrella de mar.",
-  },
-  {
-    name: "Cadena Serafina",
+    name: "Cadena con dije de cuatro piedras",
     category: "collares",
-    categoryLabel: "Plata 925",
-    image: "/optimized/products/cadena-serafina-tono.webp",
-    alt: "Cadena Serafina de plata 925",
-    position: "50% 54%",
-    message: "Hola Cuore, quiero consultar por la Cadena Serafina.",
+    categoryLabel: "",
+    image: "/optimized/products/cadena-dije-cuatro-piedras.webp",
+    alt: "Cadena con un dije de cuatro piedras de colores, puesta en el cuello",
+    position: "50% 88%",
+    message: "Hola Cuore, quiero consultar por la cadena con dije de cuatro piedras.",
   },
   {
-    name: "Anillo sello",
-    category: "anillos",
-    categoryLabel: "Plata con aplique en oro",
-    image: "/optimized/products/anillo-sello-catalogo.webp",
-    alt: "Anillo sello de plata con aplique en oro",
+    name: "Cadena con dije azul",
+    category: "collares",
+    categoryLabel: "",
+    image: "/optimized/products/cadena-dije-azul.webp",
+    alt: "Cadena dorada con un dije de piedra azul, puesta en el cuello",
     position: "50% 50%",
-    message: "Hola Cuore, quiero consultar por el anillo sello.",
+    message: "Hola Cuore, quiero consultar por la cadena con dije azul.",
   },
   {
     name: "Cintillo de oro",
@@ -105,6 +100,24 @@ const products: JewelryProduct[] = [
     message: "Hola Cuore, quiero consultar por el cintillo de oro 18 kt.",
   },
   {
+    name: "Anillo Alis",
+    category: "anillos",
+    categoryLabel: "Oro 18 kt",
+    image: "/optimized/products/anillo-alis-catalogo.webp",
+    alt: "Anillo Alis de oro 18 kt",
+    position: "50% 50%",
+    message: "Hola Cuore, quiero consultar por el Anillo Alis.",
+  },
+  {
+    name: "Alianzas triple oro",
+    category: "alianzas",
+    categoryLabel: "Oro 18 kt rojo, amarillo y blanco, facetado. El\u00a0par pesa 8\u00a0gramos.",
+    image: "/optimized/products/alianzas-triple-oro.webp",
+    alt: "Par de alianzas facetadas en oro 18 kt rojo, amarillo y blanco, en su estuche",
+    position: "50% 48%",
+    message: "Hola Cuore, quiero consultar por las alianzas triple oro.",
+  },
+  {
     name: "Dijes con piedra de color",
     category: "collares",
     categoryLabel: "",
@@ -112,6 +125,78 @@ const products: JewelryProduct[] = [
     alt: "Cuatro dijes dorados con piedra azul, roja, rosa y transparente",
     position: "50% 55%",
     message: "Hola Cuore, quiero consultar por los dijes con piedra de color.",
+  },
+  {
+    name: "Pulseras doradas",
+    category: "pulseras",
+    categoryLabel: "",
+    image: "/optimized/products/pulseras-doradas-reloj.webp",
+    alt: "Pulsera dorada lisa y pulsera dorada con piedras, junto a un reloj Casio",
+    position: "50% 40%",
+    message: "Hola Cuore, quiero consultar por las pulseras doradas.",
+  },
+  {
+    name: "Anillo sello",
+    category: "anillos",
+    categoryLabel: "Plata con aplique en oro",
+    image: "/optimized/products/anillo-sello-catalogo.webp",
+    alt: "Anillo sello de plata con aplique en oro",
+    position: "50% 50%",
+    message: "Hola Cuore, quiero consultar por el anillo sello.",
+  },
+  {
+    name: "Cadena con una piedra",
+    category: "collares",
+    categoryLabel: "",
+    image: "/optimized/products/cadena-punto-de-luz.webp",
+    alt: "Cadena dorada fina con una piedra pequeña, puesta en el cuello",
+    position: "50% 50%",
+    message: "Hola Cuore, quiero consultar por la cadena con una piedra.",
+  },
+  {
+    name: "Alianzas de plata y oro",
+    category: "alianzas",
+    categoryLabel: "Plata con oro 18 kt",
+    image: "/optimized/products/alianzas-plata-oro.webp",
+    alt: "Par de alianzas de plata con oro 18 kt, en su estuche",
+    position: "50% 50%",
+    message: "Hola Cuore, quiero consultar por las alianzas de plata y oro 18 kt.",
+  },
+  {
+    name: "Cadena Serafina",
+    category: "collares",
+    categoryLabel: "Plata 925",
+    image: "/optimized/products/cadena-serafina-tono.webp",
+    alt: "Cadena Serafina de plata 925",
+    position: "50% 54%",
+    message: "Hola Cuore, quiero consultar por la Cadena Serafina.",
+  },
+  {
+    name: "Anillo de promesa",
+    category: "anillos",
+    categoryLabel: "Plata 925",
+    image: "/optimized/products/anillo-promesa-estuche.webp",
+    alt: "Anillo de promesa de plata 925 en su estuche",
+    position: "50% 50%",
+    message: "Hola Cuore, quiero consultar por el anillo de promesa.",
+  },
+  {
+    name: "Aros estrella de mar",
+    category: "aros",
+    categoryLabel: "",
+    image: "/optimized/products/aros-estrella-de-mar.webp",
+    alt: "Aro plateado con una estrella de mar, puesto en la oreja",
+    position: "50% 48%",
+    message: "Hola Cuore, quiero consultar por los aros estrella de mar.",
+  },
+  {
+    name: "Cintillo cubic",
+    category: "anillos",
+    categoryLabel: "Plata 925",
+    image: "/optimized/products/cintillo-cubic.webp",
+    alt: "Cintillo de plata 925 con una piedra cubic, en su estuche",
+    position: "50% 30%",
+    message: "Hola Cuore, quiero consultar por el cintillo cubic de plata 925.",
   },
   {
     name: "Pulsera facetada",
@@ -150,49 +235,22 @@ const products: JewelryProduct[] = [
     message: "Hola Cuore, quiero consultar por el Anillo Eterna.",
   },
   {
-    name: "Cadena con dije azul",
-    category: "collares",
-    categoryLabel: "",
-    image: "/optimized/products/cadena-dije-azul.webp",
-    alt: "Cadena dorada con un dije de piedra azul, puesta en el cuello",
-    position: "50% 50%",
-    message: "Hola Cuore, quiero consultar por la cadena con dije azul.",
-  },
-  {
-    name: "Pulseras doradas",
-    category: "pulseras",
-    categoryLabel: "",
-    image: "/optimized/products/pulseras-doradas-reloj.webp",
-    alt: "Pulsera dorada lisa y pulsera dorada con piedras, junto a un reloj Casio",
-    position: "50% 40%",
-    message: "Hola Cuore, quiero consultar por las pulseras doradas.",
-  },
-  {
-    name: "Cadena con dije de cuatro piedras",
-    category: "collares",
-    categoryLabel: "",
-    image: "/optimized/products/cadena-dije-cuatro-piedras.webp",
-    alt: "Cadena con un dije de cuatro piedras de colores, puesta en el cuello",
-    position: "50% 88%",
-    message: "Hola Cuore, quiero consultar por la cadena con dije de cuatro piedras.",
-  },
-  {
-    name: "Anillo Alis",
+    name: "Tiara con circonias",
     category: "anillos",
-    categoryLabel: "Oro 18 kt",
-    image: "/optimized/products/anillo-alis-catalogo.webp",
-    alt: "Anillo Alis de oro 18 kt",
-    position: "50% 50%",
-    message: "Hola Cuore, quiero consultar por el Anillo Alis.",
+    categoryLabel: "Plata 925",
+    image: "/optimized/products/anillo-tiara.webp",
+    alt: "Anillo Tiara de plata 925 con circonias, en su estuche",
+    position: "50% 30%",
+    message: "Hola Cuore, quiero consultar por el anillo Tiara con circonias.",
   },
   {
-    name: "Cadena con una piedra",
-    category: "collares",
-    categoryLabel: "",
-    image: "/optimized/products/cadena-punto-de-luz.webp",
-    alt: "Cadena dorada fina con una piedra pequeña, puesta en el cuello",
-    position: "50% 50%",
-    message: "Hola Cuore, quiero consultar por la cadena con una piedra.",
+    name: "Elegance con circonias",
+    category: "anillos",
+    categoryLabel: "Plata 925",
+    image: "/optimized/products/anillo-elegance.webp",
+    alt: "Anillo Elegance de plata 925 con circonias, en su estuche",
+    position: "50% 25%",
+    message: "Hola Cuore, quiero consultar por el anillo Elegance con circonias.",
   },
   {
     name: "Gargantilla facetada",
@@ -202,15 +260,6 @@ const products: JewelryProduct[] = [
     alt: "Gargantilla facetada de plata 925",
     position: "50% 0%",
     message: "Hola Cuore, quiero consultar por la gargantilla facetada.",
-  },
-  {
-    name: "Anillo de promesa",
-    category: "anillos",
-    categoryLabel: "Plata 925",
-    image: "/optimized/products/anillo-promesa-estuche.webp",
-    alt: "Anillo de promesa de plata 925 en su estuche",
-    position: "50% 50%",
-    message: "Hola Cuore, quiero consultar por el anillo de promesa.",
   },
 ];
 
@@ -364,9 +413,7 @@ function JewelryCatalog() {
       {/* ALIANZAS */}
       {(showsAll || showsOnlyAlliances) && (
         <section
-          className={`jewelry-container jewelry-alliances ${
-            showsOnlyAlliances ? "jewelry-alliances--only" : ""
-          }`}
+          className="jewelry-container jewelry-alliances"
           id="alianzas"
           aria-labelledby="alliances-title"
         >
