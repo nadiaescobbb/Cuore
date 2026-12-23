@@ -73,13 +73,13 @@ const products: JewelryProduct[] = [
     message: "Hola Cuore, quiero consultar por la pulsera corazón.",
   },
   {
-    name: "Cadena con dije de cuatro piedras",
+    name: "Cadena Trinity",
     category: "collares",
-    categoryLabel: "",
+    categoryLabel: "Combinación de los tres tipos de oro",
     image: "/optimized/products/cadena-dije-cuatro-piedras.webp",
     alt: "Cadena con un dije de cuatro piedras de colores, puesta en el cuello",
     position: "50% 88%",
-    message: "Hola Cuore, quiero consultar por la cadena con dije de cuatro piedras.",
+    message: "Hola Cuore, quiero consultar por la cadena Trinity.",
   },
   {
     name: "Cadena con dije azul",
