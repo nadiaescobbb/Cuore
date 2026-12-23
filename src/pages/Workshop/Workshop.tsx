@@ -6,9 +6,9 @@ const services = [
     name: "Arreglar una joya",
     detail: "Soldaduras, ajustes de medida, restauración y pulido.",
     message: "Hola Cuore, quiero consultar por el arreglo de una joya.",
-    image: "/optimized/products/medalla-san-benito-catalogo.webp",
-    alt: "Medalla de plata con su cadena",
-    position: "50% 96%",
+    image: "/optimized/products/taller-ajuste-medida.webp",
+    alt: "Anillo plateado con una piedra en el medidor de anillos del taller",
+    position: "50% 40%",
   },
   {
     name: "Hacer una joya",
@@ -20,12 +20,13 @@ const services = [
   },
   {
     name: "Pila, malla o cristal",
-    detail: "Los cambiamos en el local. No reparamos la maquinaria del reloj.",
+    detail:
+      "También agujas, pernos, cubre asa y cierres. No reparamos la maquinaria del reloj.",
     message:
       "Hola Cuore, quiero consultar por un cambio de pila, malla o cristal para mi reloj.",
-    image: "/optimized/products/relojes-portada.webp",
-    alt: "Reloj de acero puesto en la muñeca",
-    position: "70% 50%",
+    image: "/optimized/products/taller-reloj-agujas.webp",
+    alt: "Colocación de una aguja con pinza en un reloj de esfera azul",
+    position: "50% 25%",
   },
 ];
 
