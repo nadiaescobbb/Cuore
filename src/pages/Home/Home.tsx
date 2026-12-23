@@ -51,7 +51,7 @@ const jewelryProducts = [
     message: "Hola Cuore, quiero consultar por los aros estrella de mar.",
   },
   {
-    name: "Cadena con dije de cuatro piedras",
+    name: "Cadena Trinity",
     detail: "Collares",
     image: "/optimized/products/cadena-dije-cuatro-piedras.webp",
     width: 704,
@@ -59,7 +59,7 @@ const jewelryProducts = [
     position: "50% 88%",
     alt: "Cadena con un dije de cuatro piedras de colores, puesta en el cuello",
     message:
-      "Hola Cuore, quiero consultar por la cadena con dije de cuatro piedras.",
+      "Hola Cuore, quiero consultar por la cadena Trinity.",
   },
 ];
 
