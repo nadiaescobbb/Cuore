@@ -31,24 +31,24 @@ const christmasCategories = christmasCategoryDefinitions.filter((category) =>
 
 const jewelryProducts = [
   {
-    name: "Anillo con piedra rosa",
+    name: "Anillo Amore",
     detail: "Anillos",
     image: "/optimized/products/anillo-gota-rosa-estuche.webp",
     width: 900,
     height: 1125,
     position: "50% 32%",
     alt: "Anillo dorado con una piedra rosa en forma de gota, en su estuche",
-    message: "Hola Cuore, quiero consultar por el anillo con piedra rosa.",
+    message: "Hola Cuore, quiero consultar por el anillo Amore (el de piedra rosa).",
   },
   {
-    name: "Aros estrella de mar",
+    name: "Aros Stella",
     detail: "Aros",
     image: "/optimized/products/aros-estrella-de-mar.webp",
     width: 704,
     height: 880,
     position: "42% 50%",
     alt: "Aro plateado con una estrella de mar, puesto en la oreja",
-    message: "Hola Cuore, quiero consultar por los aros estrella de mar.",
+    message: "Hola Cuore, quiero consultar por los aros Stella (los de estrella de mar).",
   },
   {
     name: "Cadena Trinity",
@@ -59,7 +59,7 @@ const jewelryProducts = [
     position: "50% 88%",
     alt: "Cadena con un dije de cuatro piedras de colores, puesta en el cuello",
     message:
-      "Hola Cuore, quiero consultar por la cadena Trinity.",
+      "Hola Cuore, quiero consultar por la cadena Trinity (la del dije de cuatro piedras).",
   },
 ];
 
