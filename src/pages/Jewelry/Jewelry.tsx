@@ -94,7 +94,7 @@ const products: JewelryProduct[] = [
   {
     name: "Cintillo de oro",
     category: "anillos",
-    categoryLabel: "Oro amarillo 18 kt con piedras cubic. Número\u00a018. Con certificado de autenticidad.",
+    categoryLabel: "Oro amarillo 18 kt",
     image: "/optimized/products/cintillo-oro-estuche.webp",
     alt: "Cintillo de oro amarillo 18 kt con cinco piedras cubic, en su estuche",
     position: "50% 50%",
@@ -112,7 +112,7 @@ const products: JewelryProduct[] = [
   {
     name: "Alianzas triple oro",
     category: "alianzas",
-    categoryLabel: "Oro 18 kt rojo, amarillo y blanco, facetado. El\u00a0par pesa 8\u00a0gramos.",
+    categoryLabel: "Oro 18 kt rojo, amarillo y blanco",
     image: "/optimized/products/alianzas-triple-oro.webp",
     alt: "Par de alianzas facetadas en oro 18 kt rojo, amarillo y blanco, en su estuche",
     position: "50% 48%",
@@ -229,7 +229,7 @@ const products: JewelryProduct[] = [
   {
     name: "Anillo Eterna",
     category: "anillos",
-    categoryLabel: "Plata 925 con circonios, piedra central de 4\u00a0mm. Hecho\u00a0a\u00a0medida.",
+    categoryLabel: "Plata 925",
     image: "/optimized/products/anillo-eterna-limpio.webp",
     alt: "Anillo Eterna de plata 925 con circonios",
     position: "50% 50%",
@@ -344,11 +344,11 @@ function JewelryCatalog() {
         <picture>
           <source
             media="(max-width: 760px)"
-            srcSet="/optimized/banners/joyeria-portada-celular.webp"
+            srcSet="/optimized/banners/joyeria-piezas-celular.webp"
           />
           <img
-            src="/optimized/banners/joyeria-anillos.webp"
-            alt="Cuatro anillos plateados con piedras, sobre una cinta blanca"
+            src="/optimized/banners/joyeria-piezas.webp"
+            alt="Un cintillo de oro, un anillo plateado con circonios y dijes con piedras de color"
             fetchPriority="high"
             decoding="async"
           />

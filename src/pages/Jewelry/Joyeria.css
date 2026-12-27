@@ -105,7 +105,7 @@
    filtros entren sin desplazarse. */
 .jewelry-cover img {
   height: clamp(260px, calc(100svh - 312px), 28.5vw);
-  object-position: 50% 58%;
+  object-position: 50% 60%;
 }
 
 .jewelry-intro {
