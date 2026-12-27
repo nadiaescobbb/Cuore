@@ -6,9 +6,9 @@ const services = [
     name: "Arreglar una joya",
     detail: "Soldaduras, ajustes de medida, restauración y pulido.",
     message: "Hola Cuore, quiero consultar por el arreglo de una joya.",
-    image: "/optimized/products/taller-ajuste-medida.webp",
-    alt: "Anillo plateado con una piedra en el medidor de anillos del taller",
-    position: "50% 40%",
+    image: "/optimized/products/anillo-compromiso-portada.webp",
+    alt: "Anillo dorado con piedras, puesto en el dedo",
+    position: "50% 45%",
   },
   {
     name: "Hacer una joya",
@@ -26,7 +26,7 @@ const services = [
       "Hola Cuore, quiero consultar por un cambio de pila, malla o cristal para mi reloj.",
     image: "/optimized/products/taller-reloj-agujas.webp",
     alt: "Colocación de una aguja con pinza en un reloj de esfera azul",
-    position: "50% 25%",
+    position: "50% 40%",
   },
 ];
 
@@ -34,14 +34,12 @@ function Workshop() {
   return (
     <main className="workshop">
       {/* APERTURA */}
-      <section className="ws-container ws-intro" aria-labelledby="ws-title">
+      <section className="ws-intro" aria-labelledby="ws-title">
         <img
-          src="/optimized/products/alianzas-estuche-960.webp"
-          srcSet="/optimized/products/alianzas-estuche-960.webp 960w, /optimized/products/alianzas-estuche.webp 1920w"
-          sizes="(max-width: 760px) 150vw, 800px"
-          alt="Par de alianzas en un estuche de Cuore"
-          width={1920}
-          height={1280}
+          src="/optimized/products/taller-ajuste-medida.webp"
+          alt="Anillo plateado con una piedra en el medidor de anillos del taller"
+          width={850}
+          height={1190}
           fetchPriority="high"
         />
 
@@ -67,10 +65,7 @@ function Workshop() {
       </section>
 
       {/* SERVICIOS */}
-      <section
-        className="ws-container ws-services"
-        aria-labelledby="ws-services-title"
-      >
+      <section className="ws-services" aria-labelledby="ws-services-title">
         <div className="ws-services__head">
           <h2 id="ws-services-title">¿Qué necesitás?</h2>
 
@@ -105,14 +100,11 @@ function Workshop() {
       </section>
 
       {/* LOCAL */}
-      <section
-        className="ws-container ws-store"
-        aria-labelledby="ws-store-title"
-      >
+      <section className="ws-store" aria-labelledby="ws-store-title">
         <img
           src="/hero-1200.webp"
           srcSet="/hero-640.webp 640w, /hero-1200.webp 1200w, /hero.webp 2400w"
-          sizes="(max-width: 760px) 150vw, min(100vw - 96px, 1344px)"
+          sizes="(max-width: 760px) 150vw, 100vw"
           alt="Frente del local de Cuore en Av. Manuel Belgrano 616, Río Grande"
           width={2400}
           height={960}
