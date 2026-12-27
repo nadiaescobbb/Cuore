@@ -1,11 +1,9 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { photoSlots } from "../../utils/photoRows";
 import "./Relojeria.css";
 
 const WHATSAPP_URL = "https://wa.me/5492964557378";
-
-/** Modelos por línea en la vista "Todos". En celular el CSS muestra dos. */
-const PREVIEW_COUNT = 4;
 
 const createWhatsAppUrl = (message: string) =>
   `${WHATSAPP_URL}?text=${encodeURIComponent(message)}`;
@@ -40,10 +38,15 @@ type Watch = {
   detail?: string;
 };
 
-const lines: { key: WatchLine; label: string }[] = [
-  { key: "edifice", label: "Casio Edifice" },
-  { key: "g-shock", label: "Casio G-Shock y deportivos" },
-  { key: "clasicos", label: "Casio clásicos" },
+/** previewCount: modelos de cada línea en la vista "Todos". */
+const lines: { key: WatchLine; label: string; previewCount: number }[] = [
+  { key: "edifice", label: "Casio Edifice", previewCount: 3 },
+  {
+    key: "g-shock",
+    label: "Casio G-Shock y deportivos",
+    previewCount: 4,
+  },
+  { key: "clasicos", label: "Casio clásicos", previewCount: 3 },
 ];
 
 const filters: { value: WatchFilter; label: string }[] = [
@@ -273,10 +276,20 @@ const watches: Watch[] = [
   },
 ];
 
-function WatchCard({ watch }: { watch: Watch }) {
+function WatchCard({
+  watch,
+  size,
+  startsRow,
+}: {
+  watch: Watch;
+  size: string;
+  startsRow: boolean;
+}) {
   return (
     <a
-      className="rj-card"
+      className={`rj-card ${size && `rj-card--${size}`} ${
+        startsRow ? "rj-card--start" : ""
+      }`}
       href={createWhatsAppUrl(
         `Hola Cuore, quiero consultar por el reloj ${watch.name}.`,
       )}
@@ -301,29 +314,35 @@ function WatchCard({ watch }: { watch: Watch }) {
   );
 }
 
+function WatchGrid({
+  items,
+  startsWide,
+}: {
+  items: Watch[];
+  startsWide?: boolean;
+}) {
+  const slots = photoSlots(items.length, startsWide);
+
+  return (
+    <div className="rj-grid">
+      {items.map((watch, index) => (
+        <WatchCard key={watch.id} watch={watch} {...slots[index]} />
+      ))}
+    </div>
+  );
+}
+
 export default function Relojeria() {
   const [activeFilter, setActiveFilter] = useState<WatchFilter>("todos");
-  const filtersRef = useRef<HTMLDivElement>(null);
 
   const showsAll = activeFilter === "todos";
   const showsOnlyBrands = activeFilter === "marcas";
   const activeLine = lines.find((line) => line.key === activeFilter);
 
-  /** "Ver los…" está más abajo: además de filtrar, vuelve a los filtros. */
-  function showLine(line: WatchLine) {
-    setActiveFilter(line);
-
-    const filterBar = filtersRef.current;
-    filterBar
-      ?.querySelector<HTMLButtonElement>(`[data-filter="${line}"]`)
-      ?.focus({ preventScroll: true });
-    filterBar?.scrollIntoView({ behavior: "instant", block: "start" });
-  }
-
   return (
     <main className="watch-page">
       {/* PORTADA */}
-      <div className="rj-container rj-cover">
+      <div className="rj-cover">
         <picture>
           <source
             media="(max-width: 760px)"
@@ -339,7 +358,7 @@ export default function Relojeria() {
       </div>
 
       {/* APERTURA */}
-      <section className="rj-container rj-intro" aria-labelledby="watch-title">
+      <section className="rj-intro" aria-labelledby="watch-title">
         <h1 id="watch-title">Relojería</h1>
 
         <p>
@@ -350,10 +369,9 @@ export default function Relojeria() {
       </section>
 
       {/* RELOJES */}
-      <section className="rj-container" aria-label="Catálogo de relojes">
+      <section aria-label="Catálogo de relojes">
         <div
           className="rj-filters"
-          ref={filtersRef}
           role="group"
           aria-label="Filtrar relojes por línea"
         >
@@ -365,7 +383,6 @@ export default function Relojeria() {
                 key={filter.value}
                 type="button"
                 className={`rj-filter ${isActive ? "rj-filter--active" : ""}`}
-                data-filter={filter.value}
                 aria-pressed={isActive}
                 onClick={() => setActiveFilter(filter.value)}
               >
@@ -387,24 +404,12 @@ export default function Relojeria() {
                 key={line.key}
                 aria-labelledby={`rj-line-${line.key}`}
               >
-                <div className="rj-line__head">
-                  <h2 id={`rj-line-${line.key}`}>{line.label}</h2>
+                <h2 id={`rj-line-${line.key}`}>{line.label}</h2>
 
-                  <button
-                    type="button"
-                    className="rj-line__more"
-                    aria-label={`Ver los ${lineWatches.length} modelos de ${line.label}`}
-                    onClick={() => showLine(line.key)}
-                  >
-                    Ver los {lineWatches.length}
-                  </button>
-                </div>
-
-                <div className="rj-grid rj-grid--preview">
-                  {lineWatches.slice(0, PREVIEW_COUNT).map((watch) => (
-                    <WatchCard key={watch.id} watch={watch} />
-                  ))}
-                </div>
+                <WatchGrid
+                  items={lineWatches.slice(0, line.previewCount)}
+                  startsWide={line.key !== "clasicos"}
+                />
               </section>
             );
           })}
@@ -413,13 +418,9 @@ export default function Relojeria() {
           <>
             <h2 className="rj-visually-hidden">{activeLine.label}</h2>
 
-            <div className="rj-grid">
-              {watches
-                .filter((watch) => watch.line === activeLine.key)
-                .map((watch) => (
-                  <WatchCard key={watch.id} watch={watch} />
-                ))}
-            </div>
+            <WatchGrid
+              items={watches.filter((watch) => watch.line === activeLine.key)}
+            />
           </>
         )}
       </section>
@@ -427,7 +428,7 @@ export default function Relojeria() {
       {/* OTRAS MARCAS */}
       {(showsAll || showsOnlyBrands) && (
         <section
-          className={`rj-container rj-brands ${
+          className={`rj-brands ${
             showsOnlyBrands ? "rj-brands--only" : ""
           }`}
           aria-labelledby="brands-title"
@@ -461,14 +462,11 @@ export default function Relojeria() {
       )}
 
       {/* PILAS, MALLAS Y CRISTALES */}
-      <section
-        className="rj-container rj-repair"
-        aria-labelledby="repair-title"
-      >
+      <section className="rj-repair" aria-labelledby="repair-title">
         <img
           src="/optimized/banners/reloj-manos-960.webp"
           srcSet="/optimized/banners/reloj-manos-960.webp 960w, /optimized/banners/reloj-manos-1600.webp 1600w"
-          sizes="(max-width: 760px) 150vw, 860px"
+          sizes="(max-width: 760px) 177vw, 60vw"
           alt="Manos trabajando sobre un reloj de acero con una pinza"
           width={1920}
           height={1280}
@@ -498,7 +496,7 @@ export default function Relojeria() {
       </section>
 
       {/* CIERRE */}
-      <section className="rj-container rj-close" aria-labelledby="close-title">
+      <section className="rj-close" aria-labelledby="close-title">
         <h2 id="close-title">¿Buscás otro modelo?</h2>
 
         <div>

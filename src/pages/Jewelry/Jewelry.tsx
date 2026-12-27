@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
+import { photoSlots } from "../../utils/photoRows";
 import "./Joyeria.css";
 
 type JewelryCategory =
@@ -263,37 +264,6 @@ const products: JewelryProduct[] = [
   },
 ];
 
-/**
- * Las piezas van en tiras de cuatro lugares, sin huecos. Se alternan filas con
- * una pieza ancha y filas de cuatro; las que sobran al final van de a dos.
- */
-function buildRows(total: number) {
-  const rows: string[][] = [];
-  let left = total;
-  let wideFirst = true;
-
-  while (left > 0) {
-    const previous = rows.at(-1);
-
-    if (left === 1) {
-      rows.push(["single"]);
-      left = 0;
-    } else if (left === 2) {
-      rows.push(["half", "half"]);
-      left = 0;
-    } else if (left === 4 || (left > 5 && previous?.length === 3)) {
-      rows.push(["", "", "", ""]);
-      left -= 4;
-    } else {
-      rows.push(wideFirst ? ["wide", "", ""] : ["", "", "wide"]);
-      wideFirst = !wideFirst;
-      left -= 3;
-    }
-  }
-
-  return rows;
-}
-
 function ProductCard({
   product,
   size,
@@ -335,9 +305,7 @@ function ProductCard({
 }
 
 function ProductGrid({ items }: { items: JewelryProduct[] }) {
-  const slots = buildRows(items.length).flatMap((row) =>
-    row.map((size, index) => ({ size, startsRow: index === 0 })),
-  );
+  const slots = photoSlots(items.length);
 
   return (
     <div className="jewelry-grid">

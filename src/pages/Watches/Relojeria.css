@@ -1,14 +1,18 @@
 /* =========================================================
    RELOJERÍA — CUORE
-   Mismo sistema que la home y Joyería: un margen lateral
-   (--edge) y un espacio entre secciones (--air). El rojo
-   queda para las acciones.
+   Mismo sistema que la home y Joyería: cada línea es una tira
+   de fotos pegadas que llega al borde de la pantalla; los
+   textos arrancan en el margen o en la mitad. El rojo queda
+   para las acciones.
 ========================================================= */
 
 .watch-page {
   --edge: clamp(24px, 3.75vw, 48px);
-  --air: clamp(112px, 10.6vw, 152px);
+  --air: clamp(96px, 9.4vw, 152px);
+  /* Margen del texto: en pantallas anchas acompaña al encabezado. */
+  --side: max(var(--edge), calc((100cqw - 1600px) / 2 + var(--edge)));
 
+  container-type: inline-size;
   width: 100%;
   overflow: clip;
   background: var(--color-white);
@@ -34,13 +38,6 @@
   text-wrap: pretty;
 }
 
-.rj-container {
-  width: 100%;
-  max-width: var(--container-editorial);
-  margin-inline: auto;
-  padding-inline: var(--edge);
-}
-
 /* =========================================================
    TIPOGRAFÍA
 ========================================================= */
@@ -55,7 +52,7 @@
 }
 
 .watch-page h1 {
-  font-size: clamp(39px, 4.4vw, 56px);
+  font-size: clamp(36px, 3.7vw, 60px);
   line-height: 1.04;
 }
 
@@ -113,31 +110,34 @@
    PORTADA, APERTURA Y FILTROS
 ========================================================= */
 
-.rj-cover {
-  padding-top: 8px;
-}
-
-/* Baja a propósito: el título y los filtros entran en la primera pantalla. */
+/* De borde a borde. En pantallas bajas cede alto para que el título y los
+   filtros entren sin desplazarse. */
 .rj-cover img {
-  aspect-ratio: 3.5;
-  object-position: 50% 60%;
+  height: clamp(260px, calc(100svh - 312px), 28.5vw);
+  object-position: 50% 50%;
 }
 
 .rj-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
-  align-items: end;
-  gap: 20px 48px;
-  padding-top: 36px;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 32px;
+}
+
+.rj-intro h1 {
+  padding: 0 24px 0 var(--side);
+}
+
+.rj-intro p {
+  max-width: calc(560px + var(--side));
+  padding-right: var(--side);
 }
 
 .rj-filters {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 36px;
-  margin-top: 28px;
-  /* Alto del encabezado fijo más un respiro. */
-  scroll-margin-top: 112px;
+  margin-top: 16px;
+  padding-inline: var(--side);
 }
 
 .rj-filter {
@@ -179,17 +179,13 @@
   margin-top: 48px;
 }
 
-.rj-line__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 24px;
+.rj-line h2 {
+  padding-inline: var(--side);
 }
 
-.rj-line__more,
 .rj-link {
+  padding-block: 12px;
   color: var(--color-text);
-  font-family: var(--font-body);
   font-size: 15px;
   font-weight: 600;
   text-decoration: underline;
@@ -197,20 +193,6 @@
   text-underline-offset: 6px;
 }
 
-.rj-line__more {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.rj-link {
-  padding-block: 12px;
-}
-
-.rj-line__more:hover,
 .rj-link:hover {
   color: var(--color-brand);
 }
@@ -218,13 +200,25 @@
 .rj-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 56px 24px;
+  row-gap: 48px;
   margin-top: 24px;
 }
 
-.rj-grid img {
-  height: auto;
-  aspect-ratio: 4 / 5;
+.rj-card img {
+  height: clamp(260px, 34vw, 680px);
+}
+
+.rj-card--wide,
+.rj-card--half {
+  grid-column: span 2;
+}
+
+.rj-card > span {
+  padding-right: 16px;
+}
+
+.rj-card--start > span {
+  padding-left: var(--side);
 }
 
 .rj-card__model {
@@ -264,13 +258,18 @@
 .rj-brands {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 32px clamp(32px, 5vw, 72px);
   margin-top: var(--air);
+  padding-block: clamp(64px, 6vw, 104px);
+  background: var(--color-surface);
 }
 
 /* Con el filtro Otras marcas ocupa el lugar de la grilla. */
 .rj-brands--only {
-  margin-top: 48px;
+  margin-top: 32px;
+}
+
+.rj-brands > div {
+  padding: 0 24px 0 var(--side);
 }
 
 .watch-page .rj-brands p {
@@ -278,30 +277,43 @@
   margin-top: 20px;
 }
 
+/* Las marcas se leen de corrido, como una frase. */
 .rj-brands ul {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: space-between;
-  gap: 4px 24px;
+  max-width: calc(720px + var(--side));
   margin: 0;
-  padding: 0;
+  padding: 0 var(--side) 0 0;
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 2.5vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.5;
   list-style: none;
+  text-wrap: balance;
+}
+
+.rj-brands li {
+  display: inline;
+}
+
+.rj-brands li::after {
+  content: ", ";
+}
+
+.rj-brands li:nth-last-child(2)::after {
+  content: " y\00a0";
+}
+
+.rj-brands li:last-child::after {
+  content: ".";
 }
 
 .rj-brands li a {
-  display: inline-block;
-  padding-block: 9px;
-  font-family: var(--font-heading);
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 1.2;
+  display: inline;
+  white-space: nowrap;
 }
 
 .rj-brands li a:hover {
   color: var(--color-brand);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 5px;
 }
 
 /* =========================================================
@@ -310,21 +322,22 @@
 
 .rj-repair {
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
   margin-top: var(--air);
 }
 
 .rj-repair img {
-  height: clamp(320px, 42vw, 600px);
+  height: clamp(360px, 38vw, 720px);
   object-position: 50% 62%;
 }
 
 .rj-repair__copy {
-  padding-left: clamp(32px, 6vw, 88px);
+  padding: 40px var(--side) 40px clamp(56px, 5.2vw, 80px);
 }
 
 .watch-page .rj-repair p {
+  max-width: 480px;
   margin: 20px 0 32px;
 }
 
@@ -335,8 +348,15 @@
 .rj-close {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px clamp(32px, 5vw, 72px);
-  padding-block: var(--air);
+  padding-block: clamp(72px, 7vw, 112px);
+}
+
+.rj-close h2 {
+  padding: 0 24px 0 var(--side);
+}
+
+.rj-close > div {
+  padding-right: var(--side);
 }
 
 .watch-page .rj-close p {
@@ -362,18 +382,17 @@
 ========================================================= */
 
 @media (max-width: 760px) {
+  .watch-page {
+    --air: 88px;
+  }
+
   .watch-page p {
     line-height: 1.65;
   }
 
-  /* Portada: recorte propio de los tres relojes, de borde a borde. */
-  .rj-cover {
-    padding: 4px 0 0;
-  }
-
   .rj-cover img {
+    height: auto;
     aspect-ratio: 1.5;
-    object-position: 50% 50%;
   }
 
   .rj-intro,
@@ -384,16 +403,24 @@
   }
 
   .rj-intro {
-    gap: 18px;
-    padding-top: 32px;
+    gap: 16px;
+    padding: 36px var(--edge) 0;
+  }
+
+  .rj-intro h1,
+  .rj-intro p {
+    padding: 0;
+  }
+
+  .watch-page h1 {
+    font-size: clamp(34px, 10vw, 44px);
   }
 
   .rj-filters {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 4px 12px;
-    margin-top: 32px;
-    scroll-margin-top: 80px;
+    margin-top: 28px;
   }
 
   .rj-filter {
@@ -401,75 +428,106 @@
   }
 
   .rj-line {
-    margin-top: 80px;
+    margin-top: 72px;
   }
 
   .rj-filters + .rj-line {
     margin-top: 44px;
   }
 
-  .rj-line__head {
-    align-items: end;
+  .rj-line h2 {
+    font-size: 30px;
   }
 
+  /* De a dos dentro del margen; los relojes anchos van de borde a borde. */
   .rj-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 40px 16px;
+    gap: 40px 14px;
+    padding-inline: var(--edge);
   }
 
-  .rj-grid--preview .rj-card:nth-child(n + 3) {
-    display: none;
+  .rj-card img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .rj-card--half {
+    grid-column: auto;
+  }
+
+  .rj-card > span {
+    padding: 0;
+  }
+
+  .rj-card--wide {
+    grid-column: 1 / -1;
+    margin-inline: calc(-1 * var(--edge));
+  }
+
+  .rj-card--wide img {
+    aspect-ratio: 1.2;
+  }
+
+  .rj-card--wide > span {
+    padding-inline: var(--edge);
   }
 
   .rj-card__model {
+    margin-top: 14px;
     font-size: 15px;
   }
 
   .rj-card__detail {
-    margin-top: 6px;
     font-size: 13.5px;
   }
 
+  .rj-brands {
+    gap: 28px;
+    padding: 56px var(--edge);
+  }
+
+  .rj-brands > div,
   .rj-brands ul {
-    grid-template-columns: 1fr 1fr;
-    justify-content: stretch;
-    gap: 2px 16px;
+    padding: 0;
   }
 
-  /* Reparación: título, foto, texto y botón, como en la home. */
-  .rj-repair__copy {
-    display: contents;
+  .rj-brands ul {
+    font-size: 25px;
+    line-height: 1.6;
   }
 
-  .rj-repair h2 {
-    order: 1;
-  }
-
+  /* Reparación: foto grande primero, como en la home. */
   .rj-repair img {
-    order: 2;
-    height: auto;
-    aspect-ratio: 1;
-    margin-top: 40px;
-    object-position: 50% 70%;
+    height: 118vw;
+    max-height: 520px;
+  }
+
+  .rj-repair__copy {
+    padding: 32px var(--edge) 0;
+  }
+
+  .watch-page .rj-repair h2 {
+    font-size: 36px;
+    line-height: 1.05;
   }
 
   .watch-page .rj-repair p {
-    order: 3;
-    margin: 32px 0 36px;
+    margin: 16px 0 24px;
   }
 
-  .rj-repair .rj-btn {
-    order: 4;
+  .rj-close {
+    gap: 16px;
+    padding: var(--air) var(--edge);
   }
 
-  .watch-page .rj-close p {
-    margin-bottom: 36px;
+  .rj-close h2,
+  .rj-close > div {
+    padding: 0;
   }
 
   .rj-close__actions {
     flex-direction: column;
-    align-items: stretch;
-    text-align: center;
+    align-items: flex-start;
   }
 }
 
