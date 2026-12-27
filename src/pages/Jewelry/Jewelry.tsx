@@ -263,31 +263,66 @@ const products: JewelryProduct[] = [
   },
 ];
 
-const FEATURED_COUNT = 3;
+/**
+ * Las piezas van en tiras de cuatro lugares, sin huecos. Se alternan filas con
+ * una pieza ancha y filas de cuatro; las que sobran al final van de a dos.
+ */
+function buildRows(total: number) {
+  const rows: string[][] = [];
+  let left = total;
+  let wideFirst = true;
+
+  while (left > 0) {
+    const previous = rows.at(-1);
+
+    if (left === 1) {
+      rows.push(["single"]);
+      left = 0;
+    } else if (left === 2) {
+      rows.push(["half", "half"]);
+      left = 0;
+    } else if (left === 4 || (left > 5 && previous?.length === 3)) {
+      rows.push(["", "", "", ""]);
+      left -= 4;
+    } else {
+      rows.push(wideFirst ? ["wide", "", ""] : ["", "", "wide"]);
+      wideFirst = !wideFirst;
+      left -= 3;
+    }
+  }
+
+  return rows;
+}
 
 function ProductCard({
   product,
-  featured = false,
+  size,
+  startsRow,
+  priority,
 }: {
   product: JewelryProduct;
-  featured?: boolean;
+  size: string;
+  startsRow: boolean;
+  priority: boolean;
 }) {
   return (
     <a
       href={whatsappLink(product.message)}
       target="_blank"
       rel="noopener noreferrer"
-      className="jewelry-product"
+      className={`jewelry-product ${size && `jewelry-product--${size}`} ${
+        startsRow ? "jewelry-product--start" : ""
+      }`}
       aria-label={`Consultar por ${product.name} en WhatsApp`}
     >
       <img
         src={product.image}
         alt={product.alt}
-        loading={featured ? "eager" : "lazy"}
+        loading={priority ? "eager" : "lazy"}
         decoding="async"
         style={{
           objectPosition:
-            (featured && product.featuredPosition) || product.position,
+            (size === "wide" && product.featuredPosition) || product.position,
         }}
       />
       <span className="jewelry-product__name">{product.name}</span>
@@ -299,14 +334,23 @@ function ProductCard({
   );
 }
 
-/** Columnas según cuántas piezas tenga la categoría, para no dejar huecos. */
-function gridClass(count: number) {
-  if (count === 1) return "jewelry-grid jewelry-grid--single";
-  if (count === 4) return "jewelry-grid jewelry-grid--four";
-  // Las últimas piezas van de a dos cuando no alcanzan para una fila de tres.
-  if (count % 3 === 2) return "jewelry-grid jewelry-grid--last-two";
-  if (count % 3 === 1) return "jewelry-grid jewelry-grid--last-four";
-  return "jewelry-grid";
+function ProductGrid({ items }: { items: JewelryProduct[] }) {
+  const slots = buildRows(items.length).flatMap((row) =>
+    row.map((size, index) => ({ size, startsRow: index === 0 })),
+  );
+
+  return (
+    <div className="jewelry-grid">
+      {items.map((product, index) => (
+        <ProductCard
+          key={product.name}
+          product={product}
+          priority={index < 3}
+          {...slots[index]}
+        />
+      ))}
+    </div>
+  );
 }
 
 function JewelryCatalog() {
@@ -321,14 +365,14 @@ function JewelryCatalog() {
   const showsAll = activeFilter === "todas";
   const showsRings = activeFilter === "anillos";
   const showsOnlyAlliances = activeFilter === "alianzas";
-  const filteredProducts = products.filter(
-    (product) => product.category === activeFilter,
-  );
+  const visibleProducts = showsAll
+    ? products
+    : products.filter((product) => product.category === activeFilter);
 
   return (
     <main className="jewelry-page">
       {/* PORTADA */}
-      <div className="jewelry-container jewelry-cover">
+      <div className="jewelry-cover">
         <picture>
           <source
             media="(max-width: 760px)"
@@ -344,10 +388,7 @@ function JewelryCatalog() {
       </div>
 
       {/* APERTURA */}
-      <section
-        className="jewelry-container jewelry-intro"
-        aria-labelledby="jewelry-title"
-      >
+      <section className="jewelry-intro" aria-labelledby="jewelry-title">
         <h1 id="jewelry-title">Joyería</h1>
 
         <p>
@@ -358,7 +399,7 @@ function JewelryCatalog() {
       </section>
 
       {/* PIEZAS */}
-      <section className="jewelry-container" aria-label="Piezas de joyería">
+      <section aria-label="Piezas de joyería">
         <div
           className="jewelry-filters"
           role="group"
@@ -384,43 +425,21 @@ function JewelryCatalog() {
         </div>
 
         <div aria-live="polite">
-          {showsAll && (
-            <>
-              <div className="jewelry-grid jewelry-grid--featured">
-                {products.slice(0, FEATURED_COUNT).map((product) => (
-                  <ProductCard key={product.name} product={product} featured />
-                ))}
-              </div>
-
-              <div className={gridClass(products.length - FEATURED_COUNT)}>
-                {products.slice(FEATURED_COUNT).map((product) => (
-                  <ProductCard key={product.name} product={product} />
-                ))}
-              </div>
-            </>
-          )}
-
-          {filteredProducts.length > 0 && (
-            <div className={gridClass(filteredProducts.length)}>
-              {filteredProducts.map((product) => (
-                <ProductCard key={product.name} product={product} />
-              ))}
-            </div>
-          )}
+          <ProductGrid items={visibleProducts} />
         </div>
       </section>
 
       {/* ALIANZAS */}
       {(showsAll || showsOnlyAlliances) && (
         <section
-          className="jewelry-container jewelry-alliances"
+          className="jewelry-alliances"
           id="alianzas"
           aria-labelledby="alliances-title"
         >
           <img
             src="/optimized/products/alianzas-estuche-960.webp"
             srcSet="/optimized/products/alianzas-estuche-960.webp 960w, /optimized/products/alianzas-estuche.webp 1920w"
-            sizes="(max-width: 760px) 150vw, 860px"
+            sizes="(max-width: 760px) 177vw, 60vw"
             alt="Par de alianzas en un estuche de Cuore"
             width={1920}
             height={1280}
@@ -449,10 +468,7 @@ function JewelryCatalog() {
       )}
 
       {/* CIERRE */}
-      <section
-        className="jewelry-container jewelry-close"
-        aria-labelledby="close-title"
-      >
+      <section className="jewelry-close" aria-labelledby="close-title">
         <h2 id="close-title">
           {showsRings
             ? "¿Buscás un anillo de compromiso?"
