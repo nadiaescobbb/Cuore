@@ -1,14 +1,17 @@
 /* =========================================================
    COMPRAMOS ORO — CUORE
-   Mismo sistema que las otras páginas: un margen
-   lateral (--edge) y un espacio entre secciones (--air). El
-   rojo queda para las acciones.
+   Mismo sistema que las otras páginas: las fotos llegan al
+   borde de la pantalla y los textos arrancan en el margen o en
+   la mitad. El rojo queda para las acciones.
 ========================================================= */
 
 .gold {
   --edge: clamp(24px, 3.75vw, 48px);
-  --air: clamp(112px, 10.6vw, 152px);
+  --air: clamp(96px, 9.4vw, 152px);
+  /* Margen del texto: en pantallas anchas acompaña al encabezado. */
+  --side: max(var(--edge), calc((100cqw - 1600px) / 2 + var(--edge)));
 
+  container-type: inline-size;
   width: 100%;
   overflow: clip;
   background: var(--color-white);
@@ -62,13 +65,6 @@
   letter-spacing: -0.015em;
 }
 
-.gold-container {
-  width: 100%;
-  max-width: var(--container-editorial);
-  margin-inline: auto;
-  padding-inline: var(--edge);
-}
-
 /* =========================================================
    ACCIONES
 ========================================================= */
@@ -117,22 +113,28 @@
    APERTURA
 ========================================================= */
 
-.gold-cover {
-  padding-top: 8px;
-}
-
 /* Misma altura que la portada de Joyería y de Relojería. */
 .gold-cover img {
-  aspect-ratio: 3.5;
-  object-position: 50% 60%;
+  height: clamp(260px, calc(100svh - 312px), 28.5vw);
+  object-position: 50% 0%;
 }
 
 .gold-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(560px, 50%);
-  align-items: start;
-  gap: 20px 48px;
-  padding-top: 36px;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 32px;
+}
+
+.gold-intro h1 {
+  padding: 0 24px 0 var(--side);
+}
+
+.gold-intro > div {
+  padding-right: var(--side);
+}
+
+.gold-intro p {
+  max-width: 520px;
 }
 
 .gold-intro .gold-link {
@@ -151,28 +153,40 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: end;
-  gap: 16px clamp(32px, 5vw, 72px);
 }
 
+.gold-pieces__head h2 {
+  padding: 0 24px 0 var(--side);
+}
+
+.gold-pieces__head p {
+  padding-right: var(--side);
+}
+
+/* Una tira pegada: dos fotos hasta la mitad y tres en la otra. */
 .gold-pieces {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 40px 20px;
+  grid-template-columns: 3fr 3fr 2fr 2fr 2fr;
   margin-top: 40px;
 }
 
 .gold-piece img {
-  aspect-ratio: 4 / 5;
+  height: clamp(240px, 28vw, 560px);
 }
 
 .gold-piece__name {
   display: block;
   margin-top: 16px;
+  padding-right: 16px;
   font-family: var(--font-heading);
-  font-size: 23px;
+  font-size: clamp(19px, 1.7vw, 23px);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.01em;
+}
+
+.gold-piece:first-child .gold-piece__name {
+  padding-left: var(--side);
 }
 
 .gold-piece:hover .gold-piece__name {
@@ -185,30 +199,30 @@
    CÓMO ES LA VENTA Y PREGUNTAS
 ========================================================= */
 
-.gold-steps {
+.gold-info {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px 24px;
-  margin: 36px 0 0;
+  grid-template-columns: 1fr 1fr;
+}
+
+.gold-info > section:first-child {
+  padding: 0 24px 0 var(--side);
+}
+
+.gold-info > section:last-child {
+  padding-right: var(--side);
+}
+
+.gold-info__list {
+  display: grid;
+  gap: 28px;
+  margin: 32px 0 0;
   padding: 0;
   list-style: none;
 }
 
-.gold-questions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px clamp(32px, 5vw, 72px);
-}
-
-.gold-questions__list {
-  display: grid;
-  gap: 36px;
-}
-
-.gold-steps p,
-.gold-questions__list p {
+.gold-info__list p {
   max-width: 520px;
-  margin-top: 8px;
+  margin-top: 6px;
   color: var(--color-muted);
 }
 
@@ -217,13 +231,20 @@
 ========================================================= */
 
 .gold-store {
-  padding-bottom: var(--air);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+
+.gold-store img {
+  height: auto;
+  min-height: 340px;
+  aspect-ratio: 1.7;
+  object-position: 100% 50%;
 }
 
 .gold-store__data {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px clamp(32px, 5vw, 72px);
+  padding: 32px var(--side) 32px clamp(56px, 5.2vw, 80px);
 }
 
 .gold-store__data p {
@@ -231,7 +252,7 @@
 }
 
 .gold .gold-store__address {
-  margin-bottom: 6px;
+  margin: 20px 0 6px;
   font-size: 20px;
   font-weight: 500;
 }
@@ -248,72 +269,105 @@
 ========================================================= */
 
 @media (max-width: 760px) {
+  .gold {
+    --air: 88px;
+  }
+
   .gold p {
     line-height: 1.65;
   }
 
   .gold-intro,
   .gold-pieces__head,
-  .gold-steps,
-  .gold-questions,
-  .gold-store__data {
+  .gold-info,
+  .gold-store {
     grid-template-columns: 1fr;
   }
 
-  .gold-cover {
-    padding: 4px 0 0;
-  }
-
   .gold-cover img {
+    height: auto;
     aspect-ratio: 1.5;
     object-position: 50% 50%;
   }
 
-  .gold-intro {
-    gap: 18px;
-    padding-top: 32px;
+  .gold-intro,
+  .gold-pieces__head {
+    gap: 16px;
+    padding-inline: var(--edge);
   }
 
-  .gold-intro .gold-link {
-    margin-top: 28px;
+  .gold-intro h1,
+  .gold-intro > div,
+  .gold-pieces__head h2,
+  .gold-pieces__head p {
+    padding: 0;
   }
 
   .gold h3 {
-    font-size: 24px;
+    font-size: 22px;
   }
 
+  /* Son cinco: la primera va de borde a borde y las otras, de a dos. */
   .gold-pieces {
     grid-template-columns: 1fr 1fr;
-    gap: 32px 16px;
-    margin-top: 32px;
+    gap: 28px 14px;
+    margin-top: 28px;
+    padding-inline: var(--edge);
   }
 
-  /* Son cinco: la primera va a lo ancho y las otras, de a dos. */
+  .gold-piece img {
+    height: auto;
+    aspect-ratio: 1;
+  }
+
   .gold-piece:first-child {
     grid-column: 1 / -1;
+    margin-inline: calc(-1 * var(--edge));
   }
 
   .gold-piece:first-child img {
-    aspect-ratio: 1.2;
+    aspect-ratio: 1.3;
+  }
+
+  .gold-piece:first-child .gold-piece__name {
+    padding-inline: var(--edge);
   }
 
   .gold-piece__name {
     margin-top: 12px;
-    font-size: 21px;
+    padding-right: 0;
+    font-size: 20px;
   }
 
-  .gold-store__data p {
-    margin-bottom: 32px;
+  .gold-info {
+    gap: 64px;
+  }
+
+  .gold-info > section:first-child,
+  .gold-info > section:last-child {
+    padding: 0 var(--edge);
+  }
+
+  .gold-info__list {
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .gold-store img {
+    min-height: 0;
+  }
+
+  .gold-store__data {
+    padding: 32px var(--edge) 72px;
   }
 
   .gold .gold-store__address {
-    margin-bottom: 12px;
+    margin: 16px 0 12px;
   }
 
   .gold-store__actions {
     flex-direction: column;
-    align-items: stretch;
-    text-align: center;
+    align-items: flex-start;
   }
 }
 

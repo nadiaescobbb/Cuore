@@ -15,8 +15,8 @@ const pieces = [
   {
     name: "Cadenas y collares",
     message: "Hola Cuore, quiero vender una cadena de oro 18 kt.",
-    image: "/optimized/gold/cadenas.webp",
-    alt: "Cadena dorada gruesa sobre mármol blanco",
+    image: "/optimized/gold/cadena-cordon.webp",
+    alt: "Cadena dorada tipo cordón",
   },
   {
     name: "Pulseras y esclavas",
@@ -66,15 +66,15 @@ function GoldPurchase() {
   return (
     <main className="gold">
       {/* PORTADA */}
-      <div className="gold-container gold-cover">
+      <div className="gold-cover">
         <picture>
           <source
             media="(max-width: 760px)"
-            srcSet="/optimized/banners/oro-rojo-celular.webp"
+            srcSet="/optimized/banners/oro-claro-celular.webp"
           />
           <img
-            src="/optimized/banners/oro-rojo.webp"
-            alt="Anillo dorado con una piedra, sobre fondo rojo"
+            src="/optimized/banners/oro-claro.webp"
+            alt="Anillo dorado con una piedra, sobre fondo claro"
             fetchPriority="high"
             decoding="async"
           />
@@ -82,7 +82,7 @@ function GoldPurchase() {
       </div>
 
       {/* APERTURA */}
-      <section className="gold-container gold-intro" aria-labelledby="gold-title">
+      <section className="gold-intro" aria-labelledby="gold-title">
         <h1 id="gold-title">Compramos tu oro de 18&nbsp;kt</h1>
 
         <div>
@@ -103,10 +103,7 @@ function GoldPurchase() {
       </section>
 
       {/* PIEZAS */}
-      <section
-        className="gold-container gold-section"
-        aria-labelledby="gold-pieces-title"
-      >
+      <section className="gold-section" aria-labelledby="gold-pieces-title">
         <div className="gold-pieces__head">
           <h2 id="gold-pieces-title">¿Qué querés vender?</h2>
           <p>Tocá una opción y escribinos por WhatsApp.</p>
@@ -133,78 +130,82 @@ function GoldPurchase() {
         </div>
       </section>
 
-      {/* CÓMO ES LA VENTA */}
-      <section
-        className="gold-container gold-section"
-        aria-labelledby="gold-steps-title"
-      >
-        <h2 id="gold-steps-title">Cómo es la venta</h2>
+      {/* CÓMO ES LA VENTA Y PREGUNTAS */}
+      <div className="gold-section gold-info">
+        <section aria-labelledby="gold-steps-title">
+          <h2 id="gold-steps-title">Cómo es la venta</h2>
 
-        <ol className="gold-steps">
-          {steps.map((step) => (
-            <li key={step.name}>
-              <h3>{step.name}</h3>
-              <p>{step.detail}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+          <ol className="gold-info__list">
+            {steps.map((step) => (
+              <li key={step.name}>
+                <h3>{step.name}</h3>
+                <p>{step.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-      {/* PREGUNTAS */}
-      <section
-        className="gold-container gold-section gold-questions"
-        aria-labelledby="gold-questions-title"
-      >
-        <h2 id="gold-questions-title">Antes de venir</h2>
+        <section aria-labelledby="gold-questions-title">
+          <h2 id="gold-questions-title">Antes de venir</h2>
 
-        <div className="gold-questions__list">
-          {questions.map((item) => (
-            <div key={item.question}>
-              <h3>{item.question}</h3>
-              <p>{item.answer}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+          <div className="gold-info__list">
+            {questions.map((item) => (
+              <div key={item.question}>
+                <h3>{item.question}</h3>
+                <p>{item.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
 
       {/* LOCAL */}
       <section
-        className="gold-container gold-section gold-store"
+        className="gold-section gold-store"
         aria-labelledby="gold-store-title"
       >
+        <img
+          src="/hero-1200.webp"
+          srcSet="/hero-640.webp 640w, /hero-1200.webp 1200w, /hero.webp 2400w"
+          sizes="(max-width: 760px) 150vw, 85vw"
+          alt="Frente del local de Cuore en Av. Manuel Belgrano 616, Río Grande"
+          width={2400}
+          height={960}
+          loading="lazy"
+          decoding="async"
+        />
+
         <div className="gold-store__data">
           <h2 id="gold-store-title">Traé tu oro al local</h2>
 
-          <div>
-            <p className="gold-store__address">
-              Av.&nbsp;Manuel&nbsp;Belgrano&nbsp;616, Río&nbsp;Grande
-            </p>
+          <p className="gold-store__address">
+            Av.&nbsp;Manuel&nbsp;Belgrano&nbsp;616, Río&nbsp;Grande
+          </p>
 
-            <p>
-              Lunes a sábados
-              <br />
-              10:00 a 13:00 y 16:00 a 20:30&nbsp;hs
-            </p>
+          <p>
+            Lunes a sábados
+            <br />
+            10:00 a 13:00 y 16:00 a 20:30&nbsp;hs
+          </p>
 
-            <div className="gold-store__actions">
-              <a
-                className="gold-link gold-link--ghost"
-                href={MAPS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Cómo llegar
-              </a>
+          <div className="gold-store__actions">
+            <a
+              className="gold-link gold-link--ghost"
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Cómo llegar
+            </a>
 
-              <a
-                className="gold-text-link"
-                href={CONTACT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Escribir antes por WhatsApp
-              </a>
-            </div>
+            <a
+              className="gold-text-link"
+              href={CONTACT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Escribir antes por WhatsApp
+            </a>
           </div>
         </div>
       </section>
