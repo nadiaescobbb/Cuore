@@ -91,7 +91,7 @@ function Christmas() {
 
       {/* CATÁLOGO */}
       <section
-        className="christmas-container christmas-catalog"
+        className="christmas-catalog"
         aria-label="Productos de Navidad"
       >
         <div id="productos" ref={pickerRef}>
@@ -138,13 +138,13 @@ function Christmas() {
 
       {/* LOCAL */}
       <section
-        className="christmas-container christmas-store"
+        className="christmas-store"
         aria-labelledby="christmas-store-title"
       >
         <img
           src="/hero-1200.webp"
           srcSet="/hero-640.webp 640w, /hero-1200.webp 1200w, /hero.webp 2400w"
-          sizes="(max-width: 760px) 150vw, min(100vw - 96px, 1344px)"
+          sizes="(max-width: 760px) 150vw, 85vw"
           alt="Frente del local de Cuore en Av. Manuel Belgrano 616, Río Grande"
           width={2400}
           height={960}
@@ -155,36 +155,34 @@ function Christmas() {
         <div className="christmas-store__data">
           <h2 id="christmas-store-title">Vení a verlos al local</h2>
 
-          <div>
-            <p className="christmas-store__address">
-              Av.&nbsp;Manuel&nbsp;Belgrano&nbsp;616, Río&nbsp;Grande
-            </p>
+          <p className="christmas-store__address">
+            Av.&nbsp;Manuel&nbsp;Belgrano&nbsp;616, Río&nbsp;Grande
+          </p>
 
-            <p>
-              Lunes a sábados
-              <br />
-              10:00 a 13:00 y 16:00 a 20:30&nbsp;hs
-            </p>
+          <p>
+            Lunes a sábados
+            <br />
+            10:00 a 13:00 y 16:00 a 20:30&nbsp;hs
+          </p>
 
-            <div className="christmas-store__actions">
-              <a
-                className="christmas-button christmas-button--ghost"
-                href={MAPS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Cómo llegar
-              </a>
+          <div className="christmas-store__actions">
+            <a
+              className="christmas-button christmas-button--ghost"
+              href={MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Cómo llegar
+            </a>
 
-              <a
-                className="christmas-link"
-                href={GENERAL_WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Escribir antes por WhatsApp
-              </a>
-            </div>
+            <a
+              className="christmas-link"
+              href={GENERAL_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Escribir antes por WhatsApp
+            </a>
           </div>
         </div>
       </section>

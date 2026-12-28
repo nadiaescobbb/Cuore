@@ -1,14 +1,17 @@
 /* =========================================================
    NAVIDAD — CUORE
-   Mismo sistema que las otras páginas: un margen
-   lateral (--edge) y un espacio entre secciones (--air). El
-   rojo queda para las acciones.
+   Mismo sistema que las otras páginas: las fotos llegan al
+   borde de la pantalla y los textos arrancan en el margen o en
+   la mitad. El rojo queda para las acciones.
 ========================================================= */
 
 .christmas {
   --edge: clamp(24px, 3.75vw, 48px);
-  --air: clamp(112px, 10.6vw, 152px);
+  --air: clamp(96px, 9.4vw, 152px);
+  /* Margen del texto: en pantallas anchas acompaña al encabezado. */
+  --side: max(var(--edge), calc((100cqw - 1600px) / 2 + var(--edge)));
 
+  container-type: inline-size;
   width: 100%;
   overflow: clip;
   background: var(--color-white);
@@ -53,13 +56,6 @@
   line-height: 1.1;
 }
 
-.christmas-container {
-  width: 100%;
-  max-width: var(--container-editorial);
-  margin-inline: auto;
-  padding-inline: var(--edge);
-}
-
 /* =========================================================
    ACCIONES
 ========================================================= */
@@ -69,8 +65,8 @@
   min-height: 51px;
   padding: 0 26px;
   border: 0;
-  background: var(--color-white);
-  color: var(--color-brand);
+  background: var(--color-brand);
+  color: var(--color-white);
   font-size: 15px;
   transition:
     background-color 180ms ease,
@@ -78,8 +74,7 @@
 }
 
 .christmas .christmas-button:hover {
-  background: var(--color-surface);
-  color: var(--color-brand-hover);
+  background: var(--color-brand-hover);
 }
 
 .christmas .christmas-button--ghost {
@@ -115,30 +110,23 @@
    APERTURA
 ========================================================= */
 
-/* El mismo bloque rojo de Navidad que tiene la home. */
 .christmas-opening {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  width: calc(100% - 2 * var(--edge));
-  max-width: calc(var(--container-editorial) - 2 * var(--edge));
-  margin: 8px auto 0;
-  background: var(--color-brand);
-  color: var(--color-white);
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
 }
 
 .christmas-opening img {
-  height: clamp(320px, 31vw, 480px);
-  min-height: 100%;
+  height: clamp(360px, 34vw, 640px);
   object-position: 50% 38%;
 }
 
 .christmas-opening__copy {
-  align-self: center;
-  padding: 36px clamp(28px, 4.4vw, 64px);
+  padding: 32px var(--side) 32px clamp(56px, 5.2vw, 80px);
 }
 
 .christmas-opening__copy p {
-  max-width: 400px;
+  max-width: 440px;
 }
 
 .christmas .christmas-opening__date {
@@ -150,10 +138,6 @@
 
 .christmas-opening .christmas-button {
   margin-top: 28px;
-}
-
-.christmas-opening a:focus-visible {
-  outline-color: var(--color-white);
 }
 
 /* =========================================================
@@ -168,6 +152,7 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 20px;
+  padding-inline: var(--side);
 }
 
 .christmas-category {
@@ -215,18 +200,26 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: end;
-  gap: 16px clamp(32px, 5vw, 72px);
-  margin-top: clamp(64px, 6.4vw, 96px);
+  margin-top: clamp(56px, 5.4vw, 80px);
+}
+
+.christmas-catalog__head h2 {
+  padding: 0 24px 0 var(--side);
+}
+
+.christmas-catalog__head p {
+  padding-right: var(--side);
 }
 
 .christmas-catalog__head h2:focus {
   outline: none;
 }
 
+/* Una vidriera corrida: cuatro fotos pegadas por fila. */
 .christmas-products {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 48px 20px;
+  gap: 48px 0;
   margin: 40px 0 0;
   padding: 0;
   list-style: none;
@@ -241,7 +234,7 @@
 }
 
 .christmas-product__media {
-  aspect-ratio: 1;
+  height: clamp(200px, 23vw, 440px);
   padding: 6%;
   background: var(--color-surface);
 }
@@ -261,6 +254,16 @@
   color: var(--color-muted);
   font-size: 14px;
   text-align: center;
+}
+
+.christmas-product__name,
+.christmas-product__detail,
+.christmas-product__action {
+  padding-right: 20px;
+}
+
+.christmas-products > :nth-child(4n + 1) :is(.christmas-product__name, .christmas-product__detail, .christmas-product__action) {
+  padding-left: var(--side);
 }
 
 .christmas-product__name {
@@ -300,6 +303,7 @@
   align-items: center;
   gap: 16px 28px;
   margin-top: 56px;
+  padding-inline: var(--side);
 }
 
 /* =========================================================
@@ -307,20 +311,21 @@
 ========================================================= */
 
 .christmas-store {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
   margin-top: var(--air);
-  padding-bottom: var(--air);
 }
 
 .christmas-store img {
   height: auto;
-  aspect-ratio: 2.5;
+  min-height: 340px;
+  aspect-ratio: 1.7;
+  object-position: 100% 50%;
 }
 
 .christmas-store__data {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px clamp(32px, 5vw, 72px);
-  margin-top: 48px;
+  padding: 32px var(--side) 32px clamp(56px, 5.2vw, 80px);
 }
 
 .christmas-store__data p {
@@ -328,7 +333,7 @@
 }
 
 .christmas .christmas-store__address {
-  margin-bottom: 6px;
+  margin: 20px 0 6px;
   font-size: 20px;
   font-weight: 500;
 }
@@ -340,43 +345,53 @@
   gap: 16px 28px;
 }
 
+/* En fotos angostas, la marca arriba y el código abajo. */
+@media (max-width: 1023px) {
+  .christmas-product__dot {
+    display: none;
+  }
+
+  .christmas-product__code {
+    display: block;
+    white-space: normal;
+  }
+}
+
 /* =========================================================
    CELULAR
 ========================================================= */
 
 @media (max-width: 760px) {
+  .christmas {
+    --air: 88px;
+  }
+
   .christmas p {
     line-height: 1.65;
   }
 
   .christmas-opening,
   .christmas-catalog__head,
-  .christmas-store__data {
+  .christmas-store {
     grid-template-columns: 1fr;
   }
 
-  .christmas-opening {
-    width: 100%;
-    margin-top: 0;
-  }
-
   .christmas-opening img {
-    height: clamp(240px, 66vw, 480px);
-    min-height: 0;
-    object-position: 50% 44%;
+    height: auto;
+    aspect-ratio: 1.2;
+    object-position: 50% 42%;
   }
 
   .christmas-opening__copy {
-    padding: 44px var(--edge) 52px;
+    padding: 32px var(--edge) 0;
   }
 
   .christmas .christmas-opening__date {
-    margin: 16px 0;
+    margin: 12px 0;
   }
 
   .christmas-opening .christmas-button {
-    display: flex;
-    margin-top: 32px;
+    margin-top: 24px;
   }
 
   .christmas-catalog {
@@ -401,17 +416,37 @@
   }
 
   .christmas-category span {
-    font-size: 19px;
+    font-size: clamp(16px, 4.9vw, 19px);
   }
 
   .christmas-catalog__head {
-    margin-top: 72px;
+    gap: 12px;
+    margin-top: 64px;
+    padding-inline: var(--edge);
+  }
+
+  .christmas-catalog__head h2,
+  .christmas-catalog__head p {
+    padding: 0;
   }
 
   .christmas-products {
     grid-template-columns: 1fr 1fr;
-    gap: 40px 16px;
-    margin-top: 32px;
+    gap: 36px 14px;
+    margin-top: 28px;
+    padding-inline: var(--edge);
+  }
+
+  .christmas-product__media {
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .christmas-product__name,
+  .christmas-product__detail,
+  .christmas-product__action,
+  .christmas-products > :nth-child(4n + 1) :is(.christmas-product__name, .christmas-product__detail, .christmas-product__action) {
+    padding: 0;
   }
 
   .christmas-product__name {
@@ -423,42 +458,27 @@
     font-size: 13px;
   }
 
-  /* En dos renglones: la marca arriba y el código abajo. */
-  .christmas-product__dot {
-    display: none;
-  }
-
-  .christmas-product__code {
-    display: block;
-  }
-
   .christmas-catalog__actions {
     flex-direction: column;
-    align-items: stretch;
-    margin-top: 48px;
+    align-items: flex-start;
+    margin-top: 44px;
   }
 
   .christmas-store img {
-    aspect-ratio: 1.6;
-    object-position: 94% 50%;
+    min-height: 0;
   }
 
   .christmas-store__data {
-    margin-top: 40px;
-  }
-
-  .christmas-store__data p {
-    margin-bottom: 32px;
+    padding: 32px var(--edge) 72px;
   }
 
   .christmas .christmas-store__address {
-    margin-bottom: 12px;
+    margin: 16px 0 12px;
   }
 
   .christmas-store__actions {
     flex-direction: column;
-    align-items: stretch;
-    text-align: center;
+    align-items: flex-start;
   }
 }
 

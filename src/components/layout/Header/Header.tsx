@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import { isChristmasSeason } from "../../../pages/Christmas/christmasSeason";
 import "./Header.css";
 
 const leftNavigation = [
@@ -11,7 +12,7 @@ const leftNavigation = [
 
 const rightNavigation = [
   { label: "Compramos oro", path: "/compramos-oro" },
-  { label: "Navidad", path: "/navidad" },
+  ...(isChristmasSeason ? [{ label: "Navidad", path: "/navidad" }] : []),
 ];
 
 const mobileNavigation = [...leftNavigation, ...rightNavigation];

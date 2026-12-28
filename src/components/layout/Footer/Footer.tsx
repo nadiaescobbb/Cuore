@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { isChristmasSeason } from "../../../pages/Christmas/christmasSeason";
 import "./Footer.css";
 
 const navigation = [
@@ -6,7 +7,7 @@ const navigation = [
   { label: "Relojería", path: "/relojeria" },
   { label: "Taller", path: "/taller" },
   { label: "Compramos oro", path: "/compramos-oro" },
-  { label: "Navidad", path: "/navidad" },
+  ...(isChristmasSeason ? [{ label: "Navidad", path: "/navidad" }] : []),
 ];
 
 export default function Footer() {
