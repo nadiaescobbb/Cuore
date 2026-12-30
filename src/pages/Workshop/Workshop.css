@@ -112,7 +112,7 @@
 
 .ws-intro img {
   height: clamp(360px, 38vw, 720px);
-  object-position: 50% 36%;
+  object-position: 50% 55%;
 }
 
 .ws-intro__copy {

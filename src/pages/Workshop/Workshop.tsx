@@ -6,17 +6,17 @@ const services = [
     name: "Arreglar una joya",
     detail: "Soldaduras, ajustes de medida, restauración y pulido.",
     message: "Hola Cuore, quiero consultar por el arreglo de una joya.",
-    image: "/optimized/products/anillo-compromiso-portada.webp",
+    image: "/optimized/workshop/anillo-arreglo-taller.webp",
     alt: "Anillo dorado con piedras, puesto en el dedo",
-    position: "50% 45%",
+    position: "50% 18%",
   },
   {
     name: "Hacer una joya",
     detail: "Alianzas y otras piezas, en plata 925 y oro 18 kt.",
     message: "Hola Cuore, quiero consultar por una joya hecha en el taller.",
-    image: "/optimized/products/anillo-sello-catalogo.webp",
+    image: "/optimized/workshop/anillo-sello-taller.webp",
     alt: "Anillo sello dorado",
-    position: "50% 50%",
+    position: "50% 30%",
   },
   {
     name: "Pila, malla o cristal",
@@ -24,7 +24,7 @@ const services = [
       "También agujas, pernos, cubre asa y cierres. No reparamos la maquinaria del reloj.",
     message:
       "Hola Cuore, quiero consultar por un cambio de pila, malla o cristal para mi reloj.",
-    image: "/optimized/products/taller-reloj-agujas.webp",
+    image: "/optimized/workshop/cambio-agujas-reloj-taller.webp",
     alt: "Colocación de una aguja con pinza en un reloj de esfera azul",
     position: "50% 40%",
   },
@@ -36,10 +36,12 @@ function Workshop() {
       {/* APERTURA */}
       <section className="ws-intro" aria-labelledby="ws-title">
         <img
-          src="/optimized/products/taller-ajuste-medida.webp"
+          src="/optimized/workshop/anillo-medidor-taller-1360.webp"
+          srcSet="/optimized/workshop/anillo-medidor-taller-760.webp 760w, /optimized/workshop/anillo-medidor-taller-1360.webp 1360w"
+          sizes="(max-width: 760px) 100vw, 50vw"
           alt="Anillo plateado con una piedra en el medidor de anillos del taller"
-          width={850}
-          height={1190}
+          width={1360}
+          height={1239}
           fetchPriority="high"
         />
 
