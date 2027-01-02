@@ -307,6 +307,11 @@
   order: 1;
 }
 
+/* La curva de la cadena se ve entera. */
+.hm .hm-gold img {
+  object-position: 50% 80%;
+}
+
 .hm-rings__copy {
   align-self: center;
   padding: 40px 48px 40px var(--side);
@@ -572,12 +577,14 @@
     line-height: 1.5;
   }
 
-  /* La foto toma el alto del texto. */
+  /* La foto toma el alto del texto. Va espejada para que la cadena salga
+     por el borde de la pantalla y no se corte al lado del texto. */
   .hm .hm-gold img {
     order: 1;
     height: 0;
     min-height: 100%;
-    object-position: 60% 50%;
+    object-position: 100% 50%;
+    transform: scaleX(-1);
   }
 
   .hm .hm-gold .hm-btn {

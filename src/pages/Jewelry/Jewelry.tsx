@@ -62,7 +62,7 @@ const products: JewelryProduct[] = [
     alt: "Anillo dorado con una piedra rosa en forma de gota, en su estuche",
     position: "50% 42%",
     featuredPosition: "50% 32%",
-    message: "Hola Cuore, quiero consultar por el anillo Amore (el de piedra rosa).",
+    message: "Hola Cuore, quiero consultar por el anillo Amore.",
   },
   {
     name: "Pulsera Cuore",
@@ -71,7 +71,7 @@ const products: JewelryProduct[] = [
     image: "/optimized/products/pulsera-corazon-reloj.webp",
     alt: "Pulsera de oro 18 kt con un corazón, junto a un reloj Casio",
     position: "50% 40%",
-    message: "Hola Cuore, quiero consultar por la pulsera Cuore (la del corazón).",
+    message: "Hola Cuore, quiero consultar por la pulsera Cuore.",
   },
   {
     name: "Cadena Trinity",
@@ -80,7 +80,7 @@ const products: JewelryProduct[] = [
     image: "/optimized/products/cadena-dije-cuatro-piedras.webp",
     alt: "Cadena con un dije de cuatro piedras de colores, puesta en el cuello",
     position: "50% 88%",
-    message: "Hola Cuore, quiero consultar por la cadena Trinity (la del dije de cuatro piedras).",
+    message: "Hola Cuore, quiero consultar por la cadena Trinity.",
   },
   {
     name: "Cadena Notte",
@@ -89,7 +89,7 @@ const products: JewelryProduct[] = [
     image: "/optimized/products/cadena-dije-azul.webp",
     alt: "Cadena dorada con un dije de piedra azul, puesta en el cuello",
     position: "50% 50%",
-    message: "Hola Cuore, quiero consultar por la cadena Notte (la del dije azul).",
+    message: "Hola Cuore, quiero consultar por la cadena Notte.",
   },
   {
     name: "Cintillo de oro",
@@ -125,7 +125,7 @@ const products: JewelryProduct[] = [
     image: "/optimized/products/dijes-de-color.webp",
     alt: "Cuatro dijes dorados con piedra azul, roja, rosa y transparente",
     position: "50% 55%",
-    message: "Hola Cuore, quiero consultar por los dijes Colori (los de piedra de color).",
+    message: "Hola Cuore, quiero consultar por los dijes Colori.",
   },
   {
     name: "Pulseras Duetto",
@@ -134,7 +134,7 @@ const products: JewelryProduct[] = [
     image: "/optimized/products/pulseras-doradas-reloj.webp",
     alt: "Pulsera dorada lisa y pulsera dorada con piedras, junto a un reloj Casio",
     position: "50% 40%",
-    message: "Hola Cuore, quiero consultar por las pulseras Duetto (las dos doradas).",
+    message: "Hola Cuore, quiero consultar por las pulseras Duetto.",
   },
   {
     name: "Anillo sello",
@@ -152,7 +152,7 @@ const products: JewelryProduct[] = [
     image: "/optimized/products/cadena-punto-de-luz.webp",
     alt: "Cadena dorada fina con una piedra pequeña, puesta en el cuello",
     position: "50% 50%",
-    message: "Hola Cuore, quiero consultar por la cadena Luce (la de una piedra).",
+    message: "Hola Cuore, quiero consultar por la cadena Luce.",
   },
   {
     name: "Alianzas de plata y oro",
@@ -188,7 +188,7 @@ const products: JewelryProduct[] = [
     image: "/optimized/products/aros-estrella-de-mar.webp",
     alt: "Aro plateado con una estrella de mar, puesto en la oreja",
     position: "50% 48%",
-    message: "Hola Cuore, quiero consultar por los aros Stella (los de estrella de mar).",
+    message: "Hola Cuore, quiero consultar por los aros Stella.",
   },
   {
     name: "Cintillo cubic",
@@ -224,7 +224,7 @@ const products: JewelryProduct[] = [
     image: "/optimized/products/aros-argolla-catalogo.webp",
     alt: "Aros argolla clásicos",
     position: "50% 50%",
-    message: "Hola Cuore, quiero consultar por los aros Luna (las argollas).",
+    message: "Hola Cuore, quiero consultar por los aros Luna.",
   },
   {
     name: "Anillo Eterna",

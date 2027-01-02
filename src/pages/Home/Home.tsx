@@ -18,7 +18,7 @@ const jewelryProducts = [
     height: 1125,
     position: "50% 32%",
     alt: "Anillo dorado con una piedra rosa en forma de gota, en su estuche",
-    message: "Hola Cuore, quiero consultar por el anillo Amore (el de piedra rosa).",
+    message: "Hola Cuore, quiero consultar por el anillo Amore.",
   },
   {
     name: "Aros Stella",
@@ -28,7 +28,7 @@ const jewelryProducts = [
     height: 880,
     position: "42% 50%",
     alt: "Aro plateado con una estrella de mar, puesto en la oreja",
-    message: "Hola Cuore, quiero consultar por los aros Stella (los de estrella de mar).",
+    message: "Hola Cuore, quiero consultar por los aros Stella.",
   },
   {
     name: "Cadena Trinity",
@@ -39,7 +39,7 @@ const jewelryProducts = [
     position: "50% 88%",
     alt: "Cadena con un dije de cuatro piedras de colores, puesta en el cuello",
     message:
-      "Hola Cuore, quiero consultar por la cadena Trinity (la del dije de cuatro piedras).",
+      "Hola Cuore, quiero consultar por la cadena Trinity.",
   },
 ];
 
@@ -330,8 +330,8 @@ function Home() {
       {/* COMPRA DE ORO */}
       <section className="hm-gold" aria-labelledby="hm-oro">
         <img
-          src="/optimized/gold/cadenas.webp"
-          alt="Cadena de oro sobre mármol"
+          src="/optimized/gold/cadena-cordon.webp"
+          alt="Cadena dorada tipo cordón"
           width={800}
           height={1000}
           loading="lazy"
